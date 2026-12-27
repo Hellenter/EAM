@@ -45,7 +45,7 @@ import java.util.List;
  * heads a day, see {@link FeederBlockEntity}. Feed goes in through the trough's inventory, from hoppers or from farmer
  * villagers nearby; each block adds {@link FeederSettings#slotsPerFeeder()} slots. The metal feeder, a
  * galvanized sheet trough, has {@link FeederSettings#metalScale()} times as many slots and heads; metal and
- * wooden feeders do not join.
+ * wooden feeders do not join, wooden feeders of different woods do.
  */
 public class FeederBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
@@ -91,6 +91,11 @@ public class FeederBlock extends BaseEntityBlock {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		builder.add(AXIS, NEGATIVE, POSITIVE, BACK_POSITIVE, FILL);
+	}
+
+	/** Whether {@code state} is a feeder this one joins: wooden to wooden of any wood, metal to metal. */
+	private boolean joins(BlockState state) {
+		return state.getBlock() instanceof FeederBlock other && other.metal == metal;
 	}
 
 	/** Meals one block of this feeder gives a day. */
@@ -146,7 +151,7 @@ public class FeederBlock extends BaseEntityBlock {
 		BlockPos cursor = pos.relative(step);
 		while (count < FeederLogic.MAX_LENGTH) {
 			BlockState state = level.getBlockState(cursor);
-			if (!state.is(this) || state.getValue(AXIS) != axis) break;
+			if (!joins(state) || state.getValue(AXIS) != axis) break;
 			count++;
 			if (!state.getValue(further)) break;
 			cursor = cursor.relative(step);
@@ -181,7 +186,7 @@ public class FeederBlock extends BaseEntityBlock {
 		boolean negative = direction.getAxisDirection() == Direction.AxisDirection.NEGATIVE;
 		BooleanProperty side = negative ? NEGATIVE : POSITIVE;
 		BooleanProperty back = negative ? POSITIVE : NEGATIVE;
-		boolean joined = neighbourState.is(this) && neighbourState.getValue(AXIS) == state.getValue(AXIS) && neighbourState.getValue(back);
+		boolean joined = joins(neighbourState) && neighbourState.getValue(AXIS) == state.getValue(AXIS) && neighbourState.getValue(back);
 		return state.setValue(side, joined);
 	}
 

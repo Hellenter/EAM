@@ -160,8 +160,22 @@ public final class EamItems {
 	public static final Item SIEVE = register("sieve", p -> new BlockItem(EamBlocks.SIEVE, p),
 			new Item.Properties().useBlockDescriptionPrefix().durability(SieveLogic.USES));
 
-	/** The feeder block. */
-	public static final Item FEEDER = register("feeder", p -> new BlockItem(EamBlocks.FEEDER, p), new Item.Properties().useBlockDescriptionPrefix());
+	/** The wooden feeder blocks, one per wood; the oak one is plain {@code feeder}. */
+	public static final Item FEEDER = blockItem(EamBlocks.FEEDER);
+	public static final Item SPRUCE_FEEDER = blockItem(EamBlocks.SPRUCE_FEEDER);
+	public static final Item BIRCH_FEEDER = blockItem(EamBlocks.BIRCH_FEEDER);
+	public static final Item JUNGLE_FEEDER = blockItem(EamBlocks.JUNGLE_FEEDER);
+	public static final Item ACACIA_FEEDER = blockItem(EamBlocks.ACACIA_FEEDER);
+	public static final Item DARK_OAK_FEEDER = blockItem(EamBlocks.DARK_OAK_FEEDER);
+	public static final Item MANGROVE_FEEDER = blockItem(EamBlocks.MANGROVE_FEEDER);
+	public static final Item CHERRY_FEEDER = blockItem(EamBlocks.CHERRY_FEEDER);
+	public static final Item PALE_OAK_FEEDER = blockItem(EamBlocks.PALE_OAK_FEEDER);
+	public static final Item BAMBOO_FEEDER = blockItem(EamBlocks.BAMBOO_FEEDER);
+	public static final Item CRIMSON_FEEDER = blockItem(EamBlocks.CRIMSON_FEEDER);
+	public static final Item WARPED_FEEDER = blockItem(EamBlocks.WARPED_FEEDER);
+	public static final Item POPLAR_FEEDER = blockItem(EamBlocks.POPLAR_FEEDER);
+	/** Every wooden feeder item, oak first. */
+	public static final List<Item> WOODEN_FEEDERS = List.of(FEEDER, SPRUCE_FEEDER, BIRCH_FEEDER, JUNGLE_FEEDER, ACACIA_FEEDER, DARK_OAK_FEEDER, MANGROVE_FEEDER, CHERRY_FEEDER, PALE_OAK_FEEDER, BAMBOO_FEEDER, CRIMSON_FEEDER, WARPED_FEEDER, POPLAR_FEEDER);
 
 	/** The metal feeder block. */
 	public static final Item METAL_FEEDER = register("metal_feeder", p -> new BlockItem(EamBlocks.METAL_FEEDER, p),
@@ -857,6 +871,11 @@ public final class EamItems {
 	private static Item powerSlingshot(String metal, SlingshotLogic.PowerTier tier, int durability, Item ingot) {
 		return register(metal + "_power_slingshot", properties -> new PowerSlingshotItem(tier, properties),
 				new Item.Properties().durability(durability).repairable(ingot));
+	}
+
+	/** A plain block item named like its block. */
+	private static Item blockItem(Block block) {
+		return blockItem(BuiltInRegistries.BLOCK.getKey(block).getPath(), block);
 	}
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {

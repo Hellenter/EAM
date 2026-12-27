@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "eam:feeder",
+  "key": {
+    "P": "minecraft:acacia_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "S S",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "id": "eam:acacia_feeder"
+  }
+}

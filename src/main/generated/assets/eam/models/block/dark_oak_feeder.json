@@ -1,0 +1,9 @@
+{
+  "parent": "eam:block/feeder",
+  "textures": {
+    "body": "eam:block/dark_oak_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/dark_oak_feeder_post",
+    "particle": "eam:block/dark_oak_feeder_planks"
+  }
+}
