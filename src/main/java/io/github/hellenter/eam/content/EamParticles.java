@@ -75,6 +75,22 @@ public final class EamParticles {
 	/** Black soot with a dried-blood rim behind his marking arrow, and puffing where it marks someone. */
 	public static final SimpleParticleType MARK_TRAIL = register("mark_trail");
 
+	/** Crimson motes shed by the undead warlock's missile, and the sparks his casting hand gives off. */
+	public static final SimpleParticleType WARLOCK_SPARK = register("warlock_spark");
+	/** The dark maroon curl that trails his missile. */
+	public static final SimpleParticleType WARLOCK_SMOKE = register("warlock_smoke");
+	/** A crimson ring cracking open where his missile strikes, hits a wall or is knocked down. */
+	public static final SimpleParticleType WARLOCK_BURST = register("warlock_burst");
+	/** Glyphs glowing round his hands while he casts. */
+	public static final SimpleParticleType WARLOCK_RUNE = register("warlock_rune");
+	/** Pale grey-violet strokes of his gust, sent with count 0 so the "velocity" is their flight. */
+	public static final SimpleParticleType WARLOCK_GUST = register("warlock_gust");
+	/** Ghost flames licking up the Lost he blesses, tinted by the blessing (pale blue Speed, crimson Strength). */
+	public static final ParticleType<ColorParticleOption> WARLOCK_SOUL = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
+			Eam.id("warlock_soul"), FabricParticleTypes.complex(true, ColorParticleOption::codec, ColorParticleOption::streamCodec));
+	/** The black-violet smoke a flock of his bats bursts out of. */
+	public static final SimpleParticleType WARLOCK_SHADOW = register("warlock_shadow");
+
 	/** Stone chips and rust flakes knocked up where the Lost straggler drives his sword into the floor to call the Lost. */
 	public static final SimpleParticleType STRAGGLER_RUBBLE = register("straggler_rubble");
 

@@ -2,6 +2,25 @@
   "multipart": [
     {
       "apply": {
+        "model": "eam:block/metal_feeder_seam"
+      },
+      "when": {
+        "axis": "x",
+        "negative": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/metal_feeder_seam",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "negative": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "eam:block/metal_feeder_body"
       },
       "when": {

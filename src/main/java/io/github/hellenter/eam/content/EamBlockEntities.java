@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /** Block entity types added by EAM. Registered after {@link EamBlocks}. */
 public final class EamBlockEntities {
@@ -38,7 +40,8 @@ public final class EamBlockEntities {
 			new BlockEntityType<>(ClayOvenBlockEntity::new, Set.of(EamBlocks.CLAY_OVEN)));
 
 	public static final BlockEntityType<FeederBlockEntity> FEEDER = register("feeder",
-			new BlockEntityType<>(FeederBlockEntity::new, Set.of(EamBlocks.FEEDER, EamBlocks.METAL_FEEDER)));
+			new BlockEntityType<>(FeederBlockEntity::new, Stream.concat(EamBlocks.WOODEN_FEEDERS.stream(), Stream.of(EamBlocks.METAL_FEEDER))
+					.collect(Collectors.toUnmodifiableSet())));
 
 	public static final BlockEntityType<FridgeBlockEntity> FRIDGE = register("fridge",
 			new BlockEntityType<>(FridgeBlockEntity::new, Set.of(EamBlocks.SMALL_FRIDGE, EamBlocks.LARGE_FRIDGE)));

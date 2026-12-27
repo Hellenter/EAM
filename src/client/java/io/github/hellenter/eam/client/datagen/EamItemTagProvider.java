@@ -73,6 +73,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		}
 		// Laid on a stump, it buys off a leshy.
 		builder(LeshyModule.OFFERINGS).add(Items.BREAD.builtInRegistryHolder().key());
+		EamItems.WOODEN_FEEDERS.forEach(feeder -> builder(FeederModule.WOODEN_FEEDERS).add(feeder.builtInRegistryHolder().key()));
 		builder(FeederModule.FEED).add(Items.WHEAT.builtInRegistryHolder().key(), Items.POTATO.builtInRegistryHolder().key(),
 				Items.CARROT.builtInRegistryHolder().key(), Items.BEETROOT.builtInRegistryHolder().key());
 		// Underground boars root for mushrooms and tubers: they breed on these and follow a player holding them.

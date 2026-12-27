@@ -75,12 +75,12 @@ final class DraugrGearMesh {
 				.texOffs(0, 16).mirror().addBox(-1.5F, 0.0F, -1.5F, 3.0F, 12.0F, 3.0F), PartPose.offset(1.6F, 12.0F, 0.0F));
 		head.addOrReplaceChild("hair", CubeListBuilder.create()
 				.texOffs(184, 32).addBox(-4F, -8F, 3.6F, 8F, 12F, 1F, new CubeDeformation(0.1F))
-				.texOffs(202, 32).addBox(-4.6F, -7F, -2F, 1F, 8F, 5F)
-				.texOffs(214, 32).addBox(3.6F, -7F, -2F, 1F, 8F, 5F),
+				.texOffs(202, 32).addBox(-4.6F, -7F, -2F, 1F, 8F, 5F, new CubeDeformation(0.05F))
+				.texOffs(214, 32).addBox(3.6F, -7F, -2F, 1F, 8F, 5F, new CubeDeformation(0.05F)),
 				PartPose.ZERO);
 		body.addOrReplaceChild("loincloth", CubeListBuilder.create()
-				.texOffs(174, 73).addBox(-2.5F, 11F, -2.1F, 5F, 6F, 1F)
-				.texOffs(226, 62).addBox(-3F, 11F, 1.1F, 6F, 7F, 1F),
+				.texOffs(174, 73).addBox(-2.5F, 11F, -2.1F, 5F, 6F, 1F, new CubeDeformation(0.05F))
+				.texOffs(226, 62).addBox(-3F, 11F, 1.1F, 6F, 7F, 1F, new CubeDeformation(0.05F)),
 				PartPose.ZERO);
 		// head 1: horned_helm (norse)
 		PartDefinition hd1_0 = head.addOrReplaceChild("hd1_cap_0", CubeListBuilder.create()
@@ -119,9 +119,9 @@ final class DraugrGearMesh {
 				.texOffs(0, 62).addBox(-4F, -8F, -4F, 8F, 3F, 8F, new CubeDeformation(0.6F))
 				.texOffs(52, 81).addBox(-1.5F, -11F, -1.5F, 3F, 3F, 3F, new CubeDeformation(0.1F))
 				.texOffs(20, 88).addBox(-0.5F, -14F, -0.5F, 1F, 3F, 1F)
-				.texOffs(226, 32).addBox(-4.7F, -5.5F, -3F, 1F, 6F, 7F)
-				.texOffs(0, 49).addBox(3.7F, -5.5F, -3F, 1F, 6F, 7F)
-				.texOffs(186, 73).addBox(-4F, -5.5F, 3.7F, 8F, 6F, 1F),
+				.texOffs(226, 32).addBox(-4.7F, -5.5F, -3F, 1F, 6F, 7F, new CubeDeformation(0.05F))
+				.texOffs(0, 49).addBox(3.7F, -5.5F, -3F, 1F, 6F, 7F, new CubeDeformation(0.05F))
+				.texOffs(186, 73).addBox(-4F, -5.5F, 3.7F, 8F, 6F, 1F, new CubeDeformation(-0.05F)),
 				PartPose.ZERO);
 		// head 4: great_helm (knight)
 		head.addOrReplaceChild("hd4_bucket_0", CubeListBuilder.create()
@@ -159,10 +159,10 @@ final class DraugrGearMesh {
 				PartPose.offsetAndRotation(-2F, 0F, 0F, 0F, 0.4F, 0.9F));
 		// chest 1: torn_byrnie (huscarl)
 		body.addOrReplaceChild("ch1_byrnie_0", CubeListBuilder.create()
-				.texOffs(32, 32).addBox(-3.5F, 0F, -1.5F, 7F, 14F, 3F, new CubeDeformation(0.4F)),
+				.texOffs(32, 32).addBox(-3.5F, 0F, -1.5F, 7F, 14F, 3F, new CubeDeformation(0.35F)),
 				PartPose.ZERO);
 		rightArm.addOrReplaceChild("ch1_byrnie_sleeve_1", CubeListBuilder.create()
-				.texOffs(24, 73).addBox(-1.5F, -2F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.45F)),
+				.texOffs(24, 73).addBox(-1.5F, -2F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.5F)),
 				PartPose.ZERO);
 		leftArm.addOrReplaceChild("ch1_byrnie_sleeve_2", CubeListBuilder.create()
 				.texOffs(36, 73).addBox(-1.5F, -2F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.45F)),
@@ -175,17 +175,17 @@ final class DraugrGearMesh {
 				PartPose.ZERO);
 		// chest 3: holed_breastplate (knight)
 		body.addOrReplaceChild("ch3_breastplate_0", CubeListBuilder.create()
-				.texOffs(32, 62).addBox(-3.5F, 0F, -1.5F, 7F, 8F, 3F, new CubeDeformation(0.6F))
-				.texOffs(64, 81).addBox(-3.5F, 8F, -1.5F, 7F, 3F, 3F, new CubeDeformation(0.65F)),
+				.texOffs(32, 62).addBox(-3.5F, 0F, -1.5F, 7F, 8F, 3F, new CubeDeformation(0.65F))
+				.texOffs(64, 81).addBox(-3.5F, 8F, -1.5F, 7F, 3F, 3F, new CubeDeformation(0.75F)),
 				PartPose.ZERO);
 		// chest 4: studded_jerkin (norse)
 		body.addOrReplaceChild("ch4_jerkin_0", CubeListBuilder.create()
-				.texOffs(52, 32).addBox(-3.5F, 0F, -1.5F, 7F, 12F, 3F, new CubeDeformation(0.3F))
+				.texOffs(52, 32).addBox(-3.5F, 0F, -1.5F, 7F, 12F, 3F, new CubeDeformation(0.35F))
 				.texOffs(134, 88).addBox(-3.188F, 1F, -2.5F, 2F, 2F, 1F, new CubeDeformation(0.1F)),
 				PartPose.ZERO);
 		// chest 5: hide_vest (clan)
 		body.addOrReplaceChild("ch5_vest_0", CubeListBuilder.create()
-				.texOffs(148, 49).addBox(-3.5F, 0F, -1.5F, 7F, 9F, 3F, new CubeDeformation(0.45F)),
+				.texOffs(148, 49).addBox(-3.5F, 0F, -1.5F, 7F, 9F, 3F, new CubeDeformation(0.65F)),
 				PartPose.ZERO);
 		// chest 6: brigandine (mercenary)
 		body.addOrReplaceChild("ch6_brigandine_0", CubeListBuilder.create()
@@ -193,17 +193,17 @@ final class DraugrGearMesh {
 				PartPose.ZERO);
 		// shoulders 1: round_pauldron (norse)
 		rightArm.addOrReplaceChild("sh1_pauldron_0", CubeListBuilder.create()
-				.texOffs(48, 73).addBox(-2.5F, -3F, -2.5F, 4F, 3F, 5F, new CubeDeformation(0.3F))
+				.texOffs(48, 73).addBox(-2.5F, -3F, -2.5F, 4F, 3F, 5F, new CubeDeformation(0.35F))
 				.texOffs(226, 73).addBox(-2.5F, 0F, -2.5F, 1F, 2F, 5F, new CubeDeformation(0.3F))
 				.texOffs(24, 88).addBox(-1.875F, -3.5F, -1.5F, 3F, 1F, 3F),
 				PartPose.ZERO);
 		// shoulders 2: plate_pauldrons (knight)
 		rightArm.addOrReplaceChild("sh2_pauldron_0", CubeListBuilder.create()
-				.texOffs(238, 73).addBox(-2.5F, -3F, -2.5F, 4F, 2F, 5F, new CubeDeformation(0.25F))
+				.texOffs(238, 73).addBox(-2.5F, -3F, -2.5F, 4F, 2F, 5F, new CubeDeformation(0.2F))
 				.texOffs(66, 73).addBox(-2.5F, -1F, -2.5F, 2F, 3F, 5F, new CubeDeformation(0.25F)),
 				PartPose.ZERO);
 		leftArm.addOrReplaceChild("sh2_pauldron_1", CubeListBuilder.create()
-				.texOffs(0, 81).addBox(-1.5F, -3F, -2.5F, 4F, 2F, 5F, new CubeDeformation(0.25F))
+				.texOffs(0, 81).addBox(-1.5F, -3F, -2.5F, 4F, 2F, 5F, new CubeDeformation(0.2F))
 				.texOffs(80, 73).addBox(0.5F, -1F, -2.5F, 2F, 3F, 5F, new CubeDeformation(0.25F)),
 				PartPose.ZERO);
 		// shoulders 3: lamellar_shoulders (eastern)
@@ -218,7 +218,7 @@ final class DraugrGearMesh {
 		// shoulders 4: fur_mantle (clan)
 		body.addOrReplaceChild("sh4_mantle_0", CubeListBuilder.create()
 				.texOffs(150, 62).addBox(-4.5F, -1F, -2.5F, 9F, 4F, 5F, new CubeDeformation(0.3F))
-				.texOffs(80, 62).addBox(-4F, 3F, 1.8F, 8F, 9F, 1F),
+				.texOffs(80, 62).addBox(-4F, 3F, 1.8F, 8F, 9F, 1F, new CubeDeformation(-0.05F)),
 				PartPose.ZERO);
 		// shoulders 5: mail_tippet (huscarl)
 		body.addOrReplaceChild("sh5_tippet_0", CubeListBuilder.create()
@@ -226,7 +226,7 @@ final class DraugrGearMesh {
 				PartPose.ZERO);
 		// arms 1: leather_wraps (norse)
 		rightArm.addOrReplaceChild("ar1_wraps_0", CubeListBuilder.create()
-				.texOffs(178, 62).addBox(-1.5F, 4F, -1.5F, 3F, 6F, 3F, new CubeDeformation(0.25F))
+				.texOffs(178, 62).addBox(-1.5F, 4F, -1.5F, 3F, 6F, 3F, new CubeDeformation(0.3F))
 				.texOffs(36, 88).addBox(-1.5F, 5F, -1.5F, 3F, 1F, 3F, new CubeDeformation(0.45F))
 				.texOffs(48, 88).addBox(-1.5F, 8F, -1.5F, 3F, 1F, 3F, new CubeDeformation(0.45F)),
 				PartPose.ZERO);
@@ -237,12 +237,12 @@ final class DraugrGearMesh {
 				PartPose.ZERO);
 		// arms 2: plate_vambraces (knight)
 		rightArm.addOrReplaceChild("ar2_vambrace_0", CubeListBuilder.create()
-				.texOffs(94, 73).addBox(-1.5F, 3F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.4F))
-				.texOffs(160, 81).addBox(-1.5F, 8F, -1.5F, 3F, 2F, 3F, new CubeDeformation(0.5F)),
+				.texOffs(94, 73).addBox(-1.5F, 3F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.45F))
+				.texOffs(160, 81).addBox(-1.5F, 8F, -1.5F, 3F, 2F, 3F, new CubeDeformation(0.4F)),
 				PartPose.ZERO);
 		leftArm.addOrReplaceChild("ar2_vambrace_1", CubeListBuilder.create()
 				.texOffs(106, 73).addBox(-1.5F, 3F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.4F))
-				.texOffs(172, 81).addBox(-1.5F, 8F, -1.5F, 3F, 2F, 3F, new CubeDeformation(0.5F)),
+				.texOffs(172, 81).addBox(-1.5F, 8F, -1.5F, 3F, 2F, 3F, new CubeDeformation(0.45F)),
 				PartPose.ZERO);
 		// arms 3: mail_sleeves (huscarl)
 		rightArm.addOrReplaceChild("ar3_sleeve_0", CubeListBuilder.create()
@@ -254,22 +254,22 @@ final class DraugrGearMesh {
 		// arms 4: bone_splints (clan)
 		rightArm.addOrReplaceChild("ar4_splint_0", CubeListBuilder.create()
 				.texOffs(118, 73).addBox(-1.5F, 4F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.2F))
-				.texOffs(130, 73).addBox(-2.1F, 3F, -0.5F, 1F, 7F, 1F)
+				.texOffs(130, 73).addBox(-2.1F, 3F, -0.5F, 1F, 7F, 1F, new CubeDeformation(0.05F))
 				.texOffs(38, 81).addBox(-0.5F, 3.5F, -2.1F, 1F, 6F, 1F),
 				PartPose.ZERO);
 		leftArm.addOrReplaceChild("ar4_splint_1", CubeListBuilder.create()
 				.texOffs(134, 73).addBox(-1.5F, 4F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.2F))
-				.texOffs(146, 73).addBox(1.1F, 3F, -0.5F, 1F, 7F, 1F)
+				.texOffs(146, 73).addBox(1.1F, 3F, -0.5F, 1F, 7F, 1F, new CubeDeformation(0.05F))
 				.texOffs(42, 81).addBox(-0.5F, 3.5F, -2.1F, 1F, 6F, 1F),
 				PartPose.ZERO);
 		// legs 1: strip_skirt (norse)
 		body.addOrReplaceChild("lg1_skirt_0", CubeListBuilder.create()
-				.texOffs(192, 49).addBox(-3.5F, 10F, -1.5F, 7F, 9F, 3F, new CubeDeformation(0.5F)),
+				.texOffs(192, 49).addBox(-3.5F, 10F, -1.5F, 7F, 9F, 3F, new CubeDeformation(0.6F)),
 				PartPose.ZERO);
 		// legs 2: tassets (knight)
 		rightLeg.addOrReplaceChild("lg2_tasset_0", CubeListBuilder.create()
-				.texOffs(150, 73).addBox(-1.5F, 0F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.5F))
-				.texOffs(140, 88).addBox(-1.5F, 5F, -2.3F, 3F, 2F, 1F, new CubeDeformation(0.2F)),
+				.texOffs(150, 73).addBox(-1.5F, 0F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.45F))
+				.texOffs(140, 88).addBox(-1.5F, 5F, -2.3F, 3F, 2F, 1F, new CubeDeformation(0.15F)),
 				PartPose.ZERO);
 		leftLeg.addOrReplaceChild("lg2_tasset_1", CubeListBuilder.create()
 				.texOffs(162, 73).addBox(-1.5F, 0F, -1.5F, 3F, 5F, 3F, new CubeDeformation(0.5F))
@@ -277,23 +277,23 @@ final class DraugrGearMesh {
 				PartPose.ZERO);
 		// legs 3: lamellar_skirt (eastern)
 		body.addOrReplaceChild("lg3_skirt_0", CubeListBuilder.create()
-				.texOffs(98, 62).addBox(-3.5F, 10F, -1.5F, 7F, 7F, 3F, new CubeDeformation(0.55F)),
+				.texOffs(98, 62).addBox(-3.5F, 10F, -1.5F, 7F, 7F, 3F, new CubeDeformation(0.6F)),
 				PartPose.ZERO);
 		// legs 4: mail_chausses (huscarl)
 		rightLeg.addOrReplaceChild("lg4_chausses_0", CubeListBuilder.create()
-				.texOffs(72, 32).addBox(-1.5F, 0F, -1.5F, 3F, 12F, 3F, new CubeDeformation(0.3F)),
+				.texOffs(72, 32).addBox(-1.5F, 0F, -1.5F, 3F, 12F, 3F, new CubeDeformation(0.25F)),
 				PartPose.ZERO);
 		leftLeg.addOrReplaceChild("lg4_chausses_1", CubeListBuilder.create()
 				.texOffs(84, 32).addBox(-1.5F, 0F, -1.5F, 3F, 12F, 3F, new CubeDeformation(0.3F)),
 				PartPose.ZERO);
 		// legs 5: greaves (mercenary)
 		rightLeg.addOrReplaceChild("lg5_greave_0", CubeListBuilder.create()
-				.texOffs(202, 62).addBox(-1.5F, 6F, -1.5F, 3F, 6F, 3F, new CubeDeformation(0.4F))
+				.texOffs(202, 62).addBox(-1.5F, 6F, -1.5F, 3F, 6F, 3F, new CubeDeformation(0.45F))
 				.texOffs(156, 88).addBox(-1.5F, 4.5F, -2.2F, 3F, 2F, 1F, new CubeDeformation(0.2F)),
 				PartPose.ZERO);
 		leftLeg.addOrReplaceChild("lg5_greave_1", CubeListBuilder.create()
 				.texOffs(214, 62).addBox(-1.5F, 6F, -1.5F, 3F, 6F, 3F, new CubeDeformation(0.4F))
-				.texOffs(164, 88).addBox(-1.5F, 4.5F, -2.2F, 3F, 2F, 1F, new CubeDeformation(0.2F)),
+				.texOffs(164, 88).addBox(-1.5F, 4.5F, -2.2F, 3F, 2F, 1F, new CubeDeformation(0.25F)),
 				PartPose.ZERO);
 		// belt 1: boss_belt (norse)
 		body.addOrReplaceChild("bl1_belt_0", CubeListBuilder.create()
@@ -304,14 +304,14 @@ final class DraugrGearMesh {
 				PartPose.ZERO);
 		// belt 2: trophy_rope (clan)
 		body.addOrReplaceChild("bl2_rope_0", CubeListBuilder.create()
-				.texOffs(92, 88).addBox(-3.5F, 9.5F, -1.5F, 7F, 1F, 3F, new CubeDeformation(0.5F))
+				.texOffs(92, 88).addBox(-3.5F, 9.5F, -1.5F, 7F, 1F, 3F, new CubeDeformation(0.55F))
 				.texOffs(172, 88).addBox(1.188F, 10F, -2.5F, 2F, 2F, 1F)
 				.texOffs(208, 81).addBox(-2.688F, 10F, -2.3F, 1F, 4F, 1F)
 				.texOffs(112, 88).addBox(-0.938F, 10F, -2.3F, 1F, 3F, 1F, new CubeDeformation(-0.1F)),
 				PartPose.ZERO);
 		// belt 3: sash (eastern)
 		body.addOrReplaceChild("bl3_sash_0", CubeListBuilder.create()
-				.texOffs(88, 81).addBox(-3.5F, 8.5F, -1.5F, 7F, 3F, 3F, new CubeDeformation(0.6F))
+				.texOffs(88, 81).addBox(-3.5F, 8.5F, -1.5F, 7F, 3F, 3F, new CubeDeformation(0.55F))
 				.texOffs(46, 81).addBox(1.188F, 11F, -2.4F, 2F, 6F, 1F),
 				PartPose.ZERO);
 		// belt 4: baldric (mercenary)

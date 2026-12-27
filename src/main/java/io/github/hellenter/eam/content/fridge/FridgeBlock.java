@@ -5,6 +5,7 @@ import io.github.hellenter.eam.content.EamBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -32,13 +34,15 @@ import org.jspecify.annotations.Nullable;
  */
 public class FridgeBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+	/** The door stands ajar while someone has the fridge open, like a barrel's lid. */
+	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
 	private final FridgeMenu.Size size;
 
 	public FridgeBlock(FridgeMenu.Size size, BlockBehaviour.Properties properties) {
 		super(properties);
 		this.size = size;
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
 	}
 
 	public FridgeMenu.Size size() {
@@ -47,7 +51,7 @@ public class FridgeBlock extends BaseEntityBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING);
+		builder.add(FACING, OPEN);
 	}
 
 	/** The door faces the player who places it. */
@@ -73,6 +77,12 @@ public class FridgeBlock extends BaseEntityBlock {
 			player.openMenu(fridge);
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** The openers counter schedules this tick to notice viewers who walked away or logged out. */
+	@Override
+	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (level.getBlockEntity(pos) instanceof FridgeBlockEntity fridge) fridge.recheckOpen();
 	}
 
 	@Override

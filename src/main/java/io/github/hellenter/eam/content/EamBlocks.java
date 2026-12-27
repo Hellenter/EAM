@@ -65,6 +65,7 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.function.Function;
 
 /** Blocks added by EAM. Their items are in {@link EamItems}. Registered whatever the config says. */
@@ -123,14 +124,25 @@ public final class EamBlocks {
 			.noOcclusion()
 			.ignitedByLava());
 
-	/** A trough under a hay rack that livestock eats from; see {@link FeederBlock}. Drops itself and its feed. */
-	public static final Block FEEDER = register("feeder", p -> new FeederBlock(false, p), BlockBehaviour.Properties.of()
-			.mapColor(MapColor.WOOD)
-			.instrument(NoteBlockInstrument.BASS)
-			.strength(2.0F, 3.0F)
-			.sound(SoundType.WOOD)
-			.noOcclusion()
-			.ignitedByLava());
+	/**
+	 * A trough under a hay rack that livestock eats from, one per wood; see {@link FeederBlock}. Drops itself and its feed.
+	 * The oak one keeps the id {@code feeder} it had before there were others, so troughs already built stay.
+	 */
+	public static final Block FEEDER = woodenFeeder("feeder", Blocks.OAK_PLANKS);
+	public static final Block SPRUCE_FEEDER = woodenFeeder("spruce_feeder", Blocks.SPRUCE_PLANKS);
+	public static final Block BIRCH_FEEDER = woodenFeeder("birch_feeder", Blocks.BIRCH_PLANKS);
+	public static final Block JUNGLE_FEEDER = woodenFeeder("jungle_feeder", Blocks.JUNGLE_PLANKS);
+	public static final Block ACACIA_FEEDER = woodenFeeder("acacia_feeder", Blocks.ACACIA_PLANKS);
+	public static final Block DARK_OAK_FEEDER = woodenFeeder("dark_oak_feeder", Blocks.DARK_OAK_PLANKS);
+	public static final Block MANGROVE_FEEDER = woodenFeeder("mangrove_feeder", Blocks.MANGROVE_PLANKS);
+	public static final Block CHERRY_FEEDER = woodenFeeder("cherry_feeder", Blocks.CHERRY_PLANKS);
+	public static final Block PALE_OAK_FEEDER = woodenFeeder("pale_oak_feeder", Blocks.PALE_OAK_PLANKS);
+	public static final Block BAMBOO_FEEDER = woodenFeeder("bamboo_feeder", Blocks.BAMBOO_PLANKS);
+	public static final Block CRIMSON_FEEDER = woodenFeeder("crimson_feeder", Blocks.CRIMSON_PLANKS);
+	public static final Block WARPED_FEEDER = woodenFeeder("warped_feeder", Blocks.WARPED_PLANKS);
+	public static final Block POPLAR_FEEDER = woodenFeeder("poplar_feeder", Blocks.POPLAR_PLANKS);
+	/** Every wooden feeder, oak first. */
+	public static final List<Block> WOODEN_FEEDERS = List.of(FEEDER, SPRUCE_FEEDER, BIRCH_FEEDER, JUNGLE_FEEDER, ACACIA_FEEDER, DARK_OAK_FEEDER, MANGROVE_FEEDER, CHERRY_FEEDER, PALE_OAK_FEEDER, BAMBOO_FEEDER, CRIMSON_FEEDER, WARPED_FEEDER, POPLAR_FEEDER);
 
 	/** A galvanized hay rack over a trough: a feeder that holds and feeds more. */
 	public static final Block METAL_FEEDER = register("metal_feeder", p -> new FeederBlock(true, p), BlockBehaviour.Properties.of()
@@ -470,6 +482,18 @@ public final class EamBlocks {
 				.sound(SoundType.WOOD)
 				.lightLevel(state -> light)
 				.ignitedByLava());
+	}
+
+	/** A wooden feeder looking and sounding like {@code planks}; nether wood does not burn. */
+	private static Block woodenFeeder(String name, Block planks) {
+		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+				.mapColor(planks.defaultMapColor())
+				.instrument(NoteBlockInstrument.BASS)
+				.strength(2.0F, 3.0F)
+				.sound(planks.defaultBlockState().getSoundType())
+				.noOcclusion();
+		if (planks.defaultBlockState().ignitedByLava()) properties.ignitedByLava();
+		return register(name, p -> new FeederBlock(false, p), properties);
 	}
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

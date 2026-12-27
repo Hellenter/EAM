@@ -63,7 +63,16 @@ public class YagaFxParticle extends SingleQuadParticle {
 		BEETLE_SPARK(10, 20, 0.04F, 0.07F, -0.015F, 0.92F, 0.0F, true, true, false, -0.5F, false),
 		CRUMB(14, 24, 0.04F, 0.07F, 0.9F, 0.96F, 0.3F, false, false, false, 0.0F, true),
 		// Steam rising slowly off boiling water in a cauldron, swelling as it thins out.
-		STEAM(30, 50, 0.1F, 0.16F, -0.006F, 0.93F, 0.04F, true, false, true, 0.8F, false);
+		STEAM(30, 50, 0.1F, 0.16F, -0.006F, 0.93F, 0.04F, true, false, true, 0.8F, false),
+		// The undead warlock: his missile's motes and dark curl, the ring where it breaks, glyphs at his hands, his gust's
+		// strokes, the ghost flame of his blessing and the smoke his bats burst from.
+		WARLOCK_SPARK(8, 14, 0.05F, 0.085F, -0.01F, 0.86F, 0.0F, true, true, false, -0.4F, false),
+		WARLOCK_SMOKE(14, 22, 0.08F, 0.13F, -0.008F, 0.9F, 0.1F, true, false, false, 0.7F, false),
+		WARLOCK_BURST(8, 8, 0.35F, 0.45F, 0.0F, 0.0F, 0.0F, true, true, false, 0.4F, false),
+		WARLOCK_RUNE(12, 18, 0.07F, 0.1F, -0.012F, 0.9F, 0.08F, false, true, false, -0.2F, false),
+		WARLOCK_GUST(9, 13, 0.25F, 0.4F, 0.0F, 0.86F, 0.3F, true, false, false, 0.6F, false),
+		WARLOCK_SOUL(16, 26, 0.12F, 0.18F, -0.02F, 0.9F, 0.0F, true, true, false, -0.3F, false),
+		WARLOCK_SHADOW(20, 34, 0.2F, 0.34F, -0.01F, 0.9F, 0.06F, true, false, false, 0.8F, false);
 
 		final int minLife;
 		final int maxLife;
@@ -149,7 +158,7 @@ public class YagaFxParticle extends SingleQuadParticle {
 	public void extract(QuadParticleRenderState state, Camera camera, float partialTick) {
 		// Fades out over the last part of its life; the claw rakes, the eye and the flare hold until their frames end.
 		float left = (lifetime - age - partialTick) / Math.max(1.0F, lifetime * 0.35F);
-		alpha = style == Style.CLAW || style == Style.EYE || style == Style.FLARE ? 1.0F : Mth.clamp(left, 0.0F, 1.0F);
+		alpha = style == Style.CLAW || style == Style.EYE || style == Style.FLARE || style == Style.WARLOCK_BURST ? 1.0F : Mth.clamp(left, 0.0F, 1.0F);
 		super.extract(state, camera, partialTick);
 	}
 

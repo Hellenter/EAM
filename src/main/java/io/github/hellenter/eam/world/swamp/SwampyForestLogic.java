@@ -170,6 +170,41 @@ public final class SwampyForestLogic {
 	 * {@code lowFrom}..{@code lowTo}. The cell's centre always has to suit a swamp, so a rim never comes without one.
 	 */
 	private static float region(Climate climate, int x, int z, int extra, float lowFrom, float lowTo) {
+		float distance = outlineDistance(climate, x, z, extra);
+		if (Float.isNaN(distance)) {
+			return 0.0F;
+		}
+		float shape = ramp(1.0F + EDGE_WIDTH / 2 - distance, EDGE_WIDTH);
+		if (shape <= 0.0F) {
+			return 0.0F;
+		}
+		return shape * lowland(climate, x, z, lowFrom, lowTo);
+	}
+
+	/**
+	 * How strongly vanilla's relief is pressed down toward the swamp plain at a column, 0 to 1: 1 everywhere inside the
+	 * swamp's outline (where its {@link #weight} starts to rise), fading out smoothly over {@link #BASIN_WIDTH} blocks
+	 * outside it. The swamp then lies in a broad lowland that vanilla's own terrain shapes, as one biome flows into the
+	 * next, instead of in a pit cut into the land around it. Unlike {@link #weight} it ignores how high the land is, so
+	 * hills next to the swamp and inside its outline sink as well.
+	 */
+	public static float basin(Climate climate, int x, int z) {
+		float distance = outlineDistance(climate, x, z, BASIN_WIDTH);
+		if (Float.isNaN(distance)) {
+			return 0.0F;
+		}
+		// outlineDistance is in radii, measured from the outline grown by BASIN_WIDTH; the swamp's own weight is 0 past 1 + EDGE_WIDTH / 2.
+		return ramp(1.0F + EDGE_WIDTH / 2 - distance, BASIN_WIDTH / (float) RADIUS);
+	}
+
+	/** Blocks past the swamp's outline over which the land around it sinks to the plain. */
+	static final int BASIN_WIDTH = 288;
+
+	/**
+	 * Distance from a cell's swamp centre to a column, in (wobbled) swamp radii, after taking {@code extra} blocks off it,
+	 * or NaN where the column is out of reach or the cell has no swamp.
+	 */
+	private static float outlineDistance(Climate climate, int x, int z, int extra) {
 		int cellX = Math.floorDiv(x, CELL);
 		int cellZ = Math.floorDiv(z, CELL);
 		int[] centre = centre(climate, cellX, cellZ);
@@ -180,20 +215,15 @@ public final class SwampyForestLogic {
 		float reach = RADIUS * (1.0F + EDGE_WOBBLE) * (1.0F + EDGE_WIDTH / 2) + extra;
 		float distanceSquared = dx * dx + dz * dz;
 		if (distanceSquared >= reach * reach) {
-			return 0.0F;
+			return Float.NaN;
 		}
 		float temperature = climate.temperature(centreX, centreZ);
 		if (temperature < MIN_TEMPERATURE || temperature > MAX_TEMPERATURE || climate.continents(centreX, centreZ) < MIN_CONTINENTALNESS
 				|| lowland(climate, centreX, centreZ, LOWLAND_FROM, LOWLAND_TO) < 0.5F) {
-			return 0.0F;
+			return Float.NaN;
 		}
 		float radius = RADIUS * (1.0F + EDGE_WOBBLE * Math.clamp(climate.humidity(x, z) * 2.0F, -1.0F, 1.0F));
-		float distance = ((float) Math.sqrt(distanceSquared) - extra) / radius;
-		float shape = ramp(1.0F + EDGE_WIDTH / 2 - distance, EDGE_WIDTH);
-		if (shape <= 0.0F) {
-			return 0.0F;
-		}
-		return shape * lowland(climate, x, z, lowFrom, lowTo);
+		return ((float) Math.sqrt(distanceSquared) - extra) / radius;
 	}
 
 	/**
