@@ -326,11 +326,11 @@ public final class EamEntities {
 					.clientTrackingRange(8)
 					.notInPeaceful());
 
-	/** An ember beetle: a chicken-sized, glowing coal-shelled beetle of the underworld's burnt forest and lava caves. */
+	/** An ember beetle: a rabbit-sized, glowing coal-shelled beetle of the underworld's burnt forest and lava caves. */
 	public static final EntityType<EmberBeetle> EMBER_BEETLE = register("ember_beetle",
 			EntityType.Builder.of(EmberBeetle::new, MobCategory.MONSTER)
-					.sized(0.8F, 0.55F)
-					.eyeHeight(0.35F)
+					.sized(0.55F, 0.4F)
+					.eyeHeight(0.25F)
 					.fireImmune()
 					.clientTrackingRange(8)
 					.notInPeaceful());

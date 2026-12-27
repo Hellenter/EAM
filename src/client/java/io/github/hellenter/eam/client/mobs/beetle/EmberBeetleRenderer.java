@@ -17,7 +17,7 @@ public class EmberBeetleRenderer extends MobRenderer<EmberBeetle, LivingEntityRe
 	private static final RenderType GLOW = RenderTypes.eyes(Eam.id("textures/entity/ember_beetle/ember_beetle_glow.png"));
 
 	public EmberBeetleRenderer(EntityRendererProvider.Context context) {
-		super(context, new EmberBeetleModel(context.bakeLayer(EmberBeetleModel.LAYER)), 0.45F);
+		super(context, new EmberBeetleModel(context.bakeLayer(EmberBeetleModel.LAYER)), 0.35F);
 		addLayer(new EyesLayer<>(this) {
 			@Override
 			public RenderType renderType() {
