@@ -72,7 +72,8 @@ public class YagaFxParticle extends SingleQuadParticle {
 		WARLOCK_RUNE(12, 18, 0.07F, 0.1F, -0.012F, 0.9F, 0.08F, false, true, false, -0.2F, false),
 		WARLOCK_GUST(9, 13, 0.25F, 0.4F, 0.0F, 0.86F, 0.3F, true, false, false, 0.6F, false),
 		WARLOCK_SOUL(16, 26, 0.12F, 0.18F, -0.02F, 0.9F, 0.0F, true, true, false, -0.3F, false),
-		WARLOCK_SHADOW(20, 34, 0.2F, 0.34F, -0.01F, 0.9F, 0.06F, true, false, false, 0.8F, false);
+		WARLOCK_SHADOW(20, 34, 0.2F, 0.34F, -0.01F, 0.9F, 0.06F, true, false, false, 0.8F, false),
+		WARLOCK_ASH(30, 55, 0.05F, 0.09F, 0.06F, 0.96F, 0.2F, false, false, true, 0.0F, true);
 
 		final int minLife;
 		final int maxLife;

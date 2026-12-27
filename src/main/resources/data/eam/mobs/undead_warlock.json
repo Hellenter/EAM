@@ -33,5 +33,18 @@
     "first_delay": 300,
     "cooldown": 900,
     "max_nearby": 8
+  },
+  "blink": {
+    "trigger": 3.5,
+    "min_distance": 8.0,
+    "max_distance": 10.0,
+    "cooldown": 200
+  },
+  "raise": {
+    "radius": 16.0,
+    "health_fraction": 0.333,
+    "per_fight": 1,
+    "corpse_ticks": 1200,
+    "interrupted_cooldown": 200
   }
 }

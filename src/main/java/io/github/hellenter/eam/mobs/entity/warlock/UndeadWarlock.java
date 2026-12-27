@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.mobs.entity.warlock;
 
+import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamParticles;
 import io.github.hellenter.eam.content.EamSounds;
 import io.github.hellenter.eam.mobs.entity.bat.VampireBat;
@@ -8,7 +9,11 @@ import io.github.hellenter.eam.mobs.entity.cavalry.LostCavalryman;
 import io.github.hellenter.eam.mobs.entity.lost.CommanderTargetGoal;
 import io.github.hellenter.eam.mobs.entity.lost.Lost;
 import io.github.hellenter.eam.mobs.entity.lost.LostCommander;
+import io.github.hellenter.eam.mobs.entity.lost.LostRole;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -22,6 +27,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySelector;
@@ -48,7 +54,10 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -75,6 +84,20 @@ public class UndeadWarlock extends Monster {
 	private int castTick;
 	private int combatTicks;
 	private int shareRefresh;
+	/** Lost who fell near him in this fight, newest last; not saved. */
+	private final List<Fallen> fallen = new ArrayList<>();
+	/** Lost he has raised in this fight. */
+	private int raisedThisFight;
+	/** Where the Lost he is raising now lies. */
+	private @Nullable Fallen raising;
+	/** Bats he called and Lost he blessed: when he falls his bats scatter and his blessing leaves them. Not saved. */
+	private final Set<UUID> calledBats = new HashSet<>();
+	private final Set<UUID> blessed = new HashSet<>();
+	private boolean crumbled;
+
+	/** A Lost who fell near him: where, in what role, and on what game tick. */
+	private record Fallen(Vec3 pos, LostRole role, long time) {
+	}
 
 	public UndeadWarlock(EntityType<? extends UndeadWarlock> type, Level level) {
 		super(type, level);
@@ -164,10 +187,15 @@ public class UndeadWarlock extends Monster {
 			case WIND -> SoundEvents.BREEZE_INHALE;
 			case BUFF -> SoundEvents.EVOKER_PREPARE_WOLOLO;
 			case BATS -> SoundEvents.EVOKER_PREPARE_SUMMON;
+			case BLINK -> SoundEvents.ILLUSIONER_PREPARE_BLINDNESS;
+			case RAISE -> SoundEvents.EVOKER_PREPARE_SUMMON;
 			case NONE -> null;
 		};
 		if (sound != null) {
-			playSound(sound, 1.0F, 0.75F);
+			playSound(sound, 1.0F, spell == WarlockSpell.RAISE ? 0.5F : 0.75F);
+		}
+		if (spell == WarlockSpell.RAISE) {
+			raising = freshestFallen();
 		}
 	}
 
@@ -179,6 +207,7 @@ public class UndeadWarlock extends Monster {
 		}
 		entityData.set(DATA_SPELL, (byte) 0);
 		castTick = 0;
+		raising = null;
 	}
 
 	/** Which spells are off cooldown, by ordinal. */
@@ -203,6 +232,10 @@ public class UndeadWarlock extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
+		if (level().isClientSide() && isDeadOrDying()) {
+			ashParticles();
+			return;
+		}
 		WarlockSpell spell = spell();
 		if (spell == WarlockSpell.NONE) {
 			return;
@@ -218,6 +251,17 @@ public class UndeadWarlock extends Monster {
 		float yaw = yBodyRot * Mth.DEG_TO_RAD;
 		double forwardX = -Mth.sin(yaw);
 		double forwardZ = Mth.cos(yaw);
+		if (spell == WarlockSpell.BLINK) {
+			// Crimson smoke wraps him from the feet up.
+			for (int i = 0; i < 3; i++) {
+				double angle = random.nextDouble() * Mth.TWO_PI;
+				level().addParticle(EamParticles.WARLOCK_SHADOW, getX() + Math.cos(angle) * 0.5, getY() + random.nextDouble() * 2.0 * castTick / 8.0,
+						getZ() + Math.sin(angle) * 0.5, 0.0, 0.02, 0.0);
+			}
+			level().addParticle(EamParticles.WARLOCK_SPARK, getX(), getY() + random.nextDouble() * 2.0, getZ(), random.nextGaussian() * 0.04, 0.03,
+					random.nextGaussian() * 0.04);
+			return;
+		}
 		boolean raised = spell == WarlockSpell.BUFF || spell == WarlockSpell.BATS;
 		for (int side = -1; side <= 1; side += 2) {
 			if (spell == WarlockSpell.MISSILES && side < 0) {
@@ -225,7 +269,7 @@ public class UndeadWarlock extends Monster {
 			}
 			double x = getX() + forwardX * 0.6 - forwardZ * 0.4 * side;
 			double z = getZ() + forwardZ * 0.6 + forwardX * 0.4 * side;
-			double y = getY() + (raised ? 2.4 : 1.5);
+			double y = getY() + (raised ? 2.4 : spell == WarlockSpell.RAISE ? 1.0 : 1.5);
 			double jx = x + random.nextGaussian() * 0.08;
 			double jy = y + random.nextGaussian() * 0.08;
 			double jz = z + random.nextGaussian() * 0.08;
@@ -257,9 +301,28 @@ public class UndeadWarlock extends Monster {
 						level().addParticle(EamParticles.WARLOCK_SHADOW, jx, jy + 0.3, jz, 0.0, 0.02, 0.0);
 					}
 				}
-				case NONE -> {
+				case RAISE -> {
+					// Dusk flame drips from his lowered palms toward the ground.
+					level().addParticle(DUSK_FLAME, jx, jy, jz, 0.0, -0.03, 0.0);
+					if (castTick % 6 == 0) {
+						level().addParticle(EamParticles.WARLOCK_RUNE, jx, jy - 0.2, jz, 0.0, -0.02, 0.0);
+					}
+				}
+				case BLINK, NONE -> {
 				}
 			}
+		}
+	}
+
+	/** Dying, he crumbles: ash flakes fall off all of him, and a last ember now and then. */
+	private void ashParticles() {
+		for (int i = 0; i < 4; i++) {
+			level().addParticle(EamParticles.WARLOCK_ASH, getX() + random.nextGaussian() * 0.3, getY() + random.nextDouble() * getBbHeight(),
+					getZ() + random.nextGaussian() * 0.3, random.nextGaussian() * 0.02, 0.0, random.nextGaussian() * 0.02);
+		}
+		if (random.nextInt(3) == 0) {
+			level().addParticle(EamParticles.WARLOCK_SPARK, getX() + random.nextGaussian() * 0.3, getY() + random.nextDouble() * getBbHeight(),
+					getZ() + random.nextGaussian() * 0.3, 0.0, 0.02, 0.0);
 		}
 	}
 
@@ -339,6 +402,7 @@ public class UndeadWarlock extends Monster {
 		boolean haste = UndeadWarlockLogic.haste(distance / allies.size());
 		for (Lost lost : allies) {
 			lost.addEffect(new MobEffectInstance(haste ? MobEffects.SPEED : MobEffects.STRENGTH, buff.duration(), 0), this);
+			blessed.add(lost.getUUID());
 			level.sendParticles(haste ? HASTE_FLAME : MIGHT_FLAME, lost.getX(), lost.getY() + 1.0, lost.getZ(), 14, 0.3, 0.6, 0.3, 0.02);
 			level.sendParticles(EamParticles.WARLOCK_RUNE, lost.getX(), lost.getY() + 2.2, lost.getZ(), 2, 0.2, 0.1, 0.2, 0.01);
 		}
@@ -354,12 +418,185 @@ public class UndeadWarlock extends Monster {
 	void summonBats(ServerLevel level, LivingEntity target, UndeadWarlockSettings.Bats bats) {
 		int count = UndeadWarlockLogic.flockSize(bats.min(), bats.max(), random.nextDouble());
 		Vec3 above = position().add(0.0, getBbHeight() + 0.8, 0.0);
-		int spawned = VampireBatModule.summon(level, above, target, count);
-		if (spawned > 0) {
+		List<VampireBat> flock = VampireBatModule.summon(level, above, target, count);
+		for (VampireBat bat : flock) {
+			calledBats.add(bat.getUUID());
+		}
+		if (!flock.isEmpty()) {
 			level.sendParticles(EamParticles.WARLOCK_SHADOW, above.x, above.y, above.z, 24, 0.6, 0.4, 0.6, 0.03);
 			level.sendParticles(DUSK_FLAME, above.x, above.y, above.z, 8, 0.5, 0.3, 0.5, 0.02);
 			level.playSound(null, above.x, above.y, above.z, EamSounds.VAMPIRE_BAT_SWARM, SoundSource.HOSTILE, 1.2F, 1.0F);
 		}
+	}
+
+	// ---- Shadow step ----
+
+	/** He sinks into crimson smoke and steps out of it on solid ground some way off, away from {@code target}. */
+	void blink(ServerLevel level, LivingEntity target, UndeadWarlockSettings.Blink blink) {
+		Vec3 from = position();
+		Vec3 to = blinkSpot(level, target, blink);
+		if (to == null) {
+			return;
+		}
+		shadowPuff(level, from);
+		teleportTo(to.x, to.y, to.z);
+		getNavigation().stop();
+		shadowPuff(level, to);
+		level.playSound(null, from.x, from.y, from.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.9F, 0.45F);
+		level.playSound(null, to.x, to.y, to.z, SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 1.2F, 0.5F);
+	}
+
+	private @Nullable Vec3 blinkSpot(ServerLevel level, LivingEntity target, UndeadWarlockSettings.Blink blink) {
+		double awayX = getX() - target.getX();
+		double awayZ = getZ() - target.getZ();
+		for (int attempt = 0; attempt < 14; attempt++) {
+			double[] offset = UndeadWarlockLogic.blinkOffset(awayX, awayZ, attempt, random.nextDouble(), blink.minDistance(), blink.maxDistance());
+			BlockPos column = BlockPos.containing(getX() + offset[0], getY(), getZ() + offset[1]);
+			for (int dy = 3; dy >= -4; dy--) {
+				BlockPos pos = column.above(dy);
+				BlockPos below = pos.below();
+				if (level.getBlockState(below).isFaceSturdy(level, below, Direction.UP) && level.getFluidState(pos).isEmpty()
+						&& level.noCollision(this, getType().getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) {
+					return Vec3.atBottomCenterOf(pos);
+				}
+			}
+		}
+		return null;
+	}
+
+	private static void shadowPuff(ServerLevel level, Vec3 at) {
+		level.sendParticles(EamParticles.WARLOCK_SHADOW, at.x, at.y + 1.0, at.z, 18, 0.35, 0.6, 0.35, 0.02);
+		level.sendParticles(EamParticles.WARLOCK_SPARK, at.x, at.y + 1.0, at.z, 10, 0.3, 0.6, 0.3, 0.06);
+	}
+
+	// ---- Raising the fallen ----
+
+	/** A Lost fell near him: while he fights, he may raise him. Raised ones stay dead. */
+	void noteFallen(Lost lost, UndeadWarlockSettings.Raise raise) {
+		if (lost.raised() || getTarget() == null || distanceToSqr(lost) > raise.radius() * raise.radius()) {
+			return;
+		}
+		fallen.add(new Fallen(lost.position(), lost.role(), level().getGameTime()));
+		if (fallen.size() > 8) {
+			fallen.remove(0);
+		}
+	}
+
+	/** Whether he may raise a fallen Lost now: one lies near, fresh enough, and he has not raised his share this fight. */
+	boolean canRaise(UndeadWarlockSettings.Raise raise) {
+		return raisedThisFight < raise.perFight() && freshestFallen() != null;
+	}
+
+	private @Nullable Fallen freshestFallen() {
+		UndeadWarlockSettings.Raise raise = UndeadWarlockModule.settings().raise();
+		long now = level().getGameTime();
+		fallen.removeIf(body -> now - body.time() > raise.corpseTicks());
+		Fallen best = null;
+		for (Fallen body : fallen) {
+			if (body.pos().distanceToSqr(position()) <= raise.radius() * raise.radius()) {
+				best = body;
+			}
+		}
+		return best;
+	}
+
+	/** One tick of the raising: the ground stirs where the dead man lies, and on the spell's tick he gets up. */
+	void raiseTick(ServerLevel level, int tick, UndeadWarlockSettings.Raise raise) {
+		Fallen body = raising;
+		if (body == null) {
+			return;
+		}
+		Vec3 at = body.pos();
+		if (tick % 3 == 0) {
+			level.sendParticles(DUSK_FLAME, at.x, at.y + 0.1, at.z, 3, 0.4, 0.05, 0.4, 0.01);
+			level.sendParticles(EamParticles.WARLOCK_SHADOW, at.x, at.y + 0.2, at.z, 1, 0.3, 0.05, 0.3, 0.01);
+		}
+		if (tick != WarlockSpell.RAISE.release()) {
+			return;
+		}
+		fallen.remove(body);
+		raising = null;
+		Lost risen = EamEntities.LOST.create(level, EntitySpawnReason.MOB_SUMMONED);
+		if (risen == null) {
+			return;
+		}
+		risen.snapTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
+		if (!level.noCollision(risen)) {
+			return;
+		}
+		UUID squad = leader != null ? leader : getUUID();
+		risen.finalizeSpawn(level, level.getCurrentDifficultyAt(risen.blockPosition()), EntitySpawnReason.MOB_SUMMONED,
+				Lost.garrison(UndeadWarlockLogic.raisedRole(body.role()), squad));
+		risen.markRaised(UndeadWarlockLogic.raisedHealth(risen.getMaxHealth(), raise.healthFraction()));
+		LivingEntity target = getTarget();
+		if (target != null) {
+			risen.setTarget(target);
+		}
+		level.addFreshEntityWithPassengers(risen);
+		raisedThisFight++;
+		level.sendParticles(EamParticles.WARLOCK_SHADOW, at.x, at.y + 0.8, at.z, 20, 0.4, 0.6, 0.4, 0.03);
+		level.sendParticles(DUSK_FLAME, at.x, at.y + 0.5, at.z, 12, 0.3, 0.6, 0.3, 0.03);
+		level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_VILLAGER_CONVERTED, SoundSource.HOSTILE, 1.0F, 0.6F);
+	}
+
+	/** A blow breaks the raising: the dark spills out of his hands and the dead man stays down for now. */
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		boolean hurt = super.hurtServer(level, source, amount);
+		if (hurt && isAlive() && spell() == WarlockSpell.RAISE) {
+			Fallen body = raising;
+			if (body != null) {
+				level.sendParticles(EamParticles.WARLOCK_BURST, body.pos().x, body.pos().y + 0.3, body.pos().z, 1, 0.0, 0.0, 0.0, 0.0);
+			}
+			level.sendParticles(EamParticles.WARLOCK_SMOKE, getX(), getY() + 1.0, getZ(), 8, 0.3, 0.3, 0.3, 0.03);
+			level.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 1.2F, 1.4F);
+			UndeadWarlockSettings settings = UndeadWarlockModule.settings();
+			endSpell(settings.raise().interruptedCooldown(), settings.spellGap());
+		}
+		return hurt;
+	}
+
+	// ---- Death ----
+
+	/** He crumbles to ash: his bats scatter and his blessing leaves the Lost. */
+	@Override
+	public void die(DamageSource source) {
+		super.die(source);
+		if (!crumbled && isDeadOrDying() && level() instanceof ServerLevel level) {
+			crumbled = true;
+			crumble(level);
+		}
+	}
+
+	private void crumble(ServerLevel level) {
+		level.sendParticles(EamParticles.WARLOCK_ASH, getX(), getY() + 1.0, getZ(), 40, 0.35, 0.7, 0.35, 0.02);
+		level.sendParticles(EamParticles.WARLOCK_SHADOW, getX(), getY() + 1.0, getZ(), 10, 0.3, 0.6, 0.3, 0.02);
+		level.playSound(null, getX(), getY(), getZ(), SoundEvents.SAND_BREAK, SoundSource.HOSTILE, 1.0F, 0.6F);
+		for (UUID id : calledBats) {
+			if (level.getEntity(id) instanceof VampireBat bat && bat.isAlive()) {
+				bat.scatter(position());
+			}
+		}
+		calledBats.clear();
+		int duration = UndeadWarlockModule.settings().buff().duration();
+		for (UUID id : blessed) {
+			if (level.getEntity(id) instanceof Lost lost && lost.isAlive()) {
+				boolean lifted = dispel(lost, MobEffects.SPEED, duration) | dispel(lost, MobEffects.STRENGTH, duration);
+				if (lifted) {
+					level.sendParticles(EamParticles.WARLOCK_SMOKE, lost.getX(), lost.getY() + 1.2, lost.getZ(), 5, 0.25, 0.4, 0.25, 0.01);
+				}
+			}
+		}
+		blessed.clear();
+	}
+
+	/** Takes off his blessing: an effect no longer than his own, so a stronger or longer one from elsewhere stays. */
+	private static boolean dispel(Lost lost, Holder<MobEffect> effect, int duration) {
+		MobEffectInstance instance = lost.getEffect(effect);
+		if (instance == null || instance.getAmplifier() > 0 || instance.getDuration() > duration) {
+			return false;
+		}
+		return lost.removeEffect(effect);
 	}
 
 	private static boolean isUndeadAlly(LivingEntity entity) {
@@ -378,6 +615,10 @@ public class UndeadWarlock extends Monster {
 		}
 		LivingEntity target = getTarget();
 		combatTicks = target != null && target.isAlive() ? combatTicks + 1 : 0;
+		if (combatTicks == 0) {
+			raisedThisFight = 0;
+			fallen.clear();
+		}
 		if (--shareRefresh <= 0) {
 			shareRefresh = SHARE_INTERVAL;
 			shareTarget(level);

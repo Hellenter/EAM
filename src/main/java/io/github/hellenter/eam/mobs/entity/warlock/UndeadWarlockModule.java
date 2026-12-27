@@ -3,11 +3,13 @@ package io.github.hellenter.eam.mobs.entity.warlock;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.mobs.entity.lost.Lost;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -17,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The undead warlock: a caster who walks with squads of the Lost ({@code squad_chance} of squads, 10% by default) and
- * later will guard monuments. He does not spawn on his own. Numbers are in {@code data/eam/mobs/undead_warlock.json}.
+ * later will guard monuments. He does not spawn on his own. In a fight he raises a Lost who fell near him. Numbers are in {@code data/eam/mobs/undead_warlock.json}.
  */
 public final class UndeadWarlockModule {
 	private static volatile UndeadWarlockSettings settings = UndeadWarlockSettings.DEFAULT;
@@ -28,6 +30,16 @@ public final class UndeadWarlockModule {
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(EamEntities.UNDEAD_WARLOCK, UndeadWarlock.createAttributes());
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(UndeadWarlockSettingsLoader.ID, new UndeadWarlockSettingsLoader());
+		// Warlocks fighting nearby remember where a Lost fell, to raise him.
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof Lost lost && !lost.raised() && lost.level() instanceof ServerLevel level) {
+				UndeadWarlockSettings.Raise raise = settings.raise();
+				for (UndeadWarlock warlock : level.getEntitiesOfClass(UndeadWarlock.class, lost.getBoundingBox().inflate(raise.radius()),
+						UndeadWarlock::isAlive)) {
+					warlock.noteFallen(lost, raise);
+				}
+			}
+		});
 	}
 
 	static UndeadWarlockSettings settings() {
