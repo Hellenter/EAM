@@ -4,17 +4,8 @@
     "feature": {
       "type": "minecraft:block_column",
       "allowed_placement": {
-        "type": "minecraft:any_of",
-        "predicates": [
-          {
-            "type": "minecraft:matching_block_tag",
-            "tag": "minecraft:air"
-          },
-          {
-            "type": "minecraft:matching_fluids",
-            "fluids": "minecraft:water"
-          }
-        ]
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air"
       },
       "direction": "up",
       "layers": [
@@ -43,17 +34,8 @@
         "feature": {
           "type": "minecraft:block_column",
           "allowed_placement": {
-            "type": "minecraft:any_of",
-            "predicates": [
-              {
-                "type": "minecraft:matching_block_tag",
-                "tag": "minecraft:air"
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": "minecraft:water"
-              }
-            ]
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:air"
           },
           "direction": "up",
           "layers": [
@@ -82,17 +64,8 @@
         "feature": {
           "type": "minecraft:block_column",
           "allowed_placement": {
-            "type": "minecraft:any_of",
-            "predicates": [
-              {
-                "type": "minecraft:matching_block_tag",
-                "tag": "minecraft:air"
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": "minecraft:water"
-              }
-            ]
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:air"
           },
           "direction": "up",
           "layers": [
@@ -121,17 +94,8 @@
         "feature": {
           "type": "minecraft:block_column",
           "allowed_placement": {
-            "type": "minecraft:any_of",
-            "predicates": [
-              {
-                "type": "minecraft:matching_block_tag",
-                "tag": "minecraft:air"
-              },
-              {
-                "type": "minecraft:matching_fluids",
-                "fluids": "minecraft:water"
-              }
-            ]
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:air"
           },
           "direction": "up",
           "layers": [

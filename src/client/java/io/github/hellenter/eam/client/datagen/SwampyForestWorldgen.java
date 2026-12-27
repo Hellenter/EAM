@@ -86,10 +86,11 @@ import java.util.OptionalInt;
 
 /**
  * The swampy forest's three biomes and their features. All three share the bog flora (duckweed, cattails, swamp grass,
- * shrubs, fireweed, marsh marigold), duckweed carpets along every bank, ponds dug 1 to 3 blocks deep, and dead trunks standing on the shore and in the water.
+ * shrubs, fireweed, marsh marigold), duckweed carpets along every bank, ponds dug 1 to 3 blocks deep, and dead trunks standing on dry land; the water holds only floating
+ * hollow logs.
  * <ul>
  * <li>Swampy forest: dense oak and birch forest, thickets of dense shrubs, a pond in every other chunk.</li>
- * <li>Swampy lakes: a chain of overlapping ponds, the deepest ones, with few trees, many dead trunks and duckweed mats.</li>
+ * <li>Swampy lakes: a chain of overlapping ponds, the deepest ones, with few trees, many dead trunks on the banks and duckweed mats.</li>
  * <li>Swampy hummocks: shallow water full of grassy tussocks, low birches and big shrubs.</li>
  * </ul>
  * Below y -42 each part gets extra mithril veins on top of the mountains' amount (see EamWorldgenProvider).
@@ -215,7 +216,8 @@ final class SwampyForestWorldgen {
 		context.register(POND_LAKES, new SwampPondFeature(UniformInt.of(3, 6), 3, 0.08F, bottom, bank));
 		context.register(POND_HUMMOCKS, new SwampPondFeature(UniformInt.of(3, 5), 3, 0.35F, bottom, bank));
 
-		// A dead trunk is one kind of log, bark on or bark peeled off, 2 to 6 blocks tall, on land or out of shallow water.
+		// A dead trunk is one kind of log, bark on or bark peeled off, 2 to 6 blocks tall, on dry land only:
+		// in the water they looked like stumps sticking out, so the ponds keep just the floating hollow logs.
 		List<WeightedPlacedFeature> trunks = new ArrayList<>();
 		for (Block log : List.of(Blocks.BIRCH_LOG, Blocks.STRIPPED_OAK_LOG, Blocks.OAK_LOG)) {
 			trunks.add(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(deadTrunk(log)), 0.25F));
@@ -298,7 +300,7 @@ final class SwampyForestWorldgen {
 
 	private static BlockColumnFeature deadTrunk(Block log) {
 		return new BlockColumnFeature(List.of(BlockColumnFeature.layer(UniformInt.of(2, 6), BlockStateProvider.of(log))), Direction.UP,
-				BlockPredicate.anyOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesFluids(Fluids.WATER)), false);
+				BlockPredicate.ONLY_IN_AIR_PREDICATE, false);
 	}
 
 	private static TreeFeature.Builder straightTree(Block log, Block leaves, int height, int randomA, int blobRadius,
@@ -342,7 +344,7 @@ final class SwampyForestWorldgen {
 		PlacementUtils.register(context, part.pond, features.getOrThrow(pond),
 				List.of(frequency(counts[0]), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
 		PlacementUtils.register(context, part.deadTrunks, features.getOrThrow(DEAD_TRUNK), List.of(frequency(counts[1]),
-				InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome(),
+				InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome(),
 				BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING))));
 		PlacementUtils.register(context, part.trees, features.getOrThrow(trees), List.of(treeCount != null ? treeCount : PlacementUtils.countExtra(counts[2], 0.1F, 1),
 				InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome()));
