@@ -25,6 +25,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Vampire bats: flocks of four to six appear some 40-50 blocks from a player in the biomes tagged
  * {@code eam:has_vampire_bats} (the upper underworld) with a screech the player can hear, and go straight for them.
@@ -83,7 +86,7 @@ public final class VampireBatModule {
 			return;
 		}
 		int size = VampireBatLogic.flockSize(current.minFlock(), current.maxFlock(), random.nextFloat());
-		if (summon(level, center, player, size) > 0) {
+		if (!summon(level, center, player, size).isEmpty()) {
 			warn(level, player, center, random);
 		}
 	}
@@ -92,12 +95,12 @@ public final class VampireBatModule {
 	 * Up to {@code size} vampire bats in the open air around {@code center}, all set on {@code target}; the undead
 	 * warlock calls them this way too.
 	 *
-	 * @return how many came
+	 * @return the bats that came
 	 */
-	public static int summon(ServerLevel level, Vec3 center, LivingEntity target, int size) {
+	public static List<VampireBat> summon(ServerLevel level, Vec3 center, LivingEntity target, int size) {
 		RandomSource random = level.getRandom();
-		int spawned = 0;
-		for (int i = 0; i < size * 3 && spawned < size; i++) {
+		List<VampireBat> spawned = new ArrayList<>();
+		for (int i = 0; i < size * 3 && spawned.size() < size; i++) {
 			Vec3 pos = center.add(random.nextDouble() * 3.0 - 1.5, random.nextDouble() * 2.0 - 1.0, random.nextDouble() * 3.0 - 1.5);
 			VampireBat bat = EamEntities.VAMPIRE_BAT.create(level, EntitySpawnReason.EVENT);
 			if (bat == null) {
@@ -110,7 +113,7 @@ public final class VampireBatModule {
 			bat.finalizeSpawn(level, level.getCurrentDifficultyAt(bat.blockPosition()), EntitySpawnReason.EVENT, null);
 			bat.setTarget(target);
 			level.addFreshEntity(bat);
-			spawned++;
+			spawned.add(bat);
 		}
 		return spawned;
 	}

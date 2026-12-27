@@ -149,6 +149,24 @@ public class UndeadWarlockModel extends EntityModel<UndeadWarlockRenderState> {
 				head.xRot -= 0.6F * up;
 				cloak.xRot += 0.2F * up;
 			}
+			case BLINK -> {
+				// The right arm sweeps the cloak across him, head ducked into it.
+				rightArm.xRot = Mth.lerp(up, -0.12F, -1.3F) + tremor;
+				rightArm.yRot = 0.6F * up;
+				rightArm.zRot = -0.7F * up;
+				leftArm.xRot = Mth.lerp(up, -0.12F, -0.4F);
+				head.xRot += 0.45F * up;
+				cloak.xRot += 0.5F * up;
+				cloak.zRot += 0.25F * up;
+			}
+			case RAISE -> {
+				// Both hands held out and low over the dead, palms down, head bowed to them.
+				rightArm.xRot = Mth.lerp(up, -0.12F, -0.95F) + tremor;
+				leftArm.xRot = Mth.lerp(up, -0.12F, -0.95F) - tremor;
+				rightArm.zRot = 0.15F * up;
+				leftArm.zRot = -0.15F * up;
+				head.xRot += 0.55F * up;
+			}
 			case NONE -> {
 			}
 		}

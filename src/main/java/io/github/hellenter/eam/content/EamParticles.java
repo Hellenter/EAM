@@ -88,8 +88,10 @@ public final class EamParticles {
 	/** Ghost flames licking up the Lost he blesses, tinted by the blessing (pale blue Speed, crimson Strength). */
 	public static final ParticleType<ColorParticleOption> WARLOCK_SOUL = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
 			Eam.id("warlock_soul"), FabricParticleTypes.complex(true, ColorParticleOption::codec, ColorParticleOption::streamCodec));
-	/** The black-violet smoke a flock of his bats bursts out of. */
+	/** The black-violet smoke a flock of his bats bursts out of, and he steps through. */
 	public static final SimpleParticleType WARLOCK_SHADOW = register("warlock_shadow");
+	/** Grey ash flakes he crumbles into when he dies. */
+	public static final SimpleParticleType WARLOCK_ASH = register("warlock_ash");
 
 	/** Stone chips and rust flakes knocked up where the Lost straggler drives his sword into the floor to call the Lost. */
 	public static final SimpleParticleType STRAGGLER_RUBBLE = register("straggler_rubble");
