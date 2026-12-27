@@ -140,6 +140,7 @@ public final class EamCreativeTabs {
 						output.accept(EamItems.HERBAL_HONEY);
 						output.accept(EamItems.GLOWING_POWDER);
 						output.accept(EamItems.EMBER_CHITIN);
+						output.accept(EamItems.FIRE_HEART);
 						output.acceptAll(potionStacks());
 					})
 					.build());
