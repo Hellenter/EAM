@@ -1,0 +1,9 @@
+{
+  "parent": "eam:block/feeder_body",
+  "textures": {
+    "body": "eam:block/acacia_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/acacia_feeder_post",
+    "particle": "eam:block/acacia_feeder_planks"
+  }
+}
