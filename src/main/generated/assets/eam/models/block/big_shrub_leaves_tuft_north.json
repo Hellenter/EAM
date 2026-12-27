@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8.0,
+        0.0,
+        -3.0
+      ],
+      "shade": false,
+      "to": [
+        8.0,
+        16.0,
+        0.0
+      ]
+    }
+  ],
+  "textures": {
+    "berries": "eam:block/big_shrub_leaves_wolfberries",
+    "leaves": "eam:block/big_shrub_leaves",
+    "particle": "eam:block/big_shrub_leaves",
+    "stem": "eam:block/big_shrub_stem"
+  }
+}
