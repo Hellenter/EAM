@@ -1,7 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group": "eam:feeder",
   "key": {
-    "P": "#minecraft:planks",
+    "P": "minecraft:oak_planks",
     "S": "minecraft:stick"
   },
   "pattern": [
