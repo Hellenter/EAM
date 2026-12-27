@@ -99,8 +99,9 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 				EamBlocks.GROUND_STICK.builtInRegistryHolder().key(),
 				EamBlocks.SIEVE.builtInRegistryHolder().key(),
 				EamBlocks.FOOD_DRYER.builtInRegistryHolder().key());
-		builder(BlockTags.MINEABLE_WITH_AXE).add(EamBlocks.SIEVE.builtInRegistryHolder().key(), EamBlocks.FOOD_DRYER.builtInRegistryHolder().key(), EamBlocks.FEEDER.builtInRegistryHolder().key(),
+		builder(BlockTags.MINEABLE_WITH_AXE).add(EamBlocks.SIEVE.builtInRegistryHolder().key(), EamBlocks.FOOD_DRYER.builtInRegistryHolder().key(),
 				EamBlocks.SMALL_FRIDGE.builtInRegistryHolder().key(), EamBlocks.LOCKED_CHEST.builtInRegistryHolder().key(), EamBlocks.STRIPPED_POPLAR_FENCE.builtInRegistryHolder().key());
+		EamBlocks.WOODEN_FEEDERS.forEach(feeder -> builder(BlockTags.MINEABLE_WITH_AXE).add(feeder.builtInRegistryHolder().key()));
 		builder(BlockTags.WOODEN_FENCES).add(EamBlocks.STRIPPED_POPLAR_FENCE.builtInRegistryHolder().key());
 		// Ground a blueprint's foundation may replace: natural soil, sand and stone.
 		builder(BlueprintTemplate.GROUND).forceAddTag(BlockTags.SUBSTRATE_OVERWORLD).forceAddTag(BlockTags.SAND).forceAddTag(BlockTags.BASE_STONE_OVERWORLD)

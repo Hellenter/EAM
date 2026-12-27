@@ -130,7 +130,7 @@ public class EamBlockLootProvider extends FabricBlockLootSubProvider {
 		add(EamBlocks.BIG_SHRUB_LEAVES, block -> createShearsOrSilkTouchOnlyDrop(block).withPool(berries(block, EamItems.WOLFBERRY, 2)));
 		dropSelf(EamBlocks.BIG_SHRUB_STEM);
 		// The feeder drops its feed from its block entity.
-		dropSelf(EamBlocks.FEEDER);
+		EamBlocks.WOODEN_FEEDERS.forEach(this::dropSelf);
 		dropSelf(EamBlocks.METAL_FEEDER);
 		dropSelf(EamBlocks.SMALL_FRIDGE);
 		dropSelf(EamBlocks.LOCKED_CHEST);

@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            12.0,
+            9.5,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#legs",
+          "uv": [
+            12.0,
+            12.0,
+            15.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            12.0,
+            9.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            12.0,
+            9.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            1.0,
+            9.5,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#legs",
+          "uv": [
+            1.0,
+            12.0,
+            4.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        -1.5,
+        0.0,
+        1.0
+      ],
+      "to": [
+        1.5,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            1.0,
+            9.5,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#legs",
+          "uv": [
+            1.0,
+            12.0,
+            4.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            12.0,
+            9.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            12.0,
+            9.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#legs",
+          "uv": [
+            6.5,
+            12.0,
+            9.5,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#legs",
+          "uv": [
+            12.0,
+            12.0,
+            15.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        -1.5,
+        0.0,
+        12.0
+      ],
+      "to": [
+        1.5,
+        4.0,
+        15.0
+      ]
+    }
+  ],
+  "textures": {
+    "body": "eam:block/oak_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/oak_feeder_post",
+    "particle": "eam:block/oak_feeder_planks"
+  }
+}

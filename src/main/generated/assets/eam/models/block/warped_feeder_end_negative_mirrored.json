@@ -1,0 +1,9 @@
+{
+  "parent": "eam:block/feeder_end_negative_mirrored",
+  "textures": {
+    "body": "eam:block/warped_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/warped_feeder_post",
+    "particle": "eam:block/warped_feeder_planks"
+  }
+}

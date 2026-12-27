@@ -1,0 +1,9 @@
+{
+  "parent": "eam:block/feeder_body",
+  "textures": {
+    "body": "eam:block/crimson_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/crimson_feeder_post",
+    "particle": "eam:block/crimson_feeder_planks"
+  }
+}

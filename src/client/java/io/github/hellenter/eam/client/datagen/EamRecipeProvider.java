@@ -4,6 +4,7 @@ import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.content.arrows.ArrowHeads;
 import io.github.hellenter.eam.content.brewing.BrewingModule;
 import io.github.hellenter.eam.content.brewing.SilverBrewingRecipe;
+import io.github.hellenter.eam.content.feeder.FeederModule;
 import io.github.hellenter.eam.survival.thirst.FilterFlaskRecipe;
 import io.github.hellenter.eam.survival.thirst.RawWater;
 import io.github.hellenter.eam.world.tools.DiamondGearModule;
@@ -296,23 +297,26 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STRIPPED_POPLAR_LOG), has(Items.STRIPPED_POPLAR_LOG))
 						.save(output);
 
-				// A trough of planks under a rack of sticks.
-				shaped(RecipeCategory.DECORATIONS, EamItems.FEEDER)
-						.define('P', ItemTags.PLANKS)
-						.define('S', Items.STICK)
-						.pattern("S S")
-						.pattern("P P")
-						.pattern("PPP")
-						.unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
-						.save(output);
+				// A trough of planks under a rack of sticks, of the planks' wood.
+				for (FeederModels.Wood wood : FeederModels.WOODS) {
+					shaped(RecipeCategory.DECORATIONS, wood.item())
+							.define('P', wood.planks())
+							.define('S', Items.STICK)
+							.pattern("S S")
+							.pattern("P P")
+							.pattern("PPP")
+							.group("eam:feeder")
+							.unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
+							.save(output);
+				}
 				// The wooden feeder rebuilt in metal: copper or iron ingots around it.
 				for (Item ingot : List.of(Items.COPPER_INGOT, Items.IRON_INGOT)) {
 					shaped(RecipeCategory.DECORATIONS, EamItems.METAL_FEEDER)
 							.define('I', ingot)
-							.define('F', EamItems.FEEDER)
+							.define('F', FeederModule.WOODEN_FEEDERS)
 							.pattern("I I")
 							.pattern("IFI")
-							.unlockedBy(getHasName(EamItems.FEEDER), has(EamItems.FEEDER))
+							.unlockedBy("has_wooden_feeder", has(FeederModule.WOODEN_FEEDERS))
 							.save(output, "eam:metal_feeder_from_" + BuiltInRegistries.ITEM.getKey(ingot).getPath());
 				}
 

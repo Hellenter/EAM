@@ -15,11 +15,12 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Lays the swamp plain into the overworld terrain. The final density becomes a {@link SwampyGround}: the plain's
- * surface and crust over vanilla's density, blended in by {@link SwampyFlatness}. The preliminary surface (what the
- * aquifers and surface rules read) blends to the plain's {@link SwampyHeight} the same way, and vanilla's own
- * {@code offset}, {@code factor} and {@code jaggedness} are squeezed toward sea level so that what lies under the crust
- * and on the rim stays low too. Caves below are untouched, and the biome map is not involved.
+ * Lays the swamp plain into the overworld terrain. Around each swamp vanilla's own {@code offset}, {@code factor} and
+ * {@code jaggedness} are eased toward a low, calm lowland over a broad basin ({@link SwampyForestLogic#basin}), so the
+ * hills sink toward the swamp the way vanilla's terrain flows from one biome into the next. The final density then
+ * becomes a {@link SwampyGround}: the plain's exact surface and crust over that density, blended in by the swamp's
+ * {@link SwampyFlatness}. The preliminary surface (what the aquifers and surface rules read) follows the eased terrain
+ * and blends to the plain's {@link SwampyHeight}. Caves below are untouched, and the biome map is not involved.
  *
  * <p>The chunk generator asks its random state for samplers of the functions in its settings, not in the router the
  * random state was made with, so {@link #substitute} swaps the settings' final density for the swamp one there.
@@ -28,11 +29,16 @@ public final class SwampyForestTerrain {
 	/** Routers this class rewrote, by identity, with the rewrite to apply to their aquifer settings too. */
 	private static final Map<NoiseRouter, SwampyForestTerrain> REWRITTEN = new MapMaker().weakKeys().makeMap();
 
-	/** Vanilla's offset is clamped to this and squeezed to this share of its distance from {@link #FLAT_OFFSET}. */
-	static final float OFFSET_LIMIT = 0.3F;
-	static final float OFFSET_SQUEEZE = 0.15F;
-	/** Terrain offset of the swamp plain (0 is about y 64, 0.0078 a block). */
-	static final float FLAT_OFFSET = -0.01F;
+	/**
+	 * Vanilla's terrain offset of the swamp plain, about y 66. The offset function includes vanilla's constant -0.50375
+	 * (y 63.5) and rises 1 per 128 blocks.
+	 */
+	static final float PLAIN_OFFSET = -0.50375F + 5.5F / 128.0F;
+	/**
+	 * At the bottom of the basin the land sinks by at most this much offset (40 blocks): hills are levelled to the plain,
+	 * mountains keep their shape and only lose their foot.
+	 */
+	static final float MAX_SINK = 40.0F / 128.0F;
 	/** Vanilla's terrain factor: the higher, the less the 3D noise bends the ground. Flat plains are about 6. */
 	static final float MIN_FACTOR = 12.0F;
 
@@ -49,7 +55,7 @@ public final class SwampyForestTerrain {
 	private volatile Aquifer.@Nullable Config aquifersIn;
 	private volatile Aquifer.@Nullable Config aquifersOut;
 
-	private SwampyForestTerrain(DensityFunction weight, DensityFunction height, DensityFunction vanillaFinalDensity) {
+	private SwampyForestTerrain(DensityFunction weight, DensityFunction basin, DensityFunction height, DensityFunction vanillaFinalDensity) {
 		this.weight = weight;
 		this.vanillaFinalDensity = vanillaFinalDensity;
 		this.rule = new DfRewriteRule() {
@@ -58,7 +64,7 @@ public final class SwampyForestTerrain {
 				if (function instanceof DensityFunctions.HolderHolder(Holder<DensityFunction> holder)) {
 					String name = terrainFunction(holder);
 					if (name != null) {
-						return DensityFunctions.cache(flatten(name, function, weight, height));
+						return DensityFunctions.cache(flatten(name, function, this, weight, basin, height));
 					}
 				}
 				return function.rewriteChildren(this);
@@ -72,9 +78,11 @@ public final class SwampyForestTerrain {
 			return router;
 		}
 		DensityFunction weight = DensityFunctions.cache(new SwampyFlatness(router.temperature(), router.vegetation(), router.continents(),
-				router.erosion(), router.ridges()));
+				router.erosion(), router.ridges(), false));
+		DensityFunction basin = DensityFunctions.cache(new SwampyFlatness(router.temperature(), router.vegetation(), router.continents(),
+				router.erosion(), router.ridges(), true));
 		DensityFunction height = DensityFunctions.cache(new SwampyHeight(router.vegetation()));
-		SwampyForestTerrain terrain = new SwampyForestTerrain(weight, height, router.finalDensity());
+		SwampyForestTerrain terrain = new SwampyForestTerrain(weight, basin, height, router.finalDensity());
 		DensityFunction finalDensity = new SwampyGround(terrain.rule.rewrite(router.finalDensity()), weight, height);
 		terrain.finalDensity = finalDensity;
 		// Biome depth is 0 on the plain's surface and grows by 1 every 128 blocks down, so caves keep their biomes under it.
@@ -110,14 +118,18 @@ public final class SwampyForestTerrain {
 		return this.aquifersOut;
 	}
 
-	private static DensityFunction flatten(String name, DensityFunction vanilla, DensityFunction weight, DensityFunction height) {
-		DensityFunction flat = switch (name) {
-			case "offset" -> vanilla.clamp(-OFFSET_LIMIT, OFFSET_LIMIT).mul(OFFSET_SQUEEZE).add(FLAT_OFFSET * (1.0F - OFFSET_SQUEEZE));
-			case "factor" -> DensityFunctions.max(vanilla, DensityFunctions.constant(MIN_FACTOR));
-			case "preliminary_surface_level" -> height;
-			default -> DensityFunctions.zero();
+	private static DensityFunction flatten(String name, DensityFunction vanilla, DfRewriteRule rule, DensityFunction weight,
+			DensityFunction basin, DensityFunction height) {
+		return switch (name) {
+			// Sink by up to MAX_SINK but never below the plain, and never raise land that is already lower (shores, sea).
+			case "offset" -> DensityFunctions.lerp(basin, vanilla, DensityFunctions.min(vanilla,
+					DensityFunctions.max(DensityFunctions.constant(PLAIN_OFFSET), vanilla.add(-MAX_SINK))));
+			case "factor" -> DensityFunctions.lerp(weight, vanilla, DensityFunctions.max(vanilla, DensityFunctions.constant(MIN_FACTOR)));
+			case "jaggedness" -> DensityFunctions.lerp(basin, vanilla, DensityFunctions.zero());
+			// Built from the eased offset, factor and jaggedness, then pinned to the plain inside the swamp.
+			case "preliminary_surface_level" -> DensityFunctions.lerp(weight, vanilla.rewriteChildren(rule), height);
+			default -> vanilla;
 		};
-		return DensityFunctions.lerp(weight, vanilla, flat);
 	}
 
 	/** The name of a vanilla overworld terrain function this class blends (any overworld preset), else null. */
