@@ -9,6 +9,7 @@ import io.github.hellenter.eam.content.swamp.CattailBlock;
 import io.github.hellenter.eam.content.swamp.BerryShrub;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.content.dryer.DriedFoods;
+import io.github.hellenter.eam.content.fridge.FridgeBlock;
 import io.github.hellenter.eam.content.bucket.BucketContent;
 import io.github.hellenter.eam.content.bucket.MetalBuckets;
 import io.github.hellenter.eam.content.ground.GroundItemBlock;
@@ -31,6 +32,7 @@ import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.block.dispatch.Variant;
@@ -100,8 +102,9 @@ public class EamModelProvider extends FabricModelProvider {
 		generators.registerSimpleFlatItemModel(EamBlocks.GLOWSHROOM_VINES, "_plant");
 		generators.createFurnace(EamBlocks.OBSIDIAN_BLAST_FURNACE, TexturedModel.ORIENTABLE_ONLY_TOP);
 		generators.createFurnace(EamBlocks.CLAY_OVEN, TexturedModel.ORIENTABLE_ONLY_TOP);
-		generators.createHorizontallyRotatedBlock(EamBlocks.SMALL_FRIDGE, TexturedModel.ORIENTABLE);
-		generators.createHorizontallyRotatedBlock(EamBlocks.LARGE_FRIDGE, TexturedModel.ORIENTABLE);
+		for (Block fridge : List.of(EamBlocks.SMALL_FRIDGE, EamBlocks.LARGE_FRIDGE)) {
+			fridge(generators, fridge);
+		}
 		for (Block bars : List.of(EamBlocks.SILVER_BARS, EamBlocks.MITHRIL_BARS)) {
 			generators.createBarsAndItem(bars);
 		}
@@ -113,6 +116,18 @@ public class EamModelProvider extends FabricModelProvider {
 		for (Block trapdoor : List.of(EamBlocks.SILVER_TRAPDOOR, EamBlocks.MITHRIL_TRAPDOOR)) {
 			generators.createTrapdoor(trapdoor);
 		}
+	}
+
+	/** Like a furnace: the same box turned to face the player, with the door ajar on the front while it is open. */
+	private static void fridge(BlockModelGenerators generators, Block fridge) {
+		MultiVariant closed = BlockModelGenerators.plainVariant(TexturedModel.ORIENTABLE.create(fridge, generators.modelOutput));
+		Material front = TextureMapping.getBlockTexture(fridge, "_front_open");
+		MultiVariant open = BlockModelGenerators.plainVariant(TexturedModel.ORIENTABLE.get(fridge)
+				.updateTextures(mapping -> mapping.put(TextureSlot.FRONT, front))
+				.createWithSuffix(fridge, "_open", generators.modelOutput));
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(fridge)
+				.with(BlockModelGenerators.createBooleanModelDispatch(FridgeBlock.OPEN, open, closed))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 
 	/** Untinted crosses like vanilla flowers; duckweed is a flat sheet on the water like a lily pad, without the tint. */

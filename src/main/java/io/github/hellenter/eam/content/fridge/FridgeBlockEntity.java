@@ -21,17 +21,20 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
 import java.util.stream.IntStream;
 
 /**
@@ -58,6 +61,30 @@ public class FridgeBlockEntity extends BaseContainerBlockEntity implements World
 	private long pendingCold;
 	/** How long ice lasts here against a temperate place, from the last check. */
 	private double iceFactor = 1.0;
+
+	/** Who has the fridge open: the first one plays the open sound and props the door ajar, the last one shuts it. */
+	private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
+		@Override
+		protected void onOpen(Level level, BlockPos pos, BlockState state) {
+			playSound(size.large() ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.BARREL_OPEN);
+			setOpen(state, true);
+		}
+
+		@Override
+		protected void onClose(Level level, BlockPos pos, BlockState state) {
+			playSound(size.large() ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.BARREL_CLOSE);
+			setOpen(state, false);
+		}
+
+		@Override
+		protected void openerCountChanged(Level level, BlockPos pos, BlockState state, int previous, int current) {
+		}
+
+		@Override
+		public boolean isOwnContainer(Player player) {
+			return player.containerMenu instanceof FridgeMenu menu && menu.fridge() == FridgeBlockEntity.this;
+		}
+	};
 
 	/** Hours of cold left, for the menu. */
 	private final ContainerData data = new ContainerData() {
@@ -197,12 +224,30 @@ public class FridgeBlockEntity extends BaseContainerBlockEntity implements World
 
 	@Override
 	public void startOpen(ContainerUser user) {
-		playSound(size.large() ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.BARREL_OPEN);
+		if (!remove && !user.getLivingEntity().isSpectator()) {
+			openers.incrementOpeners(user.getLivingEntity(), getLevel(), getBlockPos(), getBlockState(), user.getContainerInteractionRange());
+		}
 	}
 
 	@Override
 	public void stopOpen(ContainerUser user) {
-		playSound(size.large() ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.BARREL_CLOSE);
+		if (!remove && !user.getLivingEntity().isSpectator()) {
+			openers.decrementOpeners(user.getLivingEntity(), getLevel(), getBlockPos(), getBlockState());
+		}
+	}
+
+	@Override
+	public List<ContainerUser> getEntitiesWithContainerOpen() {
+		return openers.getEntitiesWithContainerOpen(getLevel(), getBlockPos());
+	}
+
+	/** Called by the block's scheduled tick to close the door after viewers who left without closing the menu. */
+	void recheckOpen() {
+		if (!remove) openers.recheckOpeners(getLevel(), getBlockPos(), getBlockState());
+	}
+
+	private void setOpen(BlockState state, boolean open) {
+		if (level != null && state.hasProperty(FridgeBlock.OPEN)) level.setBlockAndUpdate(worldPosition, state.setValue(FridgeBlock.OPEN, open));
 	}
 
 	private void playSound(SoundEvent sound) {
