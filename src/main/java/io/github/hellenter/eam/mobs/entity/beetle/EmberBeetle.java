@@ -42,7 +42,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /**
- * An ember beetle: a chicken-sized beetle with a shell of coal split by glowing red cracks, from the underworld's burnt
+ * An ember beetle: a rabbit-sized beetle with a shell of coal split by glowing red cracks, from the underworld's burnt
  * forest and lava caves. Small swarms of them wander about eating coal: lumps lying on the ground and the fuel out of
  * furnaces and ovens left near them. It leaves players alone unless one comes very close or hits one of the swarm;
  * its bite burns. The shell shrugs off cuts but cracks under axes, the mace and hammers, and water hurts it. When it dies

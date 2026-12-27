@@ -615,6 +615,7 @@
   "item.eam.fermented_ender_eye": "Ферментированное око Эндера",
   "item.eam.filtered_glass_flask": "Стеклянная фляга с угольно-серебряным фильтром",
   "item.eam.filtered_leather_flask": "Кожаная фляга с угольным фильтром",
+  "item.eam.fire_heart": "Огненное сердце",
   "item.eam.flask.filter": "Фильтр: %s/%s",
   "item.eam.flask.filter_spent": "Фильтр забит",
   "item.eam.flask.water": "Вода: %s/%s",

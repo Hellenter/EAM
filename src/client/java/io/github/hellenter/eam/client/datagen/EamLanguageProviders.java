@@ -641,6 +641,7 @@ public final class EamLanguageProviders {
 			builder.add(EamEntities.EMBER_BEETLE, "Ember Beetle");
 			builder.add(EamItems.EMBER_BEETLE_SPAWN_EGG, "Ember Beetle Spawn Egg");
 			builder.add(EamItems.EMBER_CHITIN, "Ember Chitin");
+			builder.add(EamItems.FIRE_HEART, "Fire Heart");
 			builder.add(EmberBeetleModule.FOOD, "Ember Beetle Food");
 			builder.add(EmberBeetleModule.CRUSHES_SHELLS, "Crushes Shells");
 			builder.add(EamEntities.DUERGAR_RAM_RIDER, "Ram Rider");
@@ -1577,6 +1578,7 @@ public final class EamLanguageProviders {
 			builder.add(EamEntities.EMBER_BEETLE, "Угольный жук");
 			builder.add(EamItems.EMBER_BEETLE_SPAWN_EGG, "Яйцо призыва угольного жука");
 			builder.add(EamItems.EMBER_CHITIN, "Раскалённый хитин");
+			builder.add(EamItems.FIRE_HEART, "Огненное сердце");
 			builder.add(EmberBeetleModule.FOOD, "Корм угольных жуков");
 			builder.add(EmberBeetleModule.CRUSHES_SHELLS, "Колет панцири");
 			builder.add(EamEntities.DUERGAR_RAM_RIDER, "Бараний всадник");
