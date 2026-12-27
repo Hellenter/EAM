@@ -146,6 +146,41 @@ class SwampyForestLogicTest {
 	}
 
 	@Test
+	void theLandAroundASwampSinksGentlyIntoIt() {
+		int cell = SwampyForestLogic.CELL;
+		int step = 8;
+		// Steepest change of the basin over one step: smoothstep over BASIN_WIDTH, with room for the outline's wobble.
+		float maxChange = 1.5F * step / SwampyForestLogic.BASIN_WIDTH * 1.4F;
+		int basinOnly = 0;
+		for (int z = 0; z < cell; z += step) {
+			float previous = Float.NaN;
+			for (int x = 0; x < cell; x += step) {
+				float basin = SwampyForestLogic.basin(TEMPERATE, x, z);
+				if (SwampyForestLogic.weight(TEMPERATE, x, z) > 0.0F) {
+					assertEquals(1.0F, basin, "the land is fully sunk wherever the swamp starts");
+				} else if (basin > 0.0F) {
+					basinOnly++;
+				}
+				if (!Float.isNaN(previous)) {
+					assertTrue(Math.abs(basin - previous) <= maxChange, "no sudden step at " + x + ", " + z + ": " + previous + " -> " + basin);
+				}
+				previous = basin;
+			}
+		}
+		assertTrue(basinOnly * step * step > 1_000_000, "a broad band around the swamp: " + basinOnly * step * step);
+	}
+
+	@Test
+	void noBasinWithoutASwamp() {
+		SwampyForestLogic.Climate hot = new FlatClimate(0.7F, 0.0F, 0.3F);
+		for (int z = 0; z < SwampyForestLogic.CELL; z += 32) {
+			for (int x = 0; x < SwampyForestLogic.CELL; x += 32) {
+				assertEquals(0.0F, SwampyForestLogic.basin(hot, x, z));
+			}
+		}
+	}
+
+	@Test
 	void noRimWithoutASwamp() {
 		SwampyForestLogic.Climate hot = new FlatClimate(0.7F, 0.0F, 0.3F);
 		for (int z = 0; z < SwampyForestLogic.CELL; z += 32) {
