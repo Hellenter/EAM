@@ -59,6 +59,11 @@ public class FridgeMenu extends AbstractContainerMenu {
 		return size;
 	}
 
+	/** The fridge this menu shows, so the fridge can tell its own viewers apart. */
+	Container fridge() {
+		return fridge;
+	}
+
 	/** Hours the ice in the fridge keeps it cold. */
 	public int hoursOfCold() {
 		return data.get(0);
