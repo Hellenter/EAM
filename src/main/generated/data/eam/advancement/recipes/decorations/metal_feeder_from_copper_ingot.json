@@ -1,27 +1,27 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_feeder": {
-      "conditions": {
-        "items": [
-          {
-            "items": "eam:feeder"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_the_recipe": {
       "conditions": {
         "recipes": "eam:metal_feeder_from_copper_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wooden_feeder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#eam:wooden_feeders"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
-      "has_feeder"
+      "has_wooden_feeder"
     ]
   ],
   "rewards": {
