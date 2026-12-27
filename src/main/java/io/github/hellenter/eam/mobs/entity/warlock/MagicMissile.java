@@ -1,11 +1,10 @@
 package io.github.hellenter.eam.mobs.entity.warlock;
 
 import io.github.hellenter.eam.content.EamEntities;
+import io.github.hellenter.eam.content.EamParticles;
 import io.github.hellenter.eam.mobs.entity.bat.VampireBat;
 import io.github.hellenter.eam.mobs.entity.lost.LostCommander;
 
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -35,8 +34,6 @@ public class MagicMissile extends Projectile {
 	/** The entity it flies after; synced so clients curve it the same way between position updates. */
 	private static final EntityDataAccessor<Integer> DATA_TARGET = SynchedEntityData.defineId(MagicMissile.class, EntityDataSerializers.INT);
 	public static final int COLOR = 0xE8202A;
-	private static final DustParticleOptions TRAIL = new DustParticleOptions(COLOR, 0.8F);
-	private static final DustParticleOptions SPARK = new DustParticleOptions(0xFF8A70, 0.6F);
 
 	private float damage = UndeadWarlockSettings.Missiles.DEFAULT.damage();
 	private double speed = UndeadWarlockSettings.Missiles.DEFAULT.speed();
@@ -101,13 +98,19 @@ public class MagicMissile extends Projectile {
 		}
 		ProjectileUtil.rotateTowardsMovement(this, 0.5F);
 		if (!server) {
-			// A thin red trail with a few bright sparks behind the arrow.
-			for (int i = 1; i < 3; i++) {
-				double t = i / 2.0;
-				level().addParticle(TRAIL, getX() - movement.x * t, getY() - movement.y * t + 0.1, getZ() - movement.z * t, 0.0, 0.0, 0.0);
+			// Crimson motes along its path, a dark curl lagging behind, and now and then a mote flung off sideways.
+			for (int i = 1; i <= 3; i++) {
+				double t = i / 3.0;
+				level().addParticle(EamParticles.WARLOCK_SPARK, getX() - movement.x * t, getY() - movement.y * t + 0.1, getZ() - movement.z * t,
+						0.0, 0.0, 0.0);
 			}
-			if (random.nextInt(2) == 0) {
-				level().addParticle(SPARK, getX(), getY() + 0.1, getZ(), 0.0, 0.0, 0.0);
+			if (tickCount % 2 == 0) {
+				level().addParticle(EamParticles.WARLOCK_SMOKE, getX() - movement.x * 1.4, getY() - movement.y * 1.4 + 0.1, getZ() - movement.z * 1.4,
+						0.0, 0.0, 0.0);
+			}
+			if (random.nextInt(3) == 0) {
+				level().addParticle(EamParticles.WARLOCK_SPARK, getX(), getY() + 0.1, getZ(), random.nextGaussian() * 0.05,
+						random.nextGaussian() * 0.05, random.nextGaussian() * 0.05);
 			}
 		}
 	}
@@ -133,12 +136,15 @@ public class MagicMissile extends Projectile {
 		fizzle();
 	}
 
-	/** A puff of red sparks, and it is gone. */
+	/** A crimson ring cracks open, motes scatter and a dark curl hangs where it was, and it is gone. */
 	private void fizzle() {
 		if (level() instanceof ServerLevel level) {
-			level.sendParticles(TRAIL, getX(), getY() + 0.1, getZ(), 8, 0.15, 0.15, 0.15, 0.0);
-			level.sendParticles(ParticleTypes.CRIT, getX(), getY() + 0.1, getZ(), 4, 0.1, 0.1, 0.1, 0.1);
-			level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 0.6F, 1.6F + random.nextFloat() * 0.3F);
+			double y = getY() + 0.1;
+			level.sendParticles(EamParticles.WARLOCK_BURST, getX(), y, getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+			level.sendParticles(EamParticles.WARLOCK_SPARK, getX(), y, getZ(), 10, 0.1, 0.1, 0.1, 0.12);
+			level.sendParticles(EamParticles.WARLOCK_SMOKE, getX(), y, getZ(), 3, 0.12, 0.12, 0.12, 0.01);
+			level.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 1.2F, 0.6F + random.nextFloat() * 0.2F);
+			level.playSound(null, getX(), getY(), getZ(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 0.5F, 1.8F + random.nextFloat() * 0.2F);
 		}
 		discard();
 	}
