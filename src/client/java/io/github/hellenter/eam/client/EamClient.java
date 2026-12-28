@@ -57,6 +57,7 @@ import io.github.hellenter.eam.client.mobs.centurion.LostCenturionRenderer;
 import io.github.hellenter.eam.client.mobs.draugr.DraugrModel;
 import io.github.hellenter.eam.client.mobs.draugr.DraugrRenderer;
 import io.github.hellenter.eam.client.mobs.duergar.DuergarModel;
+import io.github.hellenter.eam.client.mobs.duergar.DuergarBombRenderer;
 import io.github.hellenter.eam.client.mobs.duergar.DuergarRenderer;
 import io.github.hellenter.eam.mobs.entity.duergar.DuergarRenegade;
 import io.github.hellenter.eam.mobs.entity.duergar.DuergarRamRider;
@@ -220,6 +221,9 @@ public class EamClient implements ClientModInitializer {
 		registerYagaFx(EamParticles.WARLOCK_SOUL, YagaFxParticle.Style.WARLOCK_SOUL);
 		registerYagaFx(EamParticles.WARLOCK_SHADOW, YagaFxParticle.Style.WARLOCK_SHADOW);
 		registerYagaFx(EamParticles.WARLOCK_ASH, YagaFxParticle.Style.WARLOCK_ASH);
+		registerYagaFx(EamParticles.BOMB_SMOKE, YagaFxParticle.Style.BOMB_SMOKE);
+		registerYagaFx(EamParticles.BOMB_FUSE_SMOKE, YagaFxParticle.Style.SOOT);
+		registerYagaFx(EamParticles.BOMB_FUSE_SPARK, YagaFxParticle.Style.SPARK);
 		ParticleProviderRegistry.getInstance().register(EamParticles.KOSCHEI_RAVEN, KoscheiRavenParticle.Provider::new);
 		registerAmbient(EamParticles.UNDERWORLD_SPORE, UnderworldAmbientParticle.Style.SPORE);
 		registerAmbient(EamParticles.UNDERWORLD_ASH, UnderworldAmbientParticle.Style.ASH);
@@ -278,7 +282,7 @@ public class EamClient implements ClientModInitializer {
 		EntityRendererRegistry.register(EamEntities.LOST_ARROW, LostArrowRenderer::new);
 		EntityRendererRegistry.register(EamEntities.NET_SHOT, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(EamEntities.WEB_SHOT, ThrownItemRenderer::new);
-		EntityRendererRegistry.register(EamEntities.DUERGAR_BOMB, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(EamEntities.DUERGAR_BOMB, DuergarBombRenderer::new);
 		ModelLayerRegistry.registerModelLayer(PillagerGuardModel.LAYER, PillagerGuardModel::createLayer);
 		EntityRendererRegistry.register(EamEntities.PILLAGER_GUARD, PillagerGuardRenderer::new);
 		EntityRendererRegistry.register(EamEntities.GUARD_AXE, KingAxeRenderer::guard);

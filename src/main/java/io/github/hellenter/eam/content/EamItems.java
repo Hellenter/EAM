@@ -496,11 +496,11 @@ public final class EamItems {
 			new Item.Properties().spawnEgg(EamEntities.CAVE_RAM));
 	public static final Item EMBER_BEETLE_SPAWN_EGG = register("ember_beetle_spawn_egg", SpawnEggItem::new,
 			new Item.Properties().spawnEgg(EamEntities.EMBER_BEETLE));
-	/** A plate of an ember beetle's shell, still hot: burns half as long again as coal. */
+	/** A plate of an ember beetle's shell, still hot: burns half as long again as coal, and does not burn up in fire. */
 	public static final Item EMBER_CHITIN = register("ember_chitin", Item::new,
-			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BLAZE_ROD));
-	/** The smouldering heart of an ember beetle, a rare drop: brews light fire resistance in the silver stand. */
-	public static final Item FIRE_HEART = register("fire_heart", Item::new, new Item.Properties());
+			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BLAZE_ROD).fireResistant());
+	/** The smouldering heart of an ember beetle, a rare drop that fire cannot burn: brews light fire resistance. */
+	public static final Item FIRE_HEART = register("fire_heart", Item::new, new Item.Properties().fireResistant());
 	/** Brings the leader with his whole squad, each on his ram. */
 	public static final Item DUERGAR_RAM_RIDER_SPAWN_EGG = register("duergar_ram_rider_spawn_egg", SpawnEggItem::new,
 			new Item.Properties().spawnEgg(EamEntities.DUERGAR_RAM_RIDER));
