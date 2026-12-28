@@ -1,13 +1,68 @@
 {
-  "variants": {
-    "berries=0": {
-      "model": "eam:block/big_shrub_leaves"
+  "multipart": [
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves"
+      },
+      "when": {
+        "berries": "0|1"
+      }
     },
-    "berries=1": {
-      "model": "eam:block/big_shrub_leaves"
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_berries"
+      },
+      "when": {
+        "berries": "2"
+      }
     },
-    "berries=2": {
-      "model": "eam:block/big_shrub_leaves_berries"
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_tuft_down"
+      },
+      "when": {
+        "down": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_tuft_up"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_tuft_north"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_tuft_south"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_tuft_west"
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/big_shrub_leaves_tuft_east"
+      },
+      "when": {
+        "east": "false"
+      }
     }
-  }
+  ]
 }

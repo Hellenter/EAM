@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.fallenlord;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.Eam;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.content.EamParticles;
@@ -1084,10 +1086,11 @@ public class FallenLord extends Monster implements BuildingAware {
 				double progress = horizontal2(position().subtract(dashStart)) / dashLength;
 				double reach = FallenLordLogic.DASH_HIT_RADIUS * FallenLordLogic.alongDash(spearDash.startReach(), spearDash.endReach(), progress);
 				float damage = one.dashDamage() * (float) FallenLordLogic.alongDash(spearDash.startDamage(), spearDash.endDamage(), progress);
-				// Everyone in the way is hit, each once per dash.
+				// Everyone in the way is hit, each once per dash; it goes through shields, half as hard through a heavy one.
 				for (LivingEntity victim : victimsWithin(reach)) {
 					if (!dashHits.contains(victim.getUUID())
-							&& strike(level, victim, damageSources().source(FallenLordModule.DASH_DAMAGE, this), damage, 1.0F)) {
+							&& strike(level, victim, damageSources().source(FallenLordModule.DASH_DAMAGE, this),
+									HeavyShields.pierced(victim, this, damage), 1.0F)) {
 						dashHits.add(victim.getUUID());
 						actionHit = true;
 					}
@@ -1444,8 +1447,12 @@ public class FallenLord extends Monster implements BuildingAware {
 		boolean blocked = shield != null && target.isBlocking()
 				&& FallenLordLogic.shieldCovers(target.getYHeadRot(), getX() - target.getX(), getZ() - target.getZ());
 		if (blocked) {
-			// Through the shield: part of the blow lands, and the shield is knocked out of the guard.
+			// Through the shield: part of the blow lands, and the shield is knocked out of the guard. Without a parry to
+			// follow (phase one), a heavy shield halves what goes through.
 			damage *= heavy.blockedShare();
+			if (phase() != 2) {
+				damage = HeavyShields.pierced(target, this, damage);
+			}
 			knockShieldOut(level, target, heavy.shieldSeconds());
 			level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SHIELD_BREAK, getSoundSource(), 1.0F, 0.7F);
 			openParry(level, target);
@@ -1639,10 +1646,12 @@ public class FallenLord extends Monster implements BuildingAware {
 			if (horizontalDistanceTo(target) <= FallenLordLogic.COMBO_KICK_REACH + REACH_SLACK && Math.abs(target.getY() - getY()) < 2.5
 					&& hasLineOfSight(target)) {
 				playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.2F, 0.7F);
-				knockShieldOut(level, target, settings().shieldBreak().seconds());
 				FallenLordSettings.Stance stance = settings().later().stance();
+				// The kick lands through the shield it knocks aside; a heavy one halves it.
+				float kick = HeavyShields.pierced(target, this, stance.kickDamage());
+				knockShieldOut(level, target, settings().shieldBreak().seconds());
 				target.damageCooldownTime = 0;
-				strike(level, target, damageSources().mobAttack(this), stance.kickDamage(), stance.kickPush());
+				strike(level, target, damageSources().mobAttack(this), kick, stance.kickPush());
 			}
 		}
 	}
@@ -1935,6 +1944,10 @@ public class FallenLord extends Monster implements BuildingAware {
 		FallenLordSettings.ShieldBreak shieldBreak = settings().shieldBreak().forPhase(phase());
 		BlockStreak streak = FallenLordLogic.addBlock(blockStreaks.getOrDefault(defender.getUUID(), BlockStreak.NONE), level.getGameTime(),
 				shieldBreak, random.nextDouble());
+		if (streak.hits() == 1 && HeavyShields.raised(defender)) {
+			// A heavy shield holds out a couple of blows longer.
+			streak = new BlockStreak(1, streak.lastTick(), HeavyShieldLogic.knockingBlow(streak.needed(), 0, true));
+		}
 		if (!FallenLordLogic.breaksShield(streak)) {
 			blockStreaks.put(defender.getUUID(), streak);
 			return;

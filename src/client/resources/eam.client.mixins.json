@@ -10,14 +10,17 @@
 		"content.talisman.FirstPersonHandsAndItemsMixin",
 		"survival.hunger.AbstractContainerScreenAccessor",
 		"survival.hunger.HudMixin",
+		"survival.cold.FrostOverlayMixin",
 		"survival.thirst.GuiGraphicsExtractorMixin",
 		"world.bloodmoon.FogRendererMixin",
 		"world.bloodmoon.SkyRendererMixin",
 		"world.bluemoon.FogRendererMixin",
 		"world.bluemoon.SkyRendererMixin",
+		"world.weather.WeatherFogMixin",
 		"world.darkness.LightmapRenderStateExtractorMixin",
 		"mobs.yaga.YagaStormLevelMixin",
 		"world.forging.AnvilScreenMixin",
+		"world.shield.LocalPlayerShieldMixin",
 		"mobs.villager.MerchantScreenMixin"
 	],
 	"injectors": {

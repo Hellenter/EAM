@@ -34,7 +34,7 @@ public final class EamCreativeTabs {
 			Items.TIPPED_ARROW);
 
 	public static final CreativeModeTab SURVIVAL = register("survival", () -> new ItemStack(EamItems.LEATHER_FLASK),
-			EamItems.LEATHER_THREAD, EamItems.LEATHER_FLASK, EamItems.FILTERED_LEATHER_FLASK, EamItems.FILTERED_GLASS_FLASK, EamItems.CAMP_FIRE, EamItems.CLAY_OVEN, EamItems.FOOD_DRYER, EamItems.UNLIT_TORCH, EamItems.SIEVE, EamItems.FEEDER, EamItems.METAL_FEEDER,
+			EamItems.LEATHER_THREAD, EamItems.LEATHER_FLASK, EamItems.FILTERED_LEATHER_FLASK, EamItems.FILTERED_GLASS_FLASK, EamItems.CAMP_FIRE, EamItems.CLAY_OVEN, EamItems.FOOD_DRYER, EamItems.UNLIT_TORCH, EamItems.SIEVE, EamItems.WOODEN_FEEDERS, EamItems.METAL_FEEDER,
 			EamItems.SMALL_FRIDGE, EamItems.LARGE_FRIDGE, EamItems.LOCKED_CHEST,
 			EamItems.PEBBLE, EamItems.FLINT_SHARD, EamItems.FLINT_HATCHET, EamItems.FLINT_AXE, EamItems.FLINT_KNIFE,
 			EamItems.SLINGSHOT, EamItems.COPPER_POWER_SLINGSHOT, EamItems.SILVER_POWER_SLINGSHOT, EamItems.IRON_POWER_SLINGSHOT,
@@ -58,7 +58,7 @@ public final class EamCreativeTabs {
 			EamItems.DRIED_BEEF, EamItems.DRIED_PORKCHOP, EamItems.DRIED_MUTTON, EamItems.DRIED_CHICKEN, EamItems.DRIED_RABBIT,
 			EamItems.DRIED_WOLF_MEAT, EamItems.DRIED_COD, EamItems.DRIED_SALMON,
 			EamItems.DUCKWEED, EamItems.CATTAIL, EamItems.SWAMP_GRASS, EamItems.TALL_SWAMP_GRASS, EamItems.SWAMP_SHRUB, EamItems.DENSE_SHRUB, EamItems.BIG_SHRUB_STEM, EamItems.BIG_SHRUB_LEAVES, EamItems.CRANBERRY, EamItems.WOLFBERRY, EamItems.FIREWEED,
-			EamItems.MARSH_MARIGOLD, EamItems.SHELF_MUSHROOM, EamItems.GARLIC, EamItems.WILD_GARLIC, EamItems.HOLLOW_LOGS, EamItems.STRIPPED_POPLAR_FENCE,
+			EamItems.MARSH_MARIGOLD, EamItems.SHELF_MUSHROOM, EamItems.GARLIC, EamItems.WILD_GARLIC, EamItems.MANURE, EamItems.HOLLOW_LOGS, EamItems.STRIPPED_POPLAR_FENCE,
 			EamItems.CHANTERELLE_CAP, EamItems.CHANTERELLE_STEM, EamItems.CHAMPIGNON_CAP, EamItems.GLOWING_CHAMPIGNON_CAP,
 			EamItems.BURNT_MUSHROOM_CAP, EamItems.BURNT_MUSHROOM_STEM, EamItems.SMOLDERING_MUSHROOM_CAP, EamItems.GLOWSHROOM_VINES, EamItems.GLOWSHROOM, EamItems.GLOWSHROOM_LAMP,
 			EamItems.VAMPIRE_HEART, EamItems.HEART_IN_JAR, EamItems.LESHY_ANTLER, EamItems.CURSED_HORSE_SKULL);
@@ -91,6 +91,7 @@ public final class EamCreativeTabs {
 	public static final CreativeModeTab COMBAT = register("combat", () -> new ItemStack(EamItems.SILVER_SWORD),
 			EamItems.SILVER_SWORD, EamItems.ANCIENT_METAL_SWORD, EamItems.MITHRIL_SWORD, EamItems.ADAMANTIUM_SWORD,
 			EamItems.SILVER_SPEAR, EamItems.ANCIENT_METAL_SPEAR, EamItems.MITHRIL_SPEAR, EamItems.ADAMANTIUM_SPEAR,
+			EamItems.ANCIENT_METAL_SHIELD, EamItems.MITHRIL_SHIELD, EamItems.ADAMANTIUM_SHIELD, EamItems.NETHERITE_SHIELD,
 			EamItems.COPPER_ARROW, EamItems.SILVER_ARROW, EamItems.IRON_ARROW, EamItems.ANCIENT_METAL_ARROW, EamItems.MITHRIL_ARROW,
 			EamItems.LONGBOW,
 			EamItems.COPPER_CHAINMAIL_HELMET, EamItems.COPPER_CHAINMAIL_CHESTPLATE, EamItems.COPPER_CHAINMAIL_LEGGINGS,
@@ -122,6 +123,7 @@ public final class EamCreativeTabs {
 
 	public static final CreativeModeTab WORKSHOP = register("workshop", () -> new ItemStack(EamItems.COPPER_ANVIL),
 			EamItems.COPPER_ANVIL, EamItems.SILVER_ANVIL, EamItems.MITHRIL_ANVIL, EamItems.ADAMANTIUM_ANVIL, EamItems.OBSIDIAN_BLAST_FURNACE,
+			EamItems.NETHER_BRICK_BLAST_FURNACE,
 			EamItems.SILVER_BREWING_STAND,
 			EamItems.SILVER_BARS, EamItems.SILVER_DOOR, EamItems.SILVER_TRAPDOOR,
 			EamItems.MITHRIL_BARS, EamItems.MITHRIL_DOOR, EamItems.MITHRIL_TRAPDOOR,
@@ -140,6 +142,7 @@ public final class EamCreativeTabs {
 						output.accept(EamItems.HERBAL_HONEY);
 						output.accept(EamItems.GLOWING_POWDER);
 						output.accept(EamItems.EMBER_CHITIN);
+						output.accept(EamItems.FIRE_HEART);
 						output.acceptAll(potionStacks());
 					})
 					.build());

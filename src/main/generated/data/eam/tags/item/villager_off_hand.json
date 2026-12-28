@@ -1,5 +1,6 @@
 {
   "values": [
-    "minecraft:shield"
+    "minecraft:shield",
+    "#eam:metal_shields"
   ]
 }

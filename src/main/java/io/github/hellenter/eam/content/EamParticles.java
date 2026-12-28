@@ -75,6 +75,24 @@ public final class EamParticles {
 	/** Black soot with a dried-blood rim behind his marking arrow, and puffing where it marks someone. */
 	public static final SimpleParticleType MARK_TRAIL = register("mark_trail");
 
+	/** Crimson motes shed by the undead warlock's missile, and the sparks his casting hand gives off. */
+	public static final SimpleParticleType WARLOCK_SPARK = register("warlock_spark");
+	/** The dark maroon curl that trails his missile. */
+	public static final SimpleParticleType WARLOCK_SMOKE = register("warlock_smoke");
+	/** A crimson ring cracking open where his missile strikes, hits a wall or is knocked down. */
+	public static final SimpleParticleType WARLOCK_BURST = register("warlock_burst");
+	/** Glyphs glowing round his hands while he casts. */
+	public static final SimpleParticleType WARLOCK_RUNE = register("warlock_rune");
+	/** Pale grey-violet strokes of his gust, sent with count 0 so the "velocity" is their flight. */
+	public static final SimpleParticleType WARLOCK_GUST = register("warlock_gust");
+	/** Ghost flames licking up the Lost he blesses, tinted by the blessing (pale blue Speed, crimson Strength). */
+	public static final ParticleType<ColorParticleOption> WARLOCK_SOUL = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
+			Eam.id("warlock_soul"), FabricParticleTypes.complex(true, ColorParticleOption::codec, ColorParticleOption::streamCodec));
+	/** The black-violet smoke a flock of his bats bursts out of, and he steps through. */
+	public static final SimpleParticleType WARLOCK_SHADOW = register("warlock_shadow");
+	/** Grey ash flakes he crumbles into when he dies. */
+	public static final SimpleParticleType WARLOCK_ASH = register("warlock_ash");
+
 	/** Stone chips and rust flakes knocked up where the Lost straggler drives his sword into the floor to call the Lost. */
 	public static final SimpleParticleType STRAGGLER_RUBBLE = register("straggler_rubble");
 
@@ -85,6 +103,10 @@ public final class EamParticles {
 	/** Ember beetles: sparks rising off the cracks in their shell and bursting out when one dies, and the black crumbs of the coal it eats. */
 	public static final SimpleParticleType EMBER_BEETLE_SPARK = register("ember_beetle_spark");
 	public static final SimpleParticleType EMBER_BEETLE_CRUMB = register("ember_beetle_crumb");
+	/** Bits of manure scattered when it is spread on a crop, and dust of a withered crop that dies. */
+	public static final SimpleParticleType MANURE_CRUMB = register("manure_crumb");
+	/** Small green leaves rising off a withered crop that bone meal or manure brings back. */
+	public static final SimpleParticleType REVIVE_LEAF = register("revive_leaf");
 
 	/**
 	 * Underworld biome ambience, spawned by the biomes themselves around the player: pale spores drifting up in the
@@ -104,8 +126,21 @@ public final class EamParticles {
 	/** Embers drifting up out of a smoldering shambler's cracks. */
 	public static final SimpleParticleType SHAMBLER_EMBER = registerAmbient("shambler_ember");
 
+	/**
+	 * Underworld weather, spawned by each client around its own camera: snow driven sideways by an ice storm, stone grit,
+	 * glowing spores or damp drops hanging in the murk, and the breath of a player in the cold.
+	 */
+	public static final SimpleParticleType ICE_STORM_FLAKE = registerAmbient("ice_storm_flake");
+	public static final SimpleParticleType MURK_DUST = registerAmbient("murk_dust");
+	public static final SimpleParticleType MURK_SPORE = registerAmbient("murk_spore");
+	public static final SimpleParticleType MURK_MIST = registerAmbient("murk_mist");
+	public static final SimpleParticleType COLD_BREATH = registerAmbient("cold_breath");
+
 	/** Steam rising off boiling water in a cauldron over a fire. */
 	public static final SimpleParticleType CAULDRON_STEAM = registerAmbient("cauldron_steam");
+
+	/** A pale steel arc rolling out from a shield whose Repulse throws back those in front of it. */
+	public static final SimpleParticleType SHIELD_REPULSE = register("shield_repulse");
 
 	private EamParticles() {
 	}

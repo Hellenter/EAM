@@ -31,6 +31,7 @@ import io.github.hellenter.eam.world.crafting.CraftingTags;
 import io.github.hellenter.eam.world.forging.ForgingTags;
 import io.github.hellenter.eam.world.mining.HandBreakingModule;
 import io.github.hellenter.eam.world.mithril.MithrilModule;
+import io.github.hellenter.eam.world.smelting.FurnaceHeatModule;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -149,7 +150,10 @@ public final class EamLanguageProviders {
 			builder.add(ForgingTags.HAMMER_TIERS.get(2), "Anvil Hammers: Tier 3");
 			builder.add("gui.eam.anvil.too_weak", "This anvil is too weak for it");
 			builder.add("enchantment.eam.arrow_recovery", "Arrow Recovery");
-			builder.add("enchantment.eam.light_as_a_feather", "Light as a Feather");
+			builder.add("enchantment.eam.light_as_a_feather", "Lightness");
+			builder.add("enchantment.eam.onslaught", "Onslaught");
+			builder.add("enchantment.eam.absorption", "Absorption");
+			builder.add("enchantment.eam.repulse", "Repulse");
 			builder.add("enchantment.eam.harvest", "Harvest");
 			builder.add("container.eam.villager.trade", "Trade");
 			builder.add("container.eam.villager.inventory", "Inventory");
@@ -407,7 +411,19 @@ public final class EamLanguageProviders {
 			builder.add("block.eam.camp_fire.needs_sticks", "Put at least %s sticks on the fire to light it");
 			builder.add("eam.mining.needs_axe", "You need an axe to chop this");
 			builder.add(EamBlocks.SIEVE, "Sieve");
-			builder.add(EamBlocks.FEEDER, "Feeder");
+			builder.add(EamBlocks.FEEDER, "Oak Feeder");
+			builder.add(EamBlocks.SPRUCE_FEEDER, "Spruce Feeder");
+			builder.add(EamBlocks.BIRCH_FEEDER, "Birch Feeder");
+			builder.add(EamBlocks.JUNGLE_FEEDER, "Jungle Feeder");
+			builder.add(EamBlocks.ACACIA_FEEDER, "Acacia Feeder");
+			builder.add(EamBlocks.DARK_OAK_FEEDER, "Dark Oak Feeder");
+			builder.add(EamBlocks.MANGROVE_FEEDER, "Mangrove Feeder");
+			builder.add(EamBlocks.CHERRY_FEEDER, "Cherry Feeder");
+			builder.add(EamBlocks.PALE_OAK_FEEDER, "Pale Oak Feeder");
+			builder.add(EamBlocks.BAMBOO_FEEDER, "Bamboo Feeder");
+			builder.add(EamBlocks.CRIMSON_FEEDER, "Crimson Feeder");
+			builder.add(EamBlocks.WARPED_FEEDER, "Warped Feeder");
+			builder.add(EamBlocks.POPLAR_FEEDER, "Poplar Feeder");
 			builder.add(EamBlocks.METAL_FEEDER, "Metal Feeder");
 			builder.add("container.eam.feeder.fed", "Fed today: %s/%s");
 			builder.add(EamBlocks.SMALL_FRIDGE, "Wooden Icebox");
@@ -629,6 +645,7 @@ public final class EamLanguageProviders {
 			builder.add(EamEntities.EMBER_BEETLE, "Ember Beetle");
 			builder.add(EamItems.EMBER_BEETLE_SPAWN_EGG, "Ember Beetle Spawn Egg");
 			builder.add(EamItems.EMBER_CHITIN, "Ember Chitin");
+			builder.add(EamItems.FIRE_HEART, "Fire Heart");
 			builder.add(EmberBeetleModule.FOOD, "Ember Beetle Food");
 			builder.add(EmberBeetleModule.CRUSHES_SHELLS, "Crushes Shells");
 			builder.add(EamEntities.DUERGAR_RAM_RIDER, "Ram Rider");
@@ -672,6 +689,12 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.GARLIC, "Garlic");
 			builder.add(EamBlocks.GARLIC_CROP, "Garlic");
 			builder.add(EamBlocks.WILD_GARLIC, "Wild Garlic");
+			builder.add(EamItems.MANURE, "Manure");
+			builder.add(EamBlocks.WITHERED_WHEAT, "Withered Wheat");
+			builder.add(EamBlocks.WITHERED_CARROTS, "Withered Carrots");
+			builder.add(EamBlocks.WITHERED_POTATOES, "Withered Potatoes");
+			builder.add(EamBlocks.WITHERED_BEETROOTS, "Withered Beetroots");
+			builder.add(EamBlocks.WITHERED_GARLIC, "Withered Garlic");
 			builder.add(EamItems.GARLIC_ORCHID_MIX, "Garlic and Orchid Mix");
 			builder.add("effect.eam.garlic", "Garlic Breath");
 			builder.add("effect.eam.black_blood", "Black Blood");
@@ -849,6 +872,10 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.ADAMANTIUM_PLATE, "Adamantium Plate");
 			builder.add(EamItems.ADAMANTIUM_SWORD, "Adamantium Sword");
 			builder.add(EamItems.ADAMANTIUM_SPEAR, "Adamantium Spear");
+			builder.add(EamItems.ANCIENT_METAL_SHIELD, "Ancient Metal Shield");
+			builder.add(EamItems.MITHRIL_SHIELD, "Mithril Shield");
+			builder.add(EamItems.ADAMANTIUM_SHIELD, "Adamantium Shield");
+			builder.add(EamItems.NETHERITE_SHIELD, "Netherite Shield");
 			builder.add(EamItems.ADAMANTIUM_SHOVEL, "Adamantium Shovel");
 			builder.add(EamItems.ADAMANTIUM_PICKAXE, "Adamantium Pickaxe");
 			builder.add(EamItems.ADAMANTIUM_AXE, "Adamantium Axe");
@@ -878,6 +905,8 @@ public final class EamLanguageProviders {
 		private static void mithril(TranslationBuilder builder) {
 			builder.add(EamBlocks.OBSIDIAN_BLAST_FURNACE, "Obsidian Blast Furnace");
 			builder.add("container.eam.obsidian_blast_furnace", "Obsidian Blast Furnace");
+			builder.add(EamBlocks.NETHER_BRICK_BLAST_FURNACE, "Nether Brick Blast Furnace");
+			builder.add("container.eam.nether_brick_blast_furnace", "Nether Brick Blast Furnace");
 			builder.add(EamBlocks.CLAY_OVEN, "Clay Oven");
 			builder.add("container.eam.clay_oven", "Clay Oven");
 			builder.add(EamItems.MITHRIL_ORE, "Mithril Ore");
@@ -942,7 +971,8 @@ public final class EamLanguageProviders {
 			builder.add(EamBlocks.MITHRIL_ANVIL, "Mithril Anvil");
 			builder.add(MithrilGear.TOOL_MATERIALS, "Mithril Tool Materials");
 			builder.add(MithrilGear.REPAIRS_ARMOR, "Mithril Armor Repair Materials");
-			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Smelted Only in the Obsidian Blast Furnace");
+			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Smelted Only in the Obsidian Blast Furnace or Hotter");
+			builder.add(FurnaceHeatModule.NETHER_FURNACE_ONLY, "Smelted Only in the Nether Brick Blast Furnace");
 			builder.add(ForgingTags.HAMMER_TIERS.get(3), "Anvil Hammers: Tier 4");
 			builder.add(CraftingTags.KNIFE_TIERS.get(3), "Crafting Table Knives: Tier 4");
 			builder.add(CraftingTags.SAW_TIERS.get(3), "Saws: Tier 4");
@@ -962,6 +992,9 @@ public final class EamLanguageProviders {
 			builder.add("event.eam.blood_moon.end", "The blood moon has set.");
 			builder.add("commands.eam.blood_moon.active", "Day %s: the blood moon is up");
 			builder.add("commands.eam.blood_moon.next", "Day %s: the next blood moon is on day %s");
+			builder.add("commands.eam.underworld_weather.status", "Underworld: ice storm %s; murk %s");
+			builder.add("commands.eam.underworld_weather.on", "blowing, %s:%02d left");
+			builder.add("commands.eam.underworld_weather.off", "calm, starts in %s:%02d");
 			builder.add(BloodMoonModule.ARMORED, "Armored Under a Blood Moon");
 			builder.add(BloodMoonModule.ARMED, "Armed Under a Blood Moon");
 			builder.add(BloodMoonModule.HUNTERS, "Hunt Animals Under a Blood Moon");
@@ -1066,7 +1099,10 @@ public final class EamLanguageProviders {
 			builder.add(ForgingTags.HAMMER_TIERS.get(2), "Молотки для наковальни: тир 3");
 			builder.add("gui.eam.anvil.too_weak", "Эта наковальня слишком слабая");
 			builder.add("enchantment.eam.arrow_recovery", "Возврат стрел");
-			builder.add("enchantment.eam.light_as_a_feather", "Лёгкий как пух");
+			builder.add("enchantment.eam.light_as_a_feather", "Лёгкость");
+			builder.add("enchantment.eam.onslaught", "Натиск");
+			builder.add("enchantment.eam.absorption", "Поглощение");
+			builder.add("enchantment.eam.repulse", "Отбрасывание");
 			builder.add("enchantment.eam.harvest", "Урожай");
 			builder.add("container.eam.villager.trade", "Торговать");
 			builder.add("container.eam.villager.inventory", "Инвентарь");
@@ -1324,7 +1360,19 @@ public final class EamLanguageProviders {
 			builder.add("block.eam.camp_fire.needs_sticks", "Чтобы разжечь костёр, положите в него не меньше %s палок");
 			builder.add("eam.mining.needs_axe", "Чтобы срубить это, нужен топор");
 			builder.add(EamBlocks.SIEVE, "Сито");
-			builder.add(EamBlocks.FEEDER, "Кормушка");
+			builder.add(EamBlocks.FEEDER, "Дубовая кормушка");
+			builder.add(EamBlocks.SPRUCE_FEEDER, "Еловая кормушка");
+			builder.add(EamBlocks.BIRCH_FEEDER, "Берёзовая кормушка");
+			builder.add(EamBlocks.JUNGLE_FEEDER, "Тропическая кормушка");
+			builder.add(EamBlocks.ACACIA_FEEDER, "Акациевая кормушка");
+			builder.add(EamBlocks.DARK_OAK_FEEDER, "Кормушка из тёмного дуба");
+			builder.add(EamBlocks.MANGROVE_FEEDER, "Мангровая кормушка");
+			builder.add(EamBlocks.CHERRY_FEEDER, "Вишнёвая кормушка");
+			builder.add(EamBlocks.PALE_OAK_FEEDER, "Кормушка из бледного дуба");
+			builder.add(EamBlocks.BAMBOO_FEEDER, "Бамбуковая кормушка");
+			builder.add(EamBlocks.CRIMSON_FEEDER, "Багровая кормушка");
+			builder.add(EamBlocks.WARPED_FEEDER, "Искажённая кормушка");
+			builder.add(EamBlocks.POPLAR_FEEDER, "Тополиная кормушка");
 			builder.add(EamBlocks.METAL_FEEDER, "Металлическая кормушка");
 			builder.add("container.eam.feeder.fed", "Поели сегодня: %s/%s");
 			builder.add(EamBlocks.SMALL_FRIDGE, "Маленький холодильник");
@@ -1553,6 +1601,7 @@ public final class EamLanguageProviders {
 			builder.add(EamEntities.EMBER_BEETLE, "Угольный жук");
 			builder.add(EamItems.EMBER_BEETLE_SPAWN_EGG, "Яйцо призыва угольного жука");
 			builder.add(EamItems.EMBER_CHITIN, "Раскалённый хитин");
+			builder.add(EamItems.FIRE_HEART, "Огненное сердце");
 			builder.add(EmberBeetleModule.FOOD, "Корм угольных жуков");
 			builder.add(EmberBeetleModule.CRUSHES_SHELLS, "Колет панцири");
 			builder.add(EamEntities.DUERGAR_RAM_RIDER, "Бараний всадник");
@@ -1596,6 +1645,12 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.GARLIC, "Чеснок");
 			builder.add(EamBlocks.GARLIC_CROP, "Чеснок");
 			builder.add(EamBlocks.WILD_GARLIC, "Дикий чеснок");
+			builder.add(EamItems.MANURE, "Навоз");
+			builder.add(EamBlocks.WITHERED_WHEAT, "Увядающая пшеница");
+			builder.add(EamBlocks.WITHERED_CARROTS, "Увядающая морковь");
+			builder.add(EamBlocks.WITHERED_POTATOES, "Увядающий картофель");
+			builder.add(EamBlocks.WITHERED_BEETROOTS, "Увядающая свёкла");
+			builder.add(EamBlocks.WITHERED_GARLIC, "Увядающий чеснок");
 			builder.add(EamItems.GARLIC_ORCHID_MIX, "Смесь чеснока и орхидеи");
 			builder.add("effect.eam.garlic", "Чесночный дух");
 			builder.add("effect.eam.black_blood", "Чёрная кровь");
@@ -1772,6 +1827,10 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.ADAMANTIUM_PLATE, "Адамантиевая пластина");
 			builder.add(EamItems.ADAMANTIUM_SWORD, "Адамантиевый меч");
 			builder.add(EamItems.ADAMANTIUM_SPEAR, "Адамантиевое копьё");
+			builder.add(EamItems.ANCIENT_METAL_SHIELD, "Щит из древнего металла");
+			builder.add(EamItems.MITHRIL_SHIELD, "Мифриловый щит");
+			builder.add(EamItems.ADAMANTIUM_SHIELD, "Адамантиевый щит");
+			builder.add(EamItems.NETHERITE_SHIELD, "Незеритовый щит");
 			builder.add(EamItems.ADAMANTIUM_SHOVEL, "Адамантиевая лопата");
 			builder.add(EamItems.ADAMANTIUM_PICKAXE, "Адамантиевая кирка");
 			builder.add(EamItems.ADAMANTIUM_AXE, "Адамантиевый топор");
@@ -1801,6 +1860,8 @@ public final class EamLanguageProviders {
 		private static void mithril(TranslationBuilder builder) {
 			builder.add(EamBlocks.OBSIDIAN_BLAST_FURNACE, "Обсидиановая доменная печь");
 			builder.add("container.eam.obsidian_blast_furnace", "Обсидиановая доменная печь");
+			builder.add(EamBlocks.NETHER_BRICK_BLAST_FURNACE, "Адская доменная печь");
+			builder.add("container.eam.nether_brick_blast_furnace", "Адская доменная печь");
 			builder.add(EamBlocks.CLAY_OVEN, "Глиняная печка");
 			builder.add("container.eam.clay_oven", "Глиняная печка");
 			builder.add(EamItems.MITHRIL_ORE, "Мифриловая руда");
@@ -1865,7 +1926,8 @@ public final class EamLanguageProviders {
 			builder.add(EamBlocks.MITHRIL_ANVIL, "Мифриловая наковальня");
 			builder.add(MithrilGear.TOOL_MATERIALS, "Материалы мифриловых инструментов");
 			builder.add(MithrilGear.REPAIRS_ARMOR, "Материалы для починки мифриловой брони");
-			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Плавится только в обсидиановой доменной печи");
+			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Плавится только в обсидиановой доменной печи или жарче");
+			builder.add(FurnaceHeatModule.NETHER_FURNACE_ONLY, "Плавится только в адской доменной печи");
 			builder.add(ForgingTags.HAMMER_TIERS.get(3), "Молотки для наковальни: тир 4");
 			builder.add(CraftingTags.KNIFE_TIERS.get(3), "Ножи для верстака: тир 4");
 			builder.add(CraftingTags.SAW_TIERS.get(3), "Пилы: тир 4");
@@ -1885,6 +1947,9 @@ public final class EamLanguageProviders {
 			builder.add("event.eam.blood_moon.end", "Кровавая луна зашла.");
 			builder.add("commands.eam.blood_moon.active", "День %s: сейчас кровавая луна");
 			builder.add("commands.eam.blood_moon.next", "День %s: следующая кровавая луна в день %s");
+			builder.add("commands.eam.underworld_weather.status", "Подземье: ледяная буря %s; мгла %s");
+			builder.add("commands.eam.underworld_weather.on", "идёт, осталось %s:%02d");
+			builder.add("commands.eam.underworld_weather.off", "нет, начнётся через %s:%02d");
 			builder.add(BloodMoonModule.ARMORED, "В броне под кровавой луной");
 			builder.add(BloodMoonModule.ARMED, "С оружием под кровавой луной");
 			builder.add(BloodMoonModule.HUNTERS, "Охотятся на животных под кровавой луной");

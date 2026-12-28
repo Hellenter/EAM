@@ -6,6 +6,7 @@ import io.github.hellenter.eam.mobs.entity.frozen.FrozenCorpseModule;
 import io.github.hellenter.eam.mobs.entity.lost.LostModule;
 import io.github.hellenter.eam.content.EamWorldgen;
 import io.github.hellenter.eam.dimension.UnderworldDimension;
+import io.github.hellenter.eam.world.weather.UnderworldWeatherModule;
 import io.github.hellenter.eam.survival.thirst.ThirstModule;
 import io.github.hellenter.eam.world.structures.mine.UnderworldMine;
 import io.github.hellenter.eam.world.structures.castle.CastleModule;
@@ -48,6 +49,10 @@ public class EamBiomeTagProvider extends FabricTagsProvider<Biome> {
 						Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DAPPLED_FOREST, Biomes.DARK_FOREST);
 		builder(CastleModule.HAS_CASTLE).addTag(OutpostModule.HAS_OUTPOST);
 		builder(KoscheiCastleModule.HAS_CASTLE).add(UnderworldDimension.ICE_CAVES);
+		// Underworld weather: ice storms over the cold caves, the murk over the wastes, mushrooms and lakes.
+		builder(UnderworldWeatherModule.ICE_STORM_BIOMES).add(UnderworldDimension.ICE_CAVES, UnderworldDimension.FROZEN_CAVES);
+		builder(UnderworldWeatherModule.MURK_BIOMES).add(UnderworldDimension.STONE_WASTES, UnderworldDimension.MUSHROOM_FOREST,
+				UnderworldDimension.LAKE_CAVES);
 		builder(LostCastleModule.HAS_CASTLE).add(UnderworldDimension.STONE_WASTES);
 		builder(SwampyForestBiomes.IS_SWAMPY_FOREST)
 				.add(SwampyForestBiomes.SWAMPY_FOREST, SwampyForestBiomes.SWAMPY_LAKES, SwampyForestBiomes.SWAMPY_HUMMOCKS);

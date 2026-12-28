@@ -346,7 +346,7 @@ public class EamEntityLootProvider extends SimpleFabricLootTableSubProvider {
 						.add(LootItem.lootTableItem(Items.WOOL.white())
 								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))));
 
-		// Ember beetles: a lump or two of coal or charcoal, and sometimes a hot plate of their shell.
+		// Ember beetles: a lump or two of coal or charcoal, sometimes a hot plate of their shell, and now and then the heart.
 		output.accept(EamEntities.EMBER_BEETLE.getDefaultLootTable().orElseThrow(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 						.setRolls(ContextIntProviders.exactly(1))
@@ -360,7 +360,11 @@ public class EamEntityLootProvider extends SimpleFabricLootTableSubProvider {
 						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(EamItems.EMBER_CHITIN)
 								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))));
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool()
+						.setRolls(ContextIntProviders.exactly(1))
+						.when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.2F, 0.05F))
+						.add(LootItem.lootTableItem(EamItems.FIRE_HEART))));
 
 		// Ram riders: a few iron nuggets and scraps of leather, and sometimes a net they did not get to cast.
 		output.accept(EamEntities.DUERGAR_RAM_RIDER.getDefaultLootTable().orElseThrow(), LootTable.lootTable()

@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.lost;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.ShieldModule;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamParticles;
 import io.github.hellenter.eam.mobs.entity.fallenlord.FallenLordLogic;
@@ -134,7 +136,9 @@ public class LostArrow extends AbstractArrow {
 		Vec3 motion = getDeltaMovement();
 		ItemStack shield = entity instanceof LivingEntity living && living.isBlocking()
 				&& FallenLordLogic.shieldCovers(living.getYHeadRot(), -motion.x, -motion.z) ? living.getItemBlockingWith() : null;
-		float dealt = shield != null ? redDamage * shieldMultiplier : redDamage;
+		float dealt = shield != null
+				? HeavyShieldLogic.pierced(redDamage * shieldMultiplier, shield.is(ShieldModule.HEAVY_SHIELDS))
+				: redDamage;
 		if (shield != null && level() instanceof ServerLevel level && entity instanceof LivingEntity living) {
 			BlocksAttacks blocks = shield.get(DataComponents.BLOCKS_ATTACKS);
 			if (blocks != null && shieldSeconds > 0.0F) {

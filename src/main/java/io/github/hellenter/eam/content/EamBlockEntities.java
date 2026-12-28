@@ -7,6 +7,7 @@ import io.github.hellenter.eam.content.dryer.DryerBlockEntity;
 import io.github.hellenter.eam.content.feeder.FeederBlockEntity;
 import io.github.hellenter.eam.content.fridge.FridgeBlockEntity;
 import io.github.hellenter.eam.content.lockedchest.LockedChestBlockEntity;
+import io.github.hellenter.eam.content.furnace.NetherBrickBlastFurnaceBlockEntity;
 import io.github.hellenter.eam.content.furnace.ObsidianBlastFurnaceBlockEntity;
 import io.github.hellenter.eam.content.oven.ClayOvenBlockEntity;
 import io.github.hellenter.eam.content.sieve.SieveBlockEntity;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /** Block entity types added by EAM. Registered after {@link EamBlocks}. */
 public final class EamBlockEntities {
@@ -33,12 +36,15 @@ public final class EamBlockEntities {
 
 	public static final BlockEntityType<ObsidianBlastFurnaceBlockEntity> OBSIDIAN_BLAST_FURNACE = register("obsidian_blast_furnace",
 			new BlockEntityType<>(ObsidianBlastFurnaceBlockEntity::new, Set.of(EamBlocks.OBSIDIAN_BLAST_FURNACE)));
+	public static final BlockEntityType<NetherBrickBlastFurnaceBlockEntity> NETHER_BRICK_BLAST_FURNACE = register("nether_brick_blast_furnace",
+			new BlockEntityType<>(NetherBrickBlastFurnaceBlockEntity::new, Set.of(EamBlocks.NETHER_BRICK_BLAST_FURNACE)));
 
 	public static final BlockEntityType<ClayOvenBlockEntity> CLAY_OVEN = register("clay_oven",
 			new BlockEntityType<>(ClayOvenBlockEntity::new, Set.of(EamBlocks.CLAY_OVEN)));
 
 	public static final BlockEntityType<FeederBlockEntity> FEEDER = register("feeder",
-			new BlockEntityType<>(FeederBlockEntity::new, Set.of(EamBlocks.FEEDER, EamBlocks.METAL_FEEDER)));
+			new BlockEntityType<>(FeederBlockEntity::new, Stream.concat(EamBlocks.WOODEN_FEEDERS.stream(), Stream.of(EamBlocks.METAL_FEEDER))
+					.collect(Collectors.toUnmodifiableSet())));
 
 	public static final BlockEntityType<FridgeBlockEntity> FRIDGE = register("fridge",
 			new BlockEntityType<>(FridgeBlockEntity::new, Set.of(EamBlocks.SMALL_FRIDGE, EamBlocks.LARGE_FRIDGE)));

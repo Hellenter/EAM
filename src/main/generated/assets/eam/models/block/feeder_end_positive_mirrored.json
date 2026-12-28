@@ -131,9 +131,9 @@
     }
   ],
   "textures": {
-    "body": "eam:block/feeder_planks",
+    "body": "eam:block/oak_feeder_planks",
     "feed": "eam:block/feeder_feed",
-    "legs": "eam:block/feeder_post",
-    "particle": "eam:block/feeder_planks"
+    "legs": "eam:block/oak_feeder_post",
+    "particle": "eam:block/oak_feeder_planks"
   }
 }

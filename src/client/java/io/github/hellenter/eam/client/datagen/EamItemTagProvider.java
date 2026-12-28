@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.client.datagen;
 
+import io.github.hellenter.eam.survival.cold.ColdModule;
 import io.github.hellenter.eam.mobs.entity.leshy.LeshyModule;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.tools.KnifeModule;
@@ -31,6 +32,7 @@ import io.github.hellenter.eam.world.crafting.CraftingTags;
 import io.github.hellenter.eam.world.forging.ForgingTags;
 import io.github.hellenter.eam.world.mining.HandBreakingModule;
 import io.github.hellenter.eam.world.mithril.MithrilModule;
+import io.github.hellenter.eam.world.smelting.FurnaceHeatModule;
 import io.github.hellenter.eam.world.shield.ShieldModule;
 import io.github.hellenter.eam.world.smelting.BlastFurnaceModule;
 
@@ -72,7 +74,10 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			set.forEach((content, item) -> builder(bucketTags.get(content)).add(item.builtInRegistryHolder().key()));
 		}
 		// Laid on a stump, it buys off a leshy.
+		// Clothes that keep the underworld cold off: leather, and whatever else vanilla says keeps powder snow off.
+		builder(ColdModule.WARM_CLOTHING).forceAddTag(ItemTags.FREEZE_IMMUNE_WEARABLES);
 		builder(LeshyModule.OFFERINGS).add(Items.BREAD.builtInRegistryHolder().key());
+		EamItems.WOODEN_FEEDERS.forEach(feeder -> builder(FeederModule.WOODEN_FEEDERS).add(feeder.builtInRegistryHolder().key()));
 		builder(FeederModule.FEED).add(Items.WHEAT.builtInRegistryHolder().key(), Items.POTATO.builtInRegistryHolder().key(),
 				Items.CARROT.builtInRegistryHolder().key(), Items.BEETROOT.builtInRegistryHolder().key());
 		// Underground boars root for mushrooms and tubers: they breed on these and follow a player holding them.
@@ -113,7 +118,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(VillagerGearModule.WEAPONS).forceAddTag(ItemTags.SWORDS).forceAddTag(ItemTags.AXES).forceAddTag(ItemTags.SPEARS)
 				.add(Items.MACE.builtInRegistryHolder().key(), Items.TRIDENT.builtInRegistryHolder().key(),
 						Items.BOW.builtInRegistryHolder().key(), Items.CROSSBOW.builtInRegistryHolder().key());
-		builder(VillagerGearModule.OFF_HAND).add(Items.SHIELD.builtInRegistryHolder().key());
+		builder(VillagerGearModule.OFF_HAND).add(Items.SHIELD.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 		var gifts = builder(VillagerGearModule.GIFTS)
 				.add(Items.POTION.builtInRegistryHolder().key(), Items.SPLASH_POTION.builtInRegistryHolder().key(),
 						Items.LINGERING_POTION.builtInRegistryHolder().key(), Items.SHEARS.builtInRegistryHolder().key(),
@@ -185,7 +190,12 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(KnifeModule.KNIVES).addTag(CraftingTags.KNIFE_TIERS.get(0)).addTag(CraftingTags.KNIFE_TIERS.get(1))
 				.addTag(CraftingTags.KNIFE_TIERS.get(2)).addTag(CraftingTags.KNIFE_TIERS.get(3)).addTag(CraftingTags.KNIFE_TIERS.get(4));
 		builder(ItemTags.MELEE_WEAPON_ENCHANTABLE).addOptionalTag(ItemTags.AXES).addTag(KnifeModule.KNIVES);
-		builder(ShieldModule.ENCHANTABLE).add(Items.SHIELD.builtInRegistryHolder().key());
+		builder(ShieldModule.METAL_SHIELDS).add(EamItems.ANCIENT_METAL_SHIELD.builtInRegistryHolder().key(),
+				EamItems.MITHRIL_SHIELD.builtInRegistryHolder().key(), EamItems.ADAMANTIUM_SHIELD.builtInRegistryHolder().key(),
+				EamItems.NETHERITE_SHIELD.builtInRegistryHolder().key());
+		builder(ShieldModule.HEAVY_SHIELDS).add(EamItems.ADAMANTIUM_SHIELD.builtInRegistryHolder().key(),
+				EamItems.NETHERITE_SHIELD.builtInRegistryHolder().key());
+		builder(ShieldModule.ENCHANTABLE).add(Items.SHIELD.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 
 		// Logs break only with these; a battle axe goes here too.
 		builder(HandBreakingModule.CHOPS_LOGS).forceAddTag(ItemTags.AXES);
@@ -198,7 +208,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 				EamItems.MITHRIL_ARROW));
 		// The longbow takes a bow's enchantments.
 		builder(ItemTags.BOW_ENCHANTABLE).add(EamItems.LONGBOW.builtInRegistryHolder().key());
-		builder(ItemTags.DURABILITY_ENCHANTABLE).add(EamItems.LONGBOW.builtInRegistryHolder().key());
+		builder(ItemTags.DURABILITY_ENCHANTABLE).add(EamItems.LONGBOW.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 
 		builder(SilverGear.TOOL_MATERIALS).add(EamItems.SILVER_INGOT.builtInRegistryHolder().key());
 		builder(SilverGear.REPAIRS_ARMOR).add(EamItems.SILVER_INGOT.builtInRegistryHolder().key());
@@ -274,7 +284,13 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		// Too hot for the vanilla blast furnace: these cook only in the obsidian one.
 		builder(MithrilModule.OBSIDIAN_FURNACE_ONLY).addAll(keys(EamItems.MITHRIL_ORE, EamItems.DEEPSLATE_MITHRIL_ORE, EamItems.RAW_MITHRIL,
 				EamItems.MITHRIL_INGOT, EamItems.ADAMANTIUM_ORE, EamItems.DEEPSLATE_ADAMANTIUM_ORE, EamItems.RAW_ADAMANTIUM,
-				EamItems.ADAMANTIUM_INGOT));
+				EamItems.ADAMANTIUM_INGOT, EamItems.MITHRIL_HELMET, EamItems.MITHRIL_CHESTPLATE, EamItems.MITHRIL_LEGGINGS,
+				EamItems.MITHRIL_BOOTS, EamItems.MITHRIL_CHAINMAIL_HELMET, EamItems.MITHRIL_CHAINMAIL_CHESTPLATE,
+				EamItems.MITHRIL_CHAINMAIL_LEGGINGS, EamItems.MITHRIL_CHAINMAIL_BOOTS, EamItems.ADAMANTIUM_HELMET,
+				EamItems.ADAMANTIUM_CHESTPLATE, EamItems.ADAMANTIUM_LEGGINGS, EamItems.ADAMANTIUM_BOOTS));
+		// Hotter still: netherite melts only in the nether brick blast furnace.
+		builder(FurnaceHeatModule.NETHER_FURNACE_ONLY).addAll(keys(Items.ANCIENT_DEBRIS, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE,
+				Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS));
 
 		// What the silver brewing stand takes in its reagent slot; its recipes are data/eam/recipe/silver_brewing/.
 		builder(BrewingModule.REAGENTS).addAll(keys(EamItems.SILVER_REDSTONE_DUST, Items.GLOW_BERRIES, EamItems.FLOWER_MIX,
@@ -364,7 +380,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ItemTags.ANVIL).addAll(keys(EamItems.COPPER_ANVIL, EamItems.SILVER_ANVIL, EamItems.MITHRIL_ANVIL, EamItems.ADAMANTIUM_ANVIL));
 
 		builder(CraftingTags.TEN_SECONDS).addAll(keys(Items.CRAFTING_TABLE, Items.CRAFTER, Items.ANVIL, EamItems.COPPER_ANVIL,
-				EamItems.SILVER_ANVIL, EamItems.MITHRIL_ANVIL, EamItems.ADAMANTIUM_ANVIL, EamItems.OBSIDIAN_BLAST_FURNACE, Items.ENCHANTING_TABLE,
+				EamItems.SILVER_ANVIL, EamItems.MITHRIL_ANVIL, EamItems.ADAMANTIUM_ANVIL, EamItems.OBSIDIAN_BLAST_FURNACE, EamItems.NETHER_BRICK_BLAST_FURNACE, Items.ENCHANTING_TABLE,
 				Items.BEACON, Items.CONDUIT, Items.RESPAWN_ANCHOR, Items.LODESTONE));
 		// Vanilla tags are not generated here, so the datagen cannot check them: refer to them as optional.
 		builder(CraftingTags.ARMOR)
@@ -387,6 +403,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 						EamItems.ADAMANTIUM_SAW, Items.SHEARS, Items.FLINT_AND_STEEL, Items.FISHING_ROD, Items.CARROT_ON_A_STICK,
 						Items.WARPED_FUNGUS_ON_A_STICK, Items.BOW, Items.CROSSBOW, Items.SHIELD, Items.MACE, Items.BRUSH, Items.SPYGLASS,
 						Items.COMPASS, Items.RECOVERY_COMPASS, Items.CLOCK))
+				.addTag(ShieldModule.METAL_SHIELDS)
 				// Fires.
 				.addAll(keys(EamBlocks.CAMP_FIRE.asItem(), Items.CAMPFIRE, Items.SOUL_CAMPFIRE, EamItems.CLAY_OVEN))
 				// Workstations and containers.

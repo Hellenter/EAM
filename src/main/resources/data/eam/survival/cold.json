@@ -1,0 +1,15 @@
+{
+  "biome_cold": {
+    "eam:ice_caves": 3.0,
+    "eam:frozen_caves": 2.0
+  },
+  "ice_storm": 3.0,
+  "warmth_per_piece": 0.75,
+  "max_chill": 360.0,
+  "warm_up": 3.0,
+  "outside_warm_up": 6.0,
+  "heat_warm_up": 15.0,
+  "heat_radius": 4,
+  "damage": 1.0,
+  "damage_interval": 40
+}

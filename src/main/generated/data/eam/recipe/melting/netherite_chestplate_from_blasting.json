@@ -1,0 +1,12 @@
+{
+  "type": "eam:blast_melting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "netherite_scrap_from_melting",
+  "ingredient": "minecraft:netherite_chestplate",
+  "result": {
+    "count": 2,
+    "id": "minecraft:netherite_scrap"
+  },
+  "worn_count": 1
+}

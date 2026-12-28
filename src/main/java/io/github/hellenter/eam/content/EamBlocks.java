@@ -11,8 +11,10 @@ import io.github.hellenter.eam.content.feeder.FeederBlock;
 import io.github.hellenter.eam.content.fridge.FridgeBlock;
 import io.github.hellenter.eam.content.lockedchest.LockedChestBlock;
 import io.github.hellenter.eam.content.fridge.FridgeMenu;
+import io.github.hellenter.eam.content.furnace.NetherBrickBlastFurnaceBlock;
 import io.github.hellenter.eam.content.furnace.ObsidianBlastFurnaceBlock;
 import io.github.hellenter.eam.content.oven.ClayOvenBlock;
+import io.github.hellenter.eam.content.farming.WitheredCropBlock;
 import io.github.hellenter.eam.content.garlic.GarlicCropBlock;
 import io.github.hellenter.eam.content.ground.GroundItemBlock;
 import io.github.hellenter.eam.content.ground.GroundItemLogic;
@@ -48,6 +50,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -65,6 +68,7 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.function.Function;
 
 /** Blocks added by EAM. Their items are in {@link EamItems}. Registered whatever the config says. */
@@ -123,14 +127,25 @@ public final class EamBlocks {
 			.noOcclusion()
 			.ignitedByLava());
 
-	/** A trough under a hay rack that livestock eats from; see {@link FeederBlock}. Drops itself and its feed. */
-	public static final Block FEEDER = register("feeder", p -> new FeederBlock(false, p), BlockBehaviour.Properties.of()
-			.mapColor(MapColor.WOOD)
-			.instrument(NoteBlockInstrument.BASS)
-			.strength(2.0F, 3.0F)
-			.sound(SoundType.WOOD)
-			.noOcclusion()
-			.ignitedByLava());
+	/**
+	 * A trough under a hay rack that livestock eats from, one per wood; see {@link FeederBlock}. Drops itself and its feed.
+	 * The oak one keeps the id {@code feeder} it had before there were others, so troughs already built stay.
+	 */
+	public static final Block FEEDER = woodenFeeder("feeder", Blocks.OAK_PLANKS);
+	public static final Block SPRUCE_FEEDER = woodenFeeder("spruce_feeder", Blocks.SPRUCE_PLANKS);
+	public static final Block BIRCH_FEEDER = woodenFeeder("birch_feeder", Blocks.BIRCH_PLANKS);
+	public static final Block JUNGLE_FEEDER = woodenFeeder("jungle_feeder", Blocks.JUNGLE_PLANKS);
+	public static final Block ACACIA_FEEDER = woodenFeeder("acacia_feeder", Blocks.ACACIA_PLANKS);
+	public static final Block DARK_OAK_FEEDER = woodenFeeder("dark_oak_feeder", Blocks.DARK_OAK_PLANKS);
+	public static final Block MANGROVE_FEEDER = woodenFeeder("mangrove_feeder", Blocks.MANGROVE_PLANKS);
+	public static final Block CHERRY_FEEDER = woodenFeeder("cherry_feeder", Blocks.CHERRY_PLANKS);
+	public static final Block PALE_OAK_FEEDER = woodenFeeder("pale_oak_feeder", Blocks.PALE_OAK_PLANKS);
+	public static final Block BAMBOO_FEEDER = woodenFeeder("bamboo_feeder", Blocks.BAMBOO_PLANKS);
+	public static final Block CRIMSON_FEEDER = woodenFeeder("crimson_feeder", Blocks.CRIMSON_PLANKS);
+	public static final Block WARPED_FEEDER = woodenFeeder("warped_feeder", Blocks.WARPED_PLANKS);
+	public static final Block POPLAR_FEEDER = woodenFeeder("poplar_feeder", Blocks.POPLAR_PLANKS);
+	/** Every wooden feeder, oak first. */
+	public static final List<Block> WOODEN_FEEDERS = List.of(FEEDER, SPRUCE_FEEDER, BIRCH_FEEDER, JUNGLE_FEEDER, ACACIA_FEEDER, DARK_OAK_FEEDER, MANGROVE_FEEDER, CHERRY_FEEDER, PALE_OAK_FEEDER, BAMBOO_FEEDER, CRIMSON_FEEDER, WARPED_FEEDER, POPLAR_FEEDER);
 
 	/** A galvanized hay rack over a trough: a feeder that holds and feeds more. */
 	public static final Block METAL_FEEDER = register("metal_feeder", p -> new FeederBlock(true, p), BlockBehaviour.Properties.of()
@@ -289,6 +304,9 @@ public final class EamBlocks {
 	/** A blast furnace that also smelts mithril; see {@link ObsidianBlastFurnaceBlock}. */
 	public static final Block OBSIDIAN_BLAST_FURNACE = register("obsidian_blast_furnace", ObsidianBlastFurnaceBlock::new,
 			BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLAST_FURNACE).mapColor(MapColor.COLOR_BLACK).strength(10.0F, 1200.0F));
+	/** The hottest blast furnace, which also smelts netherite; see {@link NetherBrickBlastFurnaceBlock}. */
+	public static final Block NETHER_BRICK_BLAST_FURNACE = register("nether_brick_blast_furnace", NetherBrickBlastFurnaceBlock::new,
+			BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLAST_FURNACE).mapColor(MapColor.NETHER).strength(10.0F, 1200.0F));
 
 	/** Silver bars, door and trapdoor: like the iron ones, opened by redstone only. Copper has its own in vanilla. */
 	public static final Block SILVER_BARS = register("silver_bars", MetalBarsBlock::new, BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BARS));
@@ -369,6 +387,12 @@ public final class EamBlocks {
 	/** Wild garlic bush in forests: the only source of garlic bulbs before the first harvest. */
 	public static final Block WILD_GARLIC = register("wild_garlic", p -> new BushBlock(p, 10), plant().replaceable()
 			.offsetType(BlockBehaviour.OffsetType.XZ));
+	/** Crops withered for want of light or water: bone meal or manure brings them back. */
+	public static final Block WITHERED_WHEAT = withered("withered_wheat", (CropBlock) Blocks.WHEAT);
+	public static final Block WITHERED_CARROTS = withered("withered_carrots", (CropBlock) Blocks.CARROTS);
+	public static final Block WITHERED_POTATOES = withered("withered_potatoes", (CropBlock) Blocks.POTATOES);
+	public static final Block WITHERED_BEETROOTS = withered("withered_beetroots", (CropBlock) Blocks.BEETROOTS);
+	public static final Block WITHERED_GARLIC = withered("withered_garlic", (CropBlock) GARLIC_CROP);
 	/** A fence of stripped poplar: the thin posts of the underworld mines' timber supports. */
 	public static final Block STRIPPED_POPLAR_FENCE = register("stripped_poplar_fence", FenceBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.POPLAR_FENCE));
@@ -432,6 +456,12 @@ public final class EamBlocks {
 	}
 
 	/** Like vanilla grass and flowers: no collision, broken at once, burns. */
+	private static Block withered(String name, CropBlock living) {
+		return register(name, p -> new WitheredCropBlock(living, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.TERRACOTTA_BROWN).noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+				.pushReaction(PushReaction.POPPED));
+	}
+
 	private static BlockBehaviour.Properties plant() {
 		return BlockBehaviour.Properties.of()
 				.mapColor(MapColor.PLANT)
@@ -470,6 +500,18 @@ public final class EamBlocks {
 				.sound(SoundType.WOOD)
 				.lightLevel(state -> light)
 				.ignitedByLava());
+	}
+
+	/** A wooden feeder looking and sounding like {@code planks}; nether wood does not burn. */
+	private static Block woodenFeeder(String name, Block planks) {
+		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+				.mapColor(planks.defaultMapColor())
+				.instrument(NoteBlockInstrument.BASS)
+				.strength(2.0F, 3.0F)
+				.sound(planks.defaultBlockState().getSoundType())
+				.noOcclusion();
+		if (planks.defaultBlockState().ignitedByLava()) properties.ignitedByLava();
+		return register(name, p -> new FeederBlock(false, p), properties);
 	}
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

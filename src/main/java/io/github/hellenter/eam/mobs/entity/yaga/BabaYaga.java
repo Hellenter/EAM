@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.yaga;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.Eam;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamItems;
@@ -1871,17 +1873,19 @@ public class BabaYaga extends Monster {
 		if (since % claws.gap() != 0 || since / claws.gap() >= claws.hits()) {
 			return;
 		}
-		boolean first = since == 0;
+		int rake = since / claws.gap() + 1;
 		playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.2F, 1.3F + since * 0.02F);
 		if (distance > CLAW_REACH + target.getBbWidth() * 0.5 || Math.abs(target.getY() - getY()) > 2.5) {
 			YagaFx.clawRake(level, this, target, false);
 			return;
 		}
 		ItemStack shield = target.getItemBlockingWith();
+		// The first rake knocks a raised shield out; a heavy one holds out two more, but not past the last.
+		boolean knocks = rake == HeavyShieldLogic.knockingBlow(1, claws.hits(), HeavyShields.raised(target));
 		target.damageCooldownTime = 0;
 		boolean hurt = target.hurtServer(level, damageSources().mobAttack(this), claws.damage());
 		YagaFx.clawRake(level, this, target, hurt);
-		if (first && shield != null) {
+		if (knocks && shield != null) {
 			BlocksAttacks blocks = shield.get(DataComponents.BLOCKS_ATTACKS);
 			if (blocks != null) {
 				blocks.disable(level, target, claws.shieldSeconds(), shield);

@@ -2,6 +2,7 @@ package io.github.hellenter.eam.world.swamp;
 
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.swamp.BerryShrub;
+import io.github.hellenter.eam.content.swamp.BigShrubLeavesBlock;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -64,6 +65,10 @@ public record BigShrubFeature(float berryChance) implements Feature {
 		}
 		if (random.nextFloat() < 0.5F) {
 			leaves(level, random, top.offset(random.nextBoolean() ? 2 : -2, 0, random.nextInt(3) - 1), berries);
+		}
+		// Placed without shape updates: hide the leaf tufts between touching leaf blocks, ours and any neighbours'.
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-3, -1, -3), top.offset(3, 2, 3))) {
+			BigShrubLeavesBlock.refreshSides(level, pos);
 		}
 		return true;
 	}

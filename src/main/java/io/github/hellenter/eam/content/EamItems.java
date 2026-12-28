@@ -1,6 +1,7 @@
 package io.github.hellenter.eam.content;
 
 import io.github.hellenter.eam.Eam;
+import io.github.hellenter.eam.content.farming.ManureItem;
 import io.github.hellenter.eam.content.ancient.AncientMetalGear;
 import io.github.hellenter.eam.content.arrows.ArrowHeadModule;
 import io.github.hellenter.eam.content.arrows.ArrowHeads;
@@ -18,6 +19,7 @@ import io.github.hellenter.eam.content.horn.GhostHornItem;
 import io.github.hellenter.eam.content.adamantium.AdamantiumGear;
 import io.github.hellenter.eam.content.mithril.MithrilGear;
 import io.github.hellenter.eam.content.rusty.RustyGear;
+import io.github.hellenter.eam.content.shield.MetalShields;
 import io.github.hellenter.eam.content.sieve.SieveLogic;
 import io.github.hellenter.eam.content.silver.SilverGear;
 import io.github.hellenter.eam.content.silver.SilverModule;
@@ -59,6 +61,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -70,6 +73,7 @@ import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.Rarity;
 import io.github.hellenter.eam.content.underworld.SporeSacItem;
@@ -160,8 +164,22 @@ public final class EamItems {
 	public static final Item SIEVE = register("sieve", p -> new BlockItem(EamBlocks.SIEVE, p),
 			new Item.Properties().useBlockDescriptionPrefix().durability(SieveLogic.USES));
 
-	/** The feeder block. */
-	public static final Item FEEDER = register("feeder", p -> new BlockItem(EamBlocks.FEEDER, p), new Item.Properties().useBlockDescriptionPrefix());
+	/** The wooden feeder blocks, one per wood; the oak one is plain {@code feeder}. */
+	public static final Item FEEDER = blockItem(EamBlocks.FEEDER);
+	public static final Item SPRUCE_FEEDER = blockItem(EamBlocks.SPRUCE_FEEDER);
+	public static final Item BIRCH_FEEDER = blockItem(EamBlocks.BIRCH_FEEDER);
+	public static final Item JUNGLE_FEEDER = blockItem(EamBlocks.JUNGLE_FEEDER);
+	public static final Item ACACIA_FEEDER = blockItem(EamBlocks.ACACIA_FEEDER);
+	public static final Item DARK_OAK_FEEDER = blockItem(EamBlocks.DARK_OAK_FEEDER);
+	public static final Item MANGROVE_FEEDER = blockItem(EamBlocks.MANGROVE_FEEDER);
+	public static final Item CHERRY_FEEDER = blockItem(EamBlocks.CHERRY_FEEDER);
+	public static final Item PALE_OAK_FEEDER = blockItem(EamBlocks.PALE_OAK_FEEDER);
+	public static final Item BAMBOO_FEEDER = blockItem(EamBlocks.BAMBOO_FEEDER);
+	public static final Item CRIMSON_FEEDER = blockItem(EamBlocks.CRIMSON_FEEDER);
+	public static final Item WARPED_FEEDER = blockItem(EamBlocks.WARPED_FEEDER);
+	public static final Item POPLAR_FEEDER = blockItem(EamBlocks.POPLAR_FEEDER);
+	/** Every wooden feeder item, oak first. */
+	public static final List<Item> WOODEN_FEEDERS = List.of(FEEDER, SPRUCE_FEEDER, BIRCH_FEEDER, JUNGLE_FEEDER, ACACIA_FEEDER, DARK_OAK_FEEDER, MANGROVE_FEEDER, CHERRY_FEEDER, PALE_OAK_FEEDER, BAMBOO_FEEDER, CRIMSON_FEEDER, WARPED_FEEDER, POPLAR_FEEDER);
 
 	/** The metal feeder block. */
 	public static final Item METAL_FEEDER = register("metal_feeder", p -> new BlockItem(EamBlocks.METAL_FEEDER, p),
@@ -390,6 +408,7 @@ public final class EamItems {
 	public static final Item ADAMANTIUM_ANVIL = blockItem("adamantium_anvil", EamBlocks.ADAMANTIUM_ANVIL);
 
 	public static final Item OBSIDIAN_BLAST_FURNACE = blockItem("obsidian_blast_furnace", EamBlocks.OBSIDIAN_BLAST_FURNACE);
+	public static final Item NETHER_BRICK_BLAST_FURNACE = blockItem("nether_brick_blast_furnace", EamBlocks.NETHER_BRICK_BLAST_FURNACE);
 
 	/** Rusty iron gear is found in dungeons, never crafted: a little worse than iron, mended with iron like it. */
 	public static final Item RUSTY_IRON_SWORD = register("rusty_iron_sword", Item::new, new Item.Properties().sword(RustyGear.TOOL, 3.0F, -2.4F));
@@ -477,9 +496,11 @@ public final class EamItems {
 			new Item.Properties().spawnEgg(EamEntities.CAVE_RAM));
 	public static final Item EMBER_BEETLE_SPAWN_EGG = register("ember_beetle_spawn_egg", SpawnEggItem::new,
 			new Item.Properties().spawnEgg(EamEntities.EMBER_BEETLE));
-	/** A plate of an ember beetle's shell, still hot: burns half as long again as coal, and brews light fire resistance. */
+	/** A plate of an ember beetle's shell, still hot: burns half as long again as coal. */
 	public static final Item EMBER_CHITIN = register("ember_chitin", Item::new,
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BLAZE_ROD));
+	/** The smouldering heart of an ember beetle, a rare drop: brews light fire resistance in the silver stand. */
+	public static final Item FIRE_HEART = register("fire_heart", Item::new, new Item.Properties());
 	/** Brings the leader with his whole squad, each on his ram. */
 	public static final Item DUERGAR_RAM_RIDER_SPAWN_EGG = register("duergar_ram_rider_spawn_egg", SpawnEggItem::new,
 			new Item.Properties().spawnEgg(EamEntities.DUERGAR_RAM_RIDER));
@@ -601,6 +622,9 @@ public final class EamItems {
 	 */
 	public static final Item GARLIC = register("garlic", p -> new BlockItem(EamBlocks.GARLIC_CROP, p), garlic()
 			.useItemDescriptionPrefix()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	/** Manure dropped by grown-up livestock: fertilises a crop like bone meal and brings a withered one back. */
+	public static final Item MANURE = register("manure", ManureItem::new, new Item.Properties()
 			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item WILD_GARLIC = plantItem("wild_garlic", EamBlocks.WILD_GARLIC, ContextIntProviders.COMPOSTABLE_MEDIUM);
 	public static final Item STRIPPED_POPLAR_FENCE = blockItem("stripped_poplar_fence", EamBlocks.STRIPPED_POPLAR_FENCE);
@@ -858,6 +882,22 @@ public final class EamItems {
 		return register(metal + "_power_slingshot", properties -> new PowerSlingshotItem(tier, properties),
 				new Item.Properties().durability(durability).repairable(ingot));
 	}
+
+	/** A plain block item named like its block. */
+	private static Item blockItem(Block block) {
+		return blockItem(BuiltInRegistries.BLOCK.getKey(block).getPath(), block);
+	}
+
+	/** Shields of the metals stronger than iron: planks and a plate, like the vanilla shield with its iron ingot. */
+	public static final Item ANCIENT_METAL_SHIELD = register("ancient_metal_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.ANCIENT_METAL_DURABILITY, AncientMetalGear.TOOL_MATERIALS));
+	public static final Item MITHRIL_SHIELD = register("mithril_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.MITHRIL_DURABILITY, MithrilGear.TOOL_MATERIALS));
+	public static final Item ADAMANTIUM_SHIELD = register("adamantium_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.ADAMANTIUM_DURABILITY, AdamantiumGear.TOOL_MATERIALS));
+	/** The adamantium shield upgraded at a smithing table. */
+	public static final Item NETHERITE_SHIELD = register("netherite_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.NETHERITE_DURABILITY, ItemTags.NETHERITE_TOOL_MATERIALS).fireResistant());
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Eam.id(name));

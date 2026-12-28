@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.mobs.entity.koschei;
 
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.mobs.entity.draugr.Draugr;
 
 import net.minecraft.core.particles.DustParticleOptions;
@@ -167,7 +168,8 @@ public class KoscheiBallLightning extends Monster {
 			if (closest.distanceTo(centre) > radius) {
 				continue;
 			}
-			victim.hurtServer(level, source, damage);
+			// Magic through any shield; a heavy one held towards the ball takes a quarter off.
+			victim.hurtServer(level, source, HeavyShields.magic(victim, this, damage));
 			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY(0.5), victim.getZ(), 5, 0.2, 0.4, 0.2, 0.1);
 		}
 	}

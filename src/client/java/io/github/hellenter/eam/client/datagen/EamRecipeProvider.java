@@ -1,14 +1,17 @@
 package io.github.hellenter.eam.client.datagen;
 
+import io.github.hellenter.eam.Eam;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.content.arrows.ArrowHeads;
 import io.github.hellenter.eam.content.brewing.BrewingModule;
 import io.github.hellenter.eam.content.brewing.SilverBrewingRecipe;
+import io.github.hellenter.eam.content.feeder.FeederModule;
 import io.github.hellenter.eam.survival.thirst.FilterFlaskRecipe;
 import io.github.hellenter.eam.survival.thirst.RawWater;
 import io.github.hellenter.eam.world.tools.DiamondGearModule;
 import io.github.hellenter.eam.world.forging.ForgingModule;
 import io.github.hellenter.eam.world.smelting.BlastFurnaceModule;
+import io.github.hellenter.eam.world.smelting.MeltingRecipes;
 import io.github.hellenter.eam.world.tools.EarlyToolsModule;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -59,6 +62,14 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class EamRecipeProvider extends FabricRecipeProvider {
+	/** Ticks a metal armor piece takes to melt in the blast furnace; the furnace takes twice as long. */
+	private static final int BLAST_MELT_TICKS = 200;
+
+	private interface MeltingFactory {
+		AbstractCookingRecipe create(Recipe.CommonInfo commonInfo, AbstractCookingRecipe.CookingBookInfo bookInfo, Ingredient ingredient,
+				ItemStackTemplate result, float experience, int cookingTime, int worn);
+	}
+
 	public EamRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
@@ -296,23 +307,26 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STRIPPED_POPLAR_LOG), has(Items.STRIPPED_POPLAR_LOG))
 						.save(output);
 
-				// A trough of planks under a rack of sticks.
-				shaped(RecipeCategory.DECORATIONS, EamItems.FEEDER)
-						.define('P', ItemTags.PLANKS)
-						.define('S', Items.STICK)
-						.pattern("S S")
-						.pattern("P P")
-						.pattern("PPP")
-						.unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
-						.save(output);
+				// A trough of planks under a rack of sticks, of the planks' wood.
+				for (FeederModels.Wood wood : FeederModels.WOODS) {
+					shaped(RecipeCategory.DECORATIONS, wood.item())
+							.define('P', wood.planks())
+							.define('S', Items.STICK)
+							.pattern("S S")
+							.pattern("P P")
+							.pattern("PPP")
+							.group("eam:feeder")
+							.unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
+							.save(output);
+				}
 				// The wooden feeder rebuilt in metal: copper or iron ingots around it.
 				for (Item ingot : List.of(Items.COPPER_INGOT, Items.IRON_INGOT)) {
 					shaped(RecipeCategory.DECORATIONS, EamItems.METAL_FEEDER)
 							.define('I', ingot)
-							.define('F', EamItems.FEEDER)
+							.define('F', FeederModule.WOODEN_FEEDERS)
 							.pattern("I I")
 							.pattern("IFI")
-							.unlockedBy(getHasName(EamItems.FEEDER), has(EamItems.FEEDER))
+							.unlockedBy("has_wooden_feeder", has(FeederModule.WOODEN_FEEDERS))
 							.save(output, "eam:metal_feeder_from_" + BuiltInRegistries.ITEM.getKey(ingot).getPath());
 				}
 
@@ -359,6 +373,10 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 				ancientMetalRecipes();
 				ancientMetalPlateRecipes(withConditions(output, ForgingModule.ENABLED));
 				ancientMetalIngotArmorRecipes(withConditions(output, ResourceConditions.not(ForgingModule.ENABLED)));
+				metalShieldRecipes(withConditions(output, ForgingModule.ENABLED), "", EamItems.ANCIENT_METAL_PLATE,
+						EamItems.MITHRIL_PLATE, EamItems.ADAMANTIUM_PLATE);
+				metalShieldRecipes(withConditions(output, ResourceConditions.not(ForgingModule.ENABLED)), "_from_ingot",
+						EamItems.ANCIENT_METAL_INGOT, EamItems.MITHRIL_INGOT, EamItems.ADAMANTIUM_INGOT);
 
 				earlyToolRecipes(withConditions(output, ResourceConditions.not(EarlyToolsModule.REMOVED)));
 				diamondGearRecipes(withConditions(output, ResourceConditions.not(DiamondGearModule.REMOVED)));
@@ -366,6 +384,114 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 				ironIngotArmorRecipes(withConditions(output, ResourceConditions.not(ForgingModule.ENABLED)));
 				blastFurnaceRecipe(withConditions(output, BlastFurnaceModule.IRON_ONLY));
 				furnaceIronRecipes(withConditions(output, ResourceConditions.not(BlastFurnaceModule.IRON_ONLY)));
+				netherBrickFurnaceRecipe();
+				meltingRecipes();
+			}
+
+			/** The nether brick blast furnace: the obsidian one walled in nether bricks under mithril plates. */
+			private void netherBrickFurnaceRecipe() {
+				shaped(RecipeCategory.DECORATIONS, EamItems.NETHER_BRICK_BLAST_FURNACE)
+						.define('P', EamItems.MITHRIL_PLATE)
+						.define('N', Items.NETHER_BRICKS)
+						.define('F', EamItems.OBSIDIAN_BLAST_FURNACE)
+						.pattern("PPP")
+						.pattern("NFN")
+						.pattern("NNN")
+						.unlockedBy(getHasName(EamItems.OBSIDIAN_BLAST_FURNACE), has(EamItems.OBSIDIAN_BLAST_FURNACE))
+						.save(output);
+			}
+
+			/**
+			 * Metal armor melts back into nuggets in the furnace hot enough for its metal ({@link MeltingRecipes}). Per slot of
+			 * the armor's crafting shape (helmet 5, chestplate 8, leggings 7, boots 4) plate and ingot armor gives 3 nuggets new
+			 * and 2 worn out, chainmail and rusty iron 2 and 1, rusty chainmail 1 and a half; netherite 2 scraps new, 1 worn.
+			 * The drop with wear stays below what the anvil charges to mend it, so mending and melting gains nothing.
+			 * The vanilla nugget recipes keep tools and horse armor but lose the armor pieces.
+			 */
+			private void meltingRecipes() {
+				// Copper, silver and gold melt in the furnace too, like their ores.
+				melt(true, Items.COPPER_NUGGET, 3, 2, Items.COPPER_HELMET, Items.COPPER_CHESTPLATE, Items.COPPER_LEGGINGS, Items.COPPER_BOOTS);
+				melt(true, Items.COPPER_NUGGET, 2, 1, EamItems.COPPER_CHAINMAIL_HELMET, EamItems.COPPER_CHAINMAIL_CHESTPLATE,
+						EamItems.COPPER_CHAINMAIL_LEGGINGS, EamItems.COPPER_CHAINMAIL_BOOTS);
+				melt(true, EamItems.SILVER_NUGGET, 3, 2, EamItems.SILVER_HELMET, EamItems.SILVER_CHESTPLATE, EamItems.SILVER_LEGGINGS,
+						EamItems.SILVER_BOOTS);
+				melt(true, EamItems.SILVER_NUGGET, 2, 1, EamItems.SILVER_CHAINMAIL_HELMET, EamItems.SILVER_CHAINMAIL_CHESTPLATE,
+						EamItems.SILVER_CHAINMAIL_LEGGINGS, EamItems.SILVER_CHAINMAIL_BOOTS);
+				melt(true, Items.GOLD_NUGGET, 3, 2, Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS);
+				// Iron and ancient metal only in the blast furnace, mithril and adamantium in the obsidian one (their heat tag).
+				melt(false, Items.IRON_NUGGET, 3, 2, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
+				melt(false, Items.IRON_NUGGET, 2, 1, Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS,
+						Items.CHAINMAIL_BOOTS);
+				melt(false, Items.IRON_NUGGET, 2, 1, EamItems.RUSTY_IRON_HELMET, EamItems.RUSTY_IRON_CHESTPLATE, EamItems.RUSTY_IRON_LEGGINGS,
+						EamItems.RUSTY_IRON_BOOTS);
+				melt(false, Items.IRON_NUGGET, 1, 0.5F, EamItems.RUSTY_CHAINMAIL_HELMET, EamItems.RUSTY_CHAINMAIL_CHESTPLATE,
+						EamItems.RUSTY_CHAINMAIL_LEGGINGS, EamItems.RUSTY_CHAINMAIL_BOOTS);
+				melt(false, EamItems.ANCIENT_METAL_NUGGET, 3, 2, EamItems.ANCIENT_METAL_HELMET, EamItems.ANCIENT_METAL_CHESTPLATE,
+						EamItems.ANCIENT_METAL_LEGGINGS, EamItems.ANCIENT_METAL_BOOTS);
+				melt(false, EamItems.ANCIENT_METAL_NUGGET, 2, 1, EamItems.ANCIENT_METAL_CHAINMAIL_HELMET,
+						EamItems.ANCIENT_METAL_CHAINMAIL_CHESTPLATE, EamItems.ANCIENT_METAL_CHAINMAIL_LEGGINGS,
+						EamItems.ANCIENT_METAL_CHAINMAIL_BOOTS);
+				melt(false, EamItems.MITHRIL_NUGGET, 3, 2, EamItems.MITHRIL_HELMET, EamItems.MITHRIL_CHESTPLATE, EamItems.MITHRIL_LEGGINGS,
+						EamItems.MITHRIL_BOOTS);
+				melt(false, EamItems.MITHRIL_NUGGET, 2, 1, EamItems.MITHRIL_CHAINMAIL_HELMET, EamItems.MITHRIL_CHAINMAIL_CHESTPLATE,
+						EamItems.MITHRIL_CHAINMAIL_LEGGINGS, EamItems.MITHRIL_CHAINMAIL_BOOTS);
+				melt(false, EamItems.ADAMANTIUM_NUGGET, 3, 2, EamItems.ADAMANTIUM_HELMET, EamItems.ADAMANTIUM_CHESTPLATE,
+						EamItems.ADAMANTIUM_LEGGINGS, EamItems.ADAMANTIUM_BOOTS);
+				// Netherite has no nugget: its pieces give back scraps, only in the nether brick furnace.
+				for (Item piece : List.of(Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS)) {
+					melting(piece, Items.NETHERITE_SCRAP, 2, 1, MeltingRecipes.Blast::new, BLAST_MELT_TICKS, "blasting");
+				}
+
+				// Vanilla nugget recipes without the armor pieces.
+				List<Item> ironTools = List.of(Items.IRON_PICKAXE, Items.IRON_SHOVEL, Items.IRON_AXE, Items.IRON_HOE, Items.IRON_SWORD,
+						Items.IRON_SPEAR, Items.IRON_HORSE_ARMOR, Items.IRON_NAUTILUS_ARMOR);
+				List<Item> goldTools = List.of(Items.GOLDEN_PICKAXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_AXE, Items.GOLDEN_HOE,
+						Items.GOLDEN_SWORD, Items.GOLDEN_SPEAR, Items.GOLDEN_HORSE_ARMOR, Items.GOLDEN_NAUTILUS_ARMOR);
+				List<Item> copperTools = List.of(Items.COPPER_PICKAXE, Items.COPPER_SHOVEL, Items.COPPER_AXE, Items.COPPER_HOE,
+						Items.COPPER_SWORD, Items.COPPER_SPEAR, Items.COPPER_HORSE_ARMOR, Items.COPPER_NAUTILUS_ARMOR);
+				vanillaNuggets(Items.IRON_NUGGET, ironTools, false);
+				vanillaNuggets(Items.GOLD_NUGGET, goldTools, true);
+				vanillaNuggets(Items.COPPER_NUGGET, copperTools, true);
+			}
+
+			/**
+			 * Melting recipes for an armor set, helmet to boots: {@code full} and {@code worn} nuggets per slot of the piece's
+			 * crafting shape, the worn count at least one. {@code furnace} adds a slower furnace recipe beside the blasting one.
+			 */
+			private void melt(boolean furnace, Item nugget, int full, float worn, Item... pieces) {
+				int[] slots = {5, 8, 7, 4};
+				for (int i = 0; i < pieces.length; i++) {
+					int fullCount = full * slots[i];
+					int wornCount = Math.max(1, (int) Math.ceil(worn * slots[i]));
+					melting(pieces[i], nugget, fullCount, wornCount, MeltingRecipes.Blast::new, BLAST_MELT_TICKS, "blasting");
+					if (furnace) {
+						melting(pieces[i], nugget, fullCount, wornCount, MeltingRecipes.Furnace::new, BLAST_MELT_TICKS * 2, "smelting");
+					}
+				}
+			}
+
+			private void melting(Item piece, Item nugget, int full, int worn, MeltingFactory factory, int ticks, String kind) {
+				ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE,
+						Eam.id("melting/" + getItemName(piece) + "_from_" + kind));
+				RecipeUnlockAdvancementBuilder advancement = new RecipeUnlockAdvancementBuilder();
+				advancement.unlockedBy(getHasName(piece), has(piece));
+				output.accept(key, factory.create(RecipeBuilder.createCraftingCommonInfo(true),
+								new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, getItemName(nugget) + "_from_melting"),
+								Ingredient.of(piece), new ItemStackTemplate(nugget, full), 0.1F, ticks, worn),
+						advancement.build(output, key, RecipeCategory.MISC));
+			}
+
+			/** The vanilla tool-to-nugget recipes under their ids, with only {@code items}. */
+			private void vanillaNuggets(Item nugget, List<Item> items, boolean furnace) {
+				Ingredient ingredient = Ingredient.of(items.toArray(Item[]::new));
+				SimpleCookingRecipeBuilder.blasting(ingredient, RecipeCategory.MISC, CookingBookCategory.MISC, nugget, 0.1F, 200)
+						.unlockedBy(getHasName(nugget), has(nugget))
+						.save(output, getBlastingRecipeName(nugget));
+				if (furnace) {
+					SimpleCookingRecipeBuilder.smelting(ingredient, RecipeCategory.MISC, CookingBookCategory.MISC, nugget, 0.1F, 200)
+							.unlockedBy(getHasName(nugget), has(nugget))
+							.save(output, getSmeltingRecipeName(nugget));
+				}
 			}
 
 			/** The blast furnace takes any ingot from {@link BlastFurnaceModule#INGOTS}, since iron can no longer be smelted without one. */
@@ -393,10 +519,9 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 							.unlockedBy(getHasName(ore), has(ore))
 							.save(removable, getItemName(Items.IRON_INGOT) + "_from_smelting_" + getItemName(ore));
 				}
+				// Armor pieces melt by their own recipes (meltingRecipes), in the blast furnace.
 				SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.IRON_PICKAXE, Items.IRON_SHOVEL, Items.IRON_AXE, Items.IRON_HOE,
-								Items.IRON_SWORD, Items.IRON_SPEAR, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS,
-								Items.IRON_BOOTS, Items.IRON_HORSE_ARMOR, Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE,
-								Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS, Items.IRON_NAUTILUS_ARMOR),
+								Items.IRON_SWORD, Items.IRON_SPEAR, Items.IRON_HORSE_ARMOR, Items.IRON_NAUTILUS_ARMOR),
 								RecipeCategory.MISC, CookingBookCategory.MISC, Items.IRON_NUGGET, 0.1F, 200)
 						.unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
 						.save(removable, getSmeltingRecipeName(Items.IRON_NUGGET));
@@ -623,8 +748,8 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 				silverBrewing(BrewingModule.HOLY_WATER, Items.FERMENTED_SPIDER_EYE, BrewingModule.LIGHT_WEAKNESS);
 				// A warg's strength, in its meat.
 				silverBrewing(BrewingModule.HOLY_WATER, EamItems.WOLF_MEAT, BrewingModule.LIGHT_STRENGTH);
-				// An ember beetle's hot shell keeps the fire off.
-				silverBrewing(BrewingModule.HOLY_WATER, EamItems.EMBER_CHITIN, BrewingModule.LIGHT_FIRE_RESISTANCE);
+				// An ember beetle's smouldering heart keeps the fire off.
+				silverBrewing(BrewingModule.HOLY_WATER, EamItems.FIRE_HEART, BrewingModule.LIGHT_FIRE_RESISTANCE);
 				silverBrewing(BrewingModule.HOLY_WATER, EamItems.GARLIC_ORCHID_MIX, BrewingModule.BLACK_BLOOD);
 				silverBrewing(BrewingModule.HOLY_WATER, EamItems.HERBAL_HONEY, BrewingModule.WHITE_HONEY);
 				// Glowing powder brings a light potion up to level II, as glowstone does in the vanilla stand.
@@ -798,6 +923,11 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 				netheriteUpgrade(RecipeCategory.COMBAT, EamItems.ADAMANTIUM_CHESTPLATE, Items.NETHERITE_CHESTPLATE);
 				netheriteUpgrade(RecipeCategory.COMBAT, EamItems.ADAMANTIUM_LEGGINGS, Items.NETHERITE_LEGGINGS);
 				netheriteUpgrade(RecipeCategory.COMBAT, EamItems.ADAMANTIUM_BOOTS, Items.NETHERITE_BOOTS);
+				SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+								Ingredient.of(EamItems.ADAMANTIUM_SHIELD), tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.COMBAT,
+								EamItems.NETHERITE_SHIELD)
+						.unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+						.save(output, "eam:netherite_shield_smithing");
 
 				shaped(RecipeCategory.MISC, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 2)
 						.define('#', Items.DIAMOND)
@@ -808,6 +938,31 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 						.pattern("###")
 						.unlockedBy(getHasName(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), has(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
 						.save(withConditions(output, ResourceConditions.alwaysFalse()));
+			}
+
+			/**
+			 * Metal shields: the vanilla shield's shape with a plate of the metal where its iron ingot goes (an ingot while
+			 * plates are off). The netherite shield is the adamantium one upgraded at a smithing table.
+			 */
+			private void metalShieldRecipes(RecipeOutput output, String suffix, Item ancientMetal, Item mithril, Item adamantium) {
+				metalShield(output, suffix, ancientMetal, EamItems.ANCIENT_METAL_SHIELD);
+				metalShield(output, suffix, mithril, EamItems.MITHRIL_SHIELD);
+				metalShield(output, suffix, adamantium, EamItems.ADAMANTIUM_SHIELD);
+			}
+
+			private void metalShield(RecipeOutput output, String suffix, Item metal, Item shield) {
+				var recipe = shaped(RecipeCategory.COMBAT, shield)
+						.define('W', ItemTags.WOODEN_TOOL_MATERIALS)
+						.define('o', metal)
+						.pattern("WoW")
+						.pattern("WWW")
+						.pattern(" W ")
+						.unlockedBy(getHasName(metal), has(metal));
+				if (suffix.isEmpty()) {
+					recipe.save(output);
+				} else {
+					recipe.save(output, "eam:" + getItemName(shield) + suffix);
+				}
 			}
 
 			private void netheriteUpgrade(RecipeCategory category, Item adamantium, Item netherite) {

@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.cavalry;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.mobs.entity.fallenlord.FallenLordLogic;
@@ -462,6 +464,7 @@ public class LostCavalryman extends SkeletonKnight {
 		ItemStack shield = target.getItemBlockingWith();
 		BlocksAttacks blocks = shield != null ? shield.get(DataComponents.BLOCKS_ATTACKS) : null;
 		boolean blocked = blocks != null && FallenLordLogic.shieldCovers(target.getYHeadRot(), getX() - target.getX(), getZ() - target.getZ());
+		boolean heavy = blocked && HeavyShields.raised(target);
 		if (blocked) {
 			blocks.disable(level, target, lance.shieldSeconds(), shield);
 			level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SHIELD_BREAK, getSoundSource(), 1.2F, 0.6F);
@@ -470,7 +473,7 @@ public class LostCavalryman extends SkeletonKnight {
 				mate.followCharge(target, 1);
 			}
 		}
-		float damage = LostCavalryLogic.lanceDamage(lance, blocked);
+		float damage = HeavyShieldLogic.pierced(LostCavalryLogic.lanceDamage(lance, blocked), heavy);
 		DamageSource source = damageSources().source(LostCavalryModule.LANCE_DAMAGE, this);
 		if (damage > 0.0F && target.hurtServer(level, source, damage)) {
 			target.knockback(1.2, -to.x, -to.z, source, damage, true);
@@ -589,7 +592,8 @@ public class LostCavalryman extends SkeletonKnight {
 				continue;
 			}
 			Vec3 away = horizontal(victim.position().subtract(position()));
-			if (victim.hurtServer(level, source, damage)) {
+			// It goes round a shield; a heavy one held towards him still takes half.
+			if (victim.hurtServer(level, source, HeavyShields.pierced(victim, this, damage))) {
 				victim.knockback(0.6, -away.x, -away.z, source, damage, true);
 				setLastHurtMob(victim);
 			}

@@ -159,6 +159,9 @@ public class EamSoundsProvider extends FabricSoundsProvider {
 		ice.sound(vanilla("random/glass1", 0.5F, 0.05F, 1)).sound(vanilla("random/glass2", 0.5F, 0.05F, 1));
 		exporter.add(EamSounds.UNDERWORLD_ICE_ADDITIONS, ice);
 
+		exporter.add(EamSounds.UNDERWORLD_ICE_STORM_LOOP, loop(EamSounds.UNDERWORLD_ICE_STORM_LOOP, "ice_storm", 3.0F, 1.0F));
+		exporter.add(EamSounds.UNDERWORLD_MURK_LOOP, loop(EamSounds.UNDERWORLD_MURK_LOOP, "murk", 2.0F, 1.0F));
+
 		exporter.add(EamSounds.UNDERWORLD_DEPTHS_LOOP, loop(EamSounds.UNDERWORLD_DEPTHS_LOOP, "depths", 0.2F, 1.0F));
 		exporter.add(EamSounds.UNDERWORLD_DEPTHS_ADDITIONS, SoundTypeBuilder.of(EamSounds.UNDERWORLD_DEPTHS_ADDITIONS)
 				.sound(vanilla("ambient/nether/basalt_deltas/basaltground1", 0.5F, 0.5F, 3))

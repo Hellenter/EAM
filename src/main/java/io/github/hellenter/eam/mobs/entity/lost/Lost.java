@@ -404,6 +404,35 @@ public class Lost extends SkeletonKnight {
 		return GUARD_SIDES[guards.indexOf(this) % GUARD_SIDES.length];
 	}
 
+	// ---- Raised by an undead warlock ----
+
+	/** Entity tag of a Lost an undead warlock raised from the dead; kept with the entity's own tags. */
+	public static final String RAISED_TAG = "eam.raised";
+
+	/** Whether an undead warlock raised him: he leaves nothing behind when he falls again, and cannot be raised twice. */
+	public boolean raised() {
+		return entityTags().contains(RAISED_TAG);
+	}
+
+	/** Comes back from the dead with {@code health}: no gear, loot or experience to be had from him again. */
+	public void markRaised(float health) {
+		addTag(RAISED_TAG);
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
+			setDropChance(slot, 0.0F);
+		}
+		setHealth(Math.min(health, getMaxHealth()));
+	}
+
+	@Override
+	protected boolean shouldDropLoot(ServerLevel level) {
+		return !raised() && super.shouldDropLoot(level);
+	}
+
+	@Override
+	protected int getBaseExperienceReward(ServerLevel level) {
+		return raised() ? 0 : super.getBaseExperienceReward(level);
+	}
+
 	// ---- Saving ----
 
 	@Override

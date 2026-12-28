@@ -1,0 +1,9 @@
+{
+  "parent": "eam:block/feeder_end_positive_mirrored",
+  "textures": {
+    "body": "eam:block/mangrove_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/mangrove_feeder_post",
+    "particle": "eam:block/mangrove_feeder_planks"
+  }
+}

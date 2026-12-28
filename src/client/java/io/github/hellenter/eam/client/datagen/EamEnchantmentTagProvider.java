@@ -39,10 +39,14 @@ public class EamEnchantmentTagProvider extends FabricTagsProvider<Enchantment> {
 				Enchantments.AQUA_AFFINITY, Enchantments.DEPTH_STRIDER, Enchantments.EFFICIENCY, Enchantments.SILK_TOUCH,
 				Enchantments.UNBREAKING, Enchantments.FORTUNE, Enchantments.LUCK_OF_THE_SEA, Enchantments.LURE,
 				Enchantments.INFINITY, Enchantments.LOYALTY, Enchantments.RIPTIDE, ArrowRecoveryModule.ARROW_RECOVERY,
-				ShieldModule.LIGHT_AS_A_FEATHER, HarvestModule.HARVEST);
+				ShieldModule.LIGHT_AS_A_FEATHER, ShieldModule.ONSLAUGHT, HarvestModule.HARVEST);
 		// Arrow Recovery, Light as a Feather and Harvest are ordinary enchantments: on the table, on books, in loot and trades.
 		builder(EnchantmentTags.NON_TREASURE).add(ArrowRecoveryModule.ARROW_RECOVERY, ShieldModule.LIGHT_AS_A_FEATHER,
-				HarvestModule.HARVEST);
+				ShieldModule.ONSLAUGHT, HarvestModule.HARVEST);
+		// The legendary shield enchantments are treasure kept out of every random pool: only dungeon chests hold them.
+		builder(EnchantmentTags.TREASURE).add(ShieldModule.ABSORPTION, ShieldModule.REPULSE);
+		builder(ShieldModule.LEGENDARY).add(ShieldModule.ABSORPTION, ShieldModule.REPULSE);
+		builder(ShieldModule.MOBILITY_EXCLUSIVE).add(ShieldModule.LIGHT_AS_A_FEATHER, ShieldModule.ONSLAUGHT);
 		// Villagers trade every book vanilla lets them but Mending: only a duergar runecarver sells that one.
 		builder(EnchantmentTags.TRADEABLE).setReplace(true)
 				.forceAddTag(EnchantmentTags.NON_TREASURE)

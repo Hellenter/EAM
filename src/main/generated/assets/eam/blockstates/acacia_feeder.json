@@ -1,0 +1,421 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_seam"
+      },
+      "when": {
+        "axis": "x",
+        "negative": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_seam",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "negative": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_body"
+      },
+      "when": {
+        "axis": "x",
+        "back_positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_negative"
+      },
+      "when": {
+        "axis": "x",
+        "back_positive": "false",
+        "negative": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_positive"
+      },
+      "when": {
+        "axis": "x",
+        "back_positive": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_body_mirrored"
+      },
+      "when": {
+        "axis": "x",
+        "back_positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_negative_mirrored"
+      },
+      "when": {
+        "axis": "x",
+        "back_positive": "true",
+        "negative": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_positive_mirrored"
+      },
+      "when": {
+        "axis": "x",
+        "back_positive": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_body_mirrored",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "back_positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_negative_mirrored",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "back_positive": "false",
+        "negative": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_positive_mirrored",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "back_positive": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_body",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "back_positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_negative",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "back_positive": "true",
+        "negative": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/acacia_feeder_end_positive",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "back_positive": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "1",
+        "negative": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "1",
+        "negative": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1_p"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "1",
+        "negative": "false",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1_p",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "1",
+        "negative": "false",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1_n"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "1",
+        "negative": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1_n",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "1",
+        "negative": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1_n_p"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "1",
+        "negative": "true",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_1_n_p",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "1",
+        "negative": "true",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "2",
+        "negative": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "2",
+        "negative": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2_p"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "2",
+        "negative": "false",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2_p",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "2",
+        "negative": "false",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2_n"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "2",
+        "negative": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2_n",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "2",
+        "negative": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2_n_p"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "2",
+        "negative": "true",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_2_n_p",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "2",
+        "negative": "true",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "3",
+        "negative": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "3",
+        "negative": "false",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3_p"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "3",
+        "negative": "false",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3_p",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "3",
+        "negative": "false",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3_n"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "3",
+        "negative": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3_n",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "3",
+        "negative": "true",
+        "positive": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3_n_p"
+      },
+      "when": {
+        "axis": "x",
+        "fill": "3",
+        "negative": "true",
+        "positive": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "eam:block/feeder_feed_3_n_p",
+        "y": 90
+      },
+      "when": {
+        "axis": "z",
+        "fill": "3",
+        "negative": "true",
+        "positive": "true"
+      }
+    }
+  ]
+}

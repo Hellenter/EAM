@@ -1,0 +1,12 @@
+{
+  "type": "eam:blast_melting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "ancient_metal_nugget_from_melting",
+  "ingredient": "eam:ancient_metal_chainmail_chestplate",
+  "result": {
+    "count": 16,
+    "id": "eam:ancient_metal_nugget"
+  },
+  "worn_count": 8
+}
