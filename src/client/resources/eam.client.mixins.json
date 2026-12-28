@@ -10,6 +10,7 @@
 		"content.talisman.FirstPersonHandsAndItemsMixin",
 		"survival.hunger.AbstractContainerScreenAccessor",
 		"survival.hunger.HudMixin",
+		"survival.cold.FrostOverlayMixin",
 		"survival.thirst.GuiGraphicsExtractorMixin",
 		"world.bloodmoon.FogRendererMixin",
 		"world.bloodmoon.SkyRendererMixin",
