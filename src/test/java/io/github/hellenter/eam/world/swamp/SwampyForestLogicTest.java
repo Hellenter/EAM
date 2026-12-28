@@ -38,7 +38,7 @@ class SwampyForestLogicTest {
 	private static final SwampyForestLogic.Climate TEMPERATE = new FlatClimate(0.0F, 0.0F, 0.3F);
 
 	@Test
-	void everyTemperateCellHoldsOneSwampAboutAThousandBlocksAcross() {
+	void everyTemperateCellHoldsOneSwampAboutTwelveHundredBlocksAcross() {
 		int cell = SwampyForestLogic.CELL;
 		int widest = 0;
 		for (int cz = 0; cz < 3; cz++) {
@@ -56,16 +56,16 @@ class SwampyForestLogicTest {
 					}
 				}
 				float area = swampColumns * 256.0F;
-				assertTrue(area > 600_000 && area < 1_300_000, "a swamp ~1000 across, area " + area);
+				assertTrue(area > 900_000 && area < 1_800_000, "a swamp ~1200 across, area " + area);
 				widest = Math.max(widest, maxX - minX);
 			}
 		}
-		assertTrue(widest > 850 && widest < 1400, "about 1000 blocks across: " + widest);
+		assertTrue(widest > 1050 && widest < 1650, "about 1200 blocks across: " + widest);
 	}
 
 	@Test
 	void noSwampInHillsOrMountains() {
-		for (SwampyForestLogic.Climate climate : new SwampyForestLogic.Climate[] {new FlatClimate(0.0F, 0.0F, 0.3F, 95.0F),
+		for (SwampyForestLogic.Climate climate : new SwampyForestLogic.Climate[] {new FlatClimate(0.0F, 0.0F, 0.3F, 115.0F),
 				new FlatClimate(0.0F, 0.0F, 0.3F, 160.0F)}) {
 			for (int z = 0; z < SwampyForestLogic.CELL; z += 32) {
 				for (int x = 0; x < SwampyForestLogic.CELL; x += 32) {
@@ -91,7 +91,7 @@ class SwampyForestLogicTest {
 					boolean swampClose = false;
 					for (int a = 0; a < 16 && !swampClose; a++) {
 						double angle = a * Math.PI / 8;
-						for (int r = 16; r <= SwampyForestLogic.RIM_WIDTH + 140 && !swampClose; r += 16) {
+						for (int r = 16; r <= SwampyForestLogic.RIM_WIDTH + 170 && !swampClose; r += 16) {
 							int sx = x + (int) (Math.cos(angle) * r);
 							int sz = z + (int) (Math.sin(angle) * r);
 							swampClose = SwampyForestLogic.inSwamp(SwampyForestLogic.weight(TEMPERATE, sx, sz));
@@ -139,7 +139,7 @@ class SwampyForestLogicTest {
 				if (relief > SwampyForestLogic.RIM_LOWLAND_TO + 30) {
 					assertFalse(inRim, "no forest rim on mountains at " + x + ", " + z);
 				}
-				foothills |= inRim && relief > 90.0F;
+				foothills |= inRim && relief > 110.0F;
 			}
 		}
 		assertTrue(foothills, "the rim climbs onto the foothills");

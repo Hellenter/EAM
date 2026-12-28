@@ -190,7 +190,7 @@ public final class SwampyForestBiomes {
 				case FOREST -> this.forest;
 				case LAKES -> this.lakes;
 				case HUMMOCKS -> this.hummocks;
-				// The rim leaves forests, taiga and rivers as they are; everything else becomes forest.
+				// The rim leaves forests, taiga and rivers as they are, unless snowy; everything else becomes forest.
 				case RIM_FOREST, RIM_BIRCH, RIM_DARK -> keepsInRim(vanilla) ? vanilla : switch (pick) {
 					case RIM_BIRCH -> this.rimBirch;
 					case RIM_DARK -> this.rimDark;
@@ -201,6 +201,9 @@ public final class SwampyForestBiomes {
 		}
 
 		private static boolean keepsInRim(Holder<Biome> vanilla) {
+			if (vanilla.is(Biomes.SNOWY_TAIGA) || vanilla.is(Biomes.FROZEN_RIVER)) {
+				return false;
+			}
 			return vanilla.is(BiomeTags.IS_FOREST) || vanilla.is(BiomeTags.IS_TAIGA) || vanilla.is(BiomeTags.IS_RIVER);
 		}
 	}
