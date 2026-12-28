@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:fire",
+    "#minecraft:campfires",
+    "minecraft:lava",
+    "minecraft:magma_block",
+    "minecraft:furnace",
+    "minecraft:blast_furnace",
+    "minecraft:smoker",
+    "eam:camp_fire",
+    "eam:obsidian_blast_furnace"
+  ]
+}

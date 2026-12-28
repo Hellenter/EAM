@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.client.datagen;
 
+import io.github.hellenter.eam.survival.cold.ColdModule;
 import io.github.hellenter.eam.mobs.entity.leshy.LeshyModule;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.fridge.FridgeModule;
@@ -114,6 +115,11 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// What boils water in a cauldron standing right on top of it.
 		builder(CauldronBoiling.HEAT_SOURCES).forceAddTag(BlockTags.FIRE).forceAddTag(BlockTags.CAMPFIRES).add(Blocks.LAVA.builtInRegistryHolder().key(),
 				Blocks.MAGMA_BLOCK.builtInRegistryHolder().key(), EamBlocks.CAMP_FIRE.builtInRegistryHolder().key());
+		// What warms a freezing player in the underworld cold: fire, lava and lit campfires and furnaces.
+		builder(ColdModule.HEAT_SOURCES).forceAddTag(BlockTags.FIRE).forceAddTag(BlockTags.CAMPFIRES).add(Blocks.LAVA.builtInRegistryHolder().key(),
+				Blocks.MAGMA_BLOCK.builtInRegistryHolder().key(), Blocks.FURNACE.builtInRegistryHolder().key(),
+				Blocks.BLAST_FURNACE.builtInRegistryHolder().key(), Blocks.SMOKER.builtInRegistryHolder().key(),
+				EamBlocks.CAMP_FIRE.builtInRegistryHolder().key(), EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
 		// Doors, trapdoors and gates bang when a player opens or closes them: mobs nearby hear it.
 		builder(NoiseModule.NOISY_WHEN_USED).forceAddTag(BlockTags.DOORS).forceAddTag(BlockTags.TRAPDOORS).forceAddTag(BlockTags.FENCE_GATES);
 

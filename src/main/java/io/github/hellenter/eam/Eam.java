@@ -81,6 +81,8 @@ import io.github.hellenter.eam.survival.sleep.SafeRoomModule;
 import io.github.hellenter.eam.survival.spoilage.SpoilageModule;
 import io.github.hellenter.eam.survival.thirst.ThirstModule;
 import io.github.hellenter.eam.world.bloodmoon.BloodMoonModule;
+import io.github.hellenter.eam.world.weather.UnderworldWeatherModule;
+import io.github.hellenter.eam.survival.cold.ColdModule;
 import io.github.hellenter.eam.world.bluemoon.BlueMoonModule;
 import io.github.hellenter.eam.world.crafting.CraftingModule;
 import io.github.hellenter.eam.world.darkness.DarknessModule;
@@ -229,6 +231,8 @@ public class Eam implements ModInitializer {
 		TalismanModule.register();
 		HeartInJarModule.register();
 		UnderworldModule.register();
+		UnderworldWeatherModule.register();
+		ColdModule.register();
 		LinkModule.register();
 		DarknessModule.register();
 
@@ -307,6 +311,8 @@ public class Eam implements ModInitializer {
 		if (config.swampyForest()) SwampyForestModule.init();
 		if (config.underworld()) UnderworldModule.init();
 		if (config.underworld()) GlowshroomModule.init();
+		if (config.underworld() && config.underworldWeather()) UnderworldWeatherModule.init();
+		if (config.underworld() && config.underworldCold()) ColdModule.init();
 		if (config.rainDousesFires()) DarknessModule.init();
 
 		// Network play: client mod check and /hub. Settings in config/eam-server.json.

@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.client.datagen;
 
+import io.github.hellenter.eam.survival.cold.ColdModule;
 import io.github.hellenter.eam.mobs.entity.leshy.LeshyModule;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.tools.KnifeModule;
@@ -72,6 +73,8 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			set.forEach((content, item) -> builder(bucketTags.get(content)).add(item.builtInRegistryHolder().key()));
 		}
 		// Laid on a stump, it buys off a leshy.
+		// Clothes that keep the underworld cold off: leather, and whatever else vanilla says keeps powder snow off.
+		builder(ColdModule.WARM_CLOTHING).forceAddTag(ItemTags.FREEZE_IMMUNE_WEARABLES);
 		builder(LeshyModule.OFFERINGS).add(Items.BREAD.builtInRegistryHolder().key());
 		EamItems.WOODEN_FEEDERS.forEach(feeder -> builder(FeederModule.WOODEN_FEEDERS).add(feeder.builtInRegistryHolder().key()));
 		builder(FeederModule.FEED).add(Items.WHEAT.builtInRegistryHolder().key(), Items.POTATO.builtInRegistryHolder().key(),

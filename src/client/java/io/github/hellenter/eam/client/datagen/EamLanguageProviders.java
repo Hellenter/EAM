@@ -975,6 +975,9 @@ public final class EamLanguageProviders {
 			builder.add("event.eam.blood_moon.end", "The blood moon has set.");
 			builder.add("commands.eam.blood_moon.active", "Day %s: the blood moon is up");
 			builder.add("commands.eam.blood_moon.next", "Day %s: the next blood moon is on day %s");
+			builder.add("commands.eam.underworld_weather.status", "Underworld: ice storm %s; murk %s");
+			builder.add("commands.eam.underworld_weather.on", "blowing, %s:%02d left");
+			builder.add("commands.eam.underworld_weather.off", "calm, starts in %s:%02d");
 			builder.add(BloodMoonModule.ARMORED, "Armored Under a Blood Moon");
 			builder.add(BloodMoonModule.ARMED, "Armed Under a Blood Moon");
 			builder.add(BloodMoonModule.HUNTERS, "Hunt Animals Under a Blood Moon");
@@ -1911,6 +1914,9 @@ public final class EamLanguageProviders {
 			builder.add("event.eam.blood_moon.end", "Кровавая луна зашла.");
 			builder.add("commands.eam.blood_moon.active", "День %s: сейчас кровавая луна");
 			builder.add("commands.eam.blood_moon.next", "День %s: следующая кровавая луна в день %s");
+			builder.add("commands.eam.underworld_weather.status", "Подземье: ледяная буря %s; мгла %s");
+			builder.add("commands.eam.underworld_weather.on", "идёт, осталось %s:%02d");
+			builder.add("commands.eam.underworld_weather.off", "нет, начнётся через %s:%02d");
 			builder.add(BloodMoonModule.ARMORED, "В броне под кровавой луной");
 			builder.add(BloodMoonModule.ARMED, "С оружием под кровавой луной");
 			builder.add(BloodMoonModule.HUNTERS, "Охотятся на животных под кровавой луной");

@@ -121,6 +121,8 @@ import io.github.hellenter.eam.client.survival.thirst.DrinkFromSourceHandler;
 import io.github.hellenter.eam.client.world.bloodmoon.BloodMoonSky;
 import io.github.hellenter.eam.client.world.bluemoon.BlueMoonSky;
 import io.github.hellenter.eam.client.world.underworld.UnderworldAmbientParticle;
+import io.github.hellenter.eam.client.world.weather.UnderworldWeatherFx;
+import io.github.hellenter.eam.client.world.weather.WeatherParticle;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.world.crafting.CraftingTableMenu;
 import io.github.hellenter.eam.world.crafting.CraftingTypes;
@@ -221,6 +223,13 @@ public class EamClient implements ClientModInitializer {
 		registerAmbient(EamParticles.UNDERWORLD_SNOW, UnderworldAmbientParticle.Style.SNOW);
 		registerAmbient(EamParticles.UNDERWORLD_EMBER, UnderworldAmbientParticle.Style.EMBER);
 		registerAmbient(EamParticles.UNDERWORLD_DUST, UnderworldAmbientParticle.Style.DUST);
+		registerWeather(EamParticles.ICE_STORM_FLAKE, WeatherParticle.Style.FLAKE);
+		registerWeather(EamParticles.ICE_STORM_GUST, WeatherParticle.Style.GUST);
+		registerWeather(EamParticles.MURK_HAZE, WeatherParticle.Style.HAZE);
+		registerWeather(EamParticles.MURK_DUST, WeatherParticle.Style.MOTE);
+		registerWeather(EamParticles.MURK_SPORE, WeatherParticle.Style.SPORE);
+		registerWeather(EamParticles.MURK_MIST, WeatherParticle.Style.MOTE);
+		registerWeather(EamParticles.COLD_BREATH, WeatherParticle.Style.BREATH);
 		ModelLayerRegistry.registerModelLayer(KoscheiModel.LAYER, KoscheiModel::createLayer);
 		EntityRendererRegistry.register(EamEntities.KOSCHEI, KoscheiRenderer::new);
 		ModelLayerRegistry.registerModelLayer(KoscheiRavenModel.LAYER, KoscheiRavenModel::createLayer);
@@ -348,9 +357,14 @@ public class EamClient implements ClientModInitializer {
 		EnchantingClient.register();
 		BloodMoonSky.register();
 		BlueMoonSky.register();
+		UnderworldWeatherFx.register();
 		YagaStormClient.register();
 		HeartFlight.register();
 		TalismanActivation.register();
+	}
+
+	private static void registerWeather(SimpleParticleType type, WeatherParticle.Style style) {
+		ParticleProviderRegistry.getInstance().register(type, sprites -> new WeatherParticle.Provider(sprites, style));
 	}
 
 	private static void registerAmbient(SimpleParticleType type, UnderworldAmbientParticle.Style style) {
