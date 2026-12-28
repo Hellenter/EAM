@@ -20,6 +20,7 @@
     "minecraft:smithing_table",
     "minecraft:stonecutter",
     "minecraft:grindstone",
-    "eam:obsidian_blast_furnace"
+    "eam:obsidian_blast_furnace",
+    "eam:nether_brick_blast_furnace"
   ]
 }

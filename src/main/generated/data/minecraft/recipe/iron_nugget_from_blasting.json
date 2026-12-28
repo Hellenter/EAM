@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    "minecraft:iron_pickaxe",
+    "minecraft:iron_shovel",
+    "minecraft:iron_axe",
+    "minecraft:iron_hoe",
+    "minecraft:iron_sword",
+    "minecraft:iron_spear",
+    "minecraft:iron_horse_armor",
+    "minecraft:iron_nautilus_armor"
+  ],
+  "result": {
+    "id": "minecraft:iron_nugget"
+  }
+}

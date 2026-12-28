@@ -136,10 +136,11 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// Mithril: an iron pickaxe or better. Obsidian moves from diamond to iron, so the obsidian blast furnace can be built.
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(EamBlocks.MITHRIL_ORE.builtInRegistryHolder().key(),
 				EamBlocks.DEEPSLATE_MITHRIL_ORE.builtInRegistryHolder().key(), EamBlocks.MITHRIL_BLOCK.builtInRegistryHolder().key(),
-				EamBlocks.MITHRIL_ANVIL.builtInRegistryHolder().key(), EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
+				EamBlocks.MITHRIL_ANVIL.builtInRegistryHolder().key(), EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key(),
+				EamBlocks.NETHER_BRICK_BLAST_FURNACE.builtInRegistryHolder().key());
 		builder(BlockTags.NEEDS_IRON_TOOL).add(EamBlocks.MITHRIL_ORE.builtInRegistryHolder().key(),
 				EamBlocks.DEEPSLATE_MITHRIL_ORE.builtInRegistryHolder().key(), EamBlocks.MITHRIL_BLOCK.builtInRegistryHolder().key(),
-				EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
+				EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key(), EamBlocks.NETHER_BRICK_BLAST_FURNACE.builtInRegistryHolder().key());
 		builder(BlockTags.NEEDS_IRON_TOOL).add(BlockItemIds.OBSIDIAN);
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(EamBlocks.ANCIENT_METAL_BLOCK.builtInRegistryHolder().key());
 		builder(BlockTags.NEEDS_IRON_TOOL).add(EamBlocks.ANCIENT_METAL_BLOCK.builtInRegistryHolder().key());
@@ -252,7 +253,7 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		looted.add(BlockItemIds.COMPOSTER, BlockItemIds.BARREL, BlockItemIds.CARTOGRAPHY_TABLE, BlockItemIds.BREWING_STAND,
 				BlockItemIds.FLETCHING_TABLE, BlockItemIds.LECTERN, BlockItemIds.LOOM, BlockItemIds.SMITHING_TABLE, BlockItemIds.STONECUTTER,
 				BlockItemIds.GRINDSTONE);
-		looted.add(EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
+		looted.add(EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key(), EamBlocks.NETHER_BRICK_BLAST_FURNACE.builtInRegistryHolder().key());
 		// Mobs break these, but a wooden room is still safe to sleep in. Doors always count as walls.
 		// The Fallen Lord's dashes go through earth, wood, cobblestone and tuff.
 		BlockItemTagAppender<Block> smashes = builder(FallenLordModule.DASH_SMASHES);

@@ -102,6 +102,7 @@ public class EamModelProvider extends FabricModelProvider {
 		generators.createTrivialCube(EamBlocks.GLOWSHROOM_LAMP);
 		generators.registerSimpleFlatItemModel(EamBlocks.GLOWSHROOM_VINES, "_plant");
 		generators.createFurnace(EamBlocks.OBSIDIAN_BLAST_FURNACE, TexturedModel.ORIENTABLE_ONLY_TOP);
+		generators.createFurnace(EamBlocks.NETHER_BRICK_BLAST_FURNACE, TexturedModel.ORIENTABLE_ONLY_TOP);
 		generators.createFurnace(EamBlocks.CLAY_OVEN, TexturedModel.ORIENTABLE_ONLY_TOP);
 		for (Block fridge : List.of(EamBlocks.SMALL_FRIDGE, EamBlocks.LARGE_FRIDGE)) {
 			fridge(generators, fridge);

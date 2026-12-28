@@ -1,0 +1,12 @@
+{
+  "type": "eam:blast_melting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "gold_nugget_from_melting",
+  "ingredient": "minecraft:golden_leggings",
+  "result": {
+    "count": 21,
+    "id": "minecraft:gold_nugget"
+  },
+  "worn_count": 14
+}

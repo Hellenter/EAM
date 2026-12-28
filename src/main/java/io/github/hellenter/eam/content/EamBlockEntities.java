@@ -7,6 +7,7 @@ import io.github.hellenter.eam.content.dryer.DryerBlockEntity;
 import io.github.hellenter.eam.content.feeder.FeederBlockEntity;
 import io.github.hellenter.eam.content.fridge.FridgeBlockEntity;
 import io.github.hellenter.eam.content.lockedchest.LockedChestBlockEntity;
+import io.github.hellenter.eam.content.furnace.NetherBrickBlastFurnaceBlockEntity;
 import io.github.hellenter.eam.content.furnace.ObsidianBlastFurnaceBlockEntity;
 import io.github.hellenter.eam.content.oven.ClayOvenBlockEntity;
 import io.github.hellenter.eam.content.sieve.SieveBlockEntity;
@@ -35,6 +36,8 @@ public final class EamBlockEntities {
 
 	public static final BlockEntityType<ObsidianBlastFurnaceBlockEntity> OBSIDIAN_BLAST_FURNACE = register("obsidian_blast_furnace",
 			new BlockEntityType<>(ObsidianBlastFurnaceBlockEntity::new, Set.of(EamBlocks.OBSIDIAN_BLAST_FURNACE)));
+	public static final BlockEntityType<NetherBrickBlastFurnaceBlockEntity> NETHER_BRICK_BLAST_FURNACE = register("nether_brick_blast_furnace",
+			new BlockEntityType<>(NetherBrickBlastFurnaceBlockEntity::new, Set.of(EamBlocks.NETHER_BRICK_BLAST_FURNACE)));
 
 	public static final BlockEntityType<ClayOvenBlockEntity> CLAY_OVEN = register("clay_oven",
 			new BlockEntityType<>(ClayOvenBlockEntity::new, Set.of(EamBlocks.CLAY_OVEN)));

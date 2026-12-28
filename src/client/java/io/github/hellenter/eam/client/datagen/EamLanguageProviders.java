@@ -31,6 +31,7 @@ import io.github.hellenter.eam.world.crafting.CraftingTags;
 import io.github.hellenter.eam.world.forging.ForgingTags;
 import io.github.hellenter.eam.world.mining.HandBreakingModule;
 import io.github.hellenter.eam.world.mithril.MithrilModule;
+import io.github.hellenter.eam.world.smelting.FurnaceHeatModule;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -891,6 +892,8 @@ public final class EamLanguageProviders {
 		private static void mithril(TranslationBuilder builder) {
 			builder.add(EamBlocks.OBSIDIAN_BLAST_FURNACE, "Obsidian Blast Furnace");
 			builder.add("container.eam.obsidian_blast_furnace", "Obsidian Blast Furnace");
+			builder.add(EamBlocks.NETHER_BRICK_BLAST_FURNACE, "Nether Brick Blast Furnace");
+			builder.add("container.eam.nether_brick_blast_furnace", "Nether Brick Blast Furnace");
 			builder.add(EamBlocks.CLAY_OVEN, "Clay Oven");
 			builder.add("container.eam.clay_oven", "Clay Oven");
 			builder.add(EamItems.MITHRIL_ORE, "Mithril Ore");
@@ -955,7 +958,8 @@ public final class EamLanguageProviders {
 			builder.add(EamBlocks.MITHRIL_ANVIL, "Mithril Anvil");
 			builder.add(MithrilGear.TOOL_MATERIALS, "Mithril Tool Materials");
 			builder.add(MithrilGear.REPAIRS_ARMOR, "Mithril Armor Repair Materials");
-			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Smelted Only in the Obsidian Blast Furnace");
+			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Smelted Only in the Obsidian Blast Furnace or Hotter");
+			builder.add(FurnaceHeatModule.NETHER_FURNACE_ONLY, "Smelted Only in the Nether Brick Blast Furnace");
 			builder.add(ForgingTags.HAMMER_TIERS.get(3), "Anvil Hammers: Tier 4");
 			builder.add(CraftingTags.KNIFE_TIERS.get(3), "Crafting Table Knives: Tier 4");
 			builder.add(CraftingTags.SAW_TIERS.get(3), "Saws: Tier 4");
@@ -1827,6 +1831,8 @@ public final class EamLanguageProviders {
 		private static void mithril(TranslationBuilder builder) {
 			builder.add(EamBlocks.OBSIDIAN_BLAST_FURNACE, "Обсидиановая доменная печь");
 			builder.add("container.eam.obsidian_blast_furnace", "Обсидиановая доменная печь");
+			builder.add(EamBlocks.NETHER_BRICK_BLAST_FURNACE, "Адская доменная печь");
+			builder.add("container.eam.nether_brick_blast_furnace", "Адская доменная печь");
 			builder.add(EamBlocks.CLAY_OVEN, "Глиняная печка");
 			builder.add("container.eam.clay_oven", "Глиняная печка");
 			builder.add(EamItems.MITHRIL_ORE, "Мифриловая руда");
@@ -1891,7 +1897,8 @@ public final class EamLanguageProviders {
 			builder.add(EamBlocks.MITHRIL_ANVIL, "Мифриловая наковальня");
 			builder.add(MithrilGear.TOOL_MATERIALS, "Материалы мифриловых инструментов");
 			builder.add(MithrilGear.REPAIRS_ARMOR, "Материалы для починки мифриловой брони");
-			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Плавится только в обсидиановой доменной печи");
+			builder.add(MithrilModule.OBSIDIAN_FURNACE_ONLY, "Плавится только в обсидиановой доменной печи или жарче");
+			builder.add(FurnaceHeatModule.NETHER_FURNACE_ONLY, "Плавится только в адской доменной печи");
 			builder.add(ForgingTags.HAMMER_TIERS.get(3), "Молотки для наковальни: тир 4");
 			builder.add(CraftingTags.KNIFE_TIERS.get(3), "Ножи для верстака: тир 4");
 			builder.add(CraftingTags.SAW_TIERS.get(3), "Пилы: тир 4");

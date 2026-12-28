@@ -11,6 +11,7 @@ import io.github.hellenter.eam.content.feeder.FeederBlock;
 import io.github.hellenter.eam.content.fridge.FridgeBlock;
 import io.github.hellenter.eam.content.lockedchest.LockedChestBlock;
 import io.github.hellenter.eam.content.fridge.FridgeMenu;
+import io.github.hellenter.eam.content.furnace.NetherBrickBlastFurnaceBlock;
 import io.github.hellenter.eam.content.furnace.ObsidianBlastFurnaceBlock;
 import io.github.hellenter.eam.content.oven.ClayOvenBlock;
 import io.github.hellenter.eam.content.garlic.GarlicCropBlock;
@@ -301,6 +302,9 @@ public final class EamBlocks {
 	/** A blast furnace that also smelts mithril; see {@link ObsidianBlastFurnaceBlock}. */
 	public static final Block OBSIDIAN_BLAST_FURNACE = register("obsidian_blast_furnace", ObsidianBlastFurnaceBlock::new,
 			BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLAST_FURNACE).mapColor(MapColor.COLOR_BLACK).strength(10.0F, 1200.0F));
+	/** The hottest blast furnace, which also smelts netherite; see {@link NetherBrickBlastFurnaceBlock}. */
+	public static final Block NETHER_BRICK_BLAST_FURNACE = register("nether_brick_blast_furnace", NetherBrickBlastFurnaceBlock::new,
+			BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLAST_FURNACE).mapColor(MapColor.NETHER).strength(10.0F, 1200.0F));
 
 	/** Silver bars, door and trapdoor: like the iron ones, opened by redstone only. Copper has its own in vanilla. */
 	public static final Block SILVER_BARS = register("silver_bars", MetalBarsBlock::new, BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BARS));

@@ -404,6 +404,7 @@ public final class EamItems {
 	public static final Item ADAMANTIUM_ANVIL = blockItem("adamantium_anvil", EamBlocks.ADAMANTIUM_ANVIL);
 
 	public static final Item OBSIDIAN_BLAST_FURNACE = blockItem("obsidian_blast_furnace", EamBlocks.OBSIDIAN_BLAST_FURNACE);
+	public static final Item NETHER_BRICK_BLAST_FURNACE = blockItem("nether_brick_blast_furnace", EamBlocks.NETHER_BRICK_BLAST_FURNACE);
 
 	/** Rusty iron gear is found in dungeons, never crafted: a little worse than iron, mended with iron like it. */
 	public static final Item RUSTY_IRON_SWORD = register("rusty_iron_sword", Item::new, new Item.Properties().sword(RustyGear.TOOL, 3.0F, -2.4F));
