@@ -31,19 +31,19 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 /**
- * Draws the underworld weather where the camera is: an ice storm closes the view to a pale blue whiteout, drives snow
- * and torn sheets of it sideways on a slowly turning wind and howls; the murk thickens the air into a haze the colour of
- * its biome, with stone grit, glowing spores or damp drops hanging in it, and drones low. Both fade in and out over a few
+ * Draws the underworld weather where the camera is: an ice storm closes the view to a pale blue whiteout that
+ * thickens with each gust, drives snow sideways on a slowly turning wind and howls; the murk thickens the air into a
+ * rolling haze the colour of its biome, with stone grit, glowing spores or damp drops hanging in it, and drones low. Both fade in and out over a few
  * seconds, at a biome edge too. Players in the cold caves breathe out puffs of steam.
  */
 public final class UnderworldWeatherFx {
-	private static final Vector3fc STORM_COLOR = new Vector3f(0.52F, 0.58F, 0.66F);
+	private static final Vector3fc STORM_COLOR = new Vector3f(0.46F, 0.52F, 0.6F);
 	private static final Vector3fc WASTES_MURK = new Vector3f(0.24F, 0.22F, 0.19F);
 	private static final Vector3fc MUSHROOM_MURK = new Vector3f(0.25F, 0.19F, 0.28F);
 	private static final Vector3fc LAKE_MURK = new Vector3f(0.17F, 0.22F, 0.25F);
 	private static final Vector3fc PLAIN_MURK = new Vector3f(0.21F, 0.21F, 0.21F);
-	private static final float STORM_FOG_START = -4.0F;
-	private static final float STORM_FOG_END = 14.0F;
+	private static final float STORM_FOG_START = -2.0F;
+	private static final float STORM_FOG_END = 20.0F;
 	private static final float MURK_FOG_START = 0.0F;
 	private static final float MURK_FOG_END = 22.0F;
 	/** Intensity change per tick: about five seconds from clear air to full weather. */
@@ -77,11 +77,6 @@ public final class UnderworldWeatherFx {
 			haze = 0.0F;
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(UnderworldWeatherFx::tick);
-	}
-
-	/** The murk colour of the biome the camera is in, blended over the last seconds. */
-	public static Vector3fc murkColor() {
-		return murkColor;
 	}
 
 	private static void tick(Minecraft minecraft) {
@@ -143,7 +138,7 @@ public final class UnderworldWeatherFx {
 		float windX = Mth.cos(angle);
 		float windZ = Mth.sin(angle);
 		float gust = gust(time);
-		int flakes = Math.round(36 * intensity);
+		int flakes = Math.round(60 * intensity);
 		for (int i = 0; i < flakes; i++) {
 			// Upwind of the camera, so the snow blows past it.
 			double x = eye.x + (random.nextDouble() * 2.0 - 1.0) * 14.0 - windX * 6.0;
@@ -156,15 +151,6 @@ public final class UnderworldWeatherFx {
 			level.addParticle(EamParticles.ICE_STORM_FLAKE, x, y, z, windX * speed + random.nextGaussian() * 0.04,
 					-0.03 - random.nextFloat() * 0.05, windZ * speed + random.nextGaussian() * 0.04);
 		}
-		if (random.nextFloat() < 0.8F * intensity) {
-			double x = eye.x + (random.nextDouble() * 2.0 - 1.0) * 10.0 - windX * 8.0;
-			double y = eye.y + random.nextDouble() * 5.0 - 2.0;
-			double z = eye.z + (random.nextDouble() * 2.0 - 1.0) * 10.0 - windZ * 8.0;
-			if (open(level, x, y, z)) {
-				float speed = 0.8F * gust;
-				level.addParticle(EamParticles.ICE_STORM_GUST, x, y, z, windX * speed, -0.01, windZ * speed);
-			}
-		}
 	}
 
 	private static void spawnMurk(ClientLevel level, Vec3 eye, RandomSource random, float intensity) {
@@ -172,20 +158,12 @@ public final class UnderworldWeatherFx {
 		float angle = windAngle(time + 5000);
 		float driftX = Mth.cos(angle) * 0.008F;
 		float driftZ = Mth.sin(angle) * 0.008F;
-		if (random.nextFloat() < 1.6F * intensity) {
-			double x = eye.x + (random.nextDouble() * 2.0 - 1.0) * 12.0;
-			double y = eye.y + random.nextDouble() * 6.0 - 2.5;
-			double z = eye.z + (random.nextDouble() * 2.0 - 1.0) * 12.0;
-			if (open(level, x, y, z)) {
-				level.addParticle(EamParticles.MURK_HAZE, x, y, z, driftX, 0.0, driftZ);
-			}
-		}
 		SimpleParticleType type = switch (mote) {
 			case DUST -> EamParticles.MURK_DUST;
 			case SPORE -> EamParticles.MURK_SPORE;
 			case MIST -> EamParticles.MURK_MIST;
 		};
-		int motes = Math.round(8 * intensity);
+		int motes = Math.round(14 * intensity);
 		for (int i = 0; i < motes; i++) {
 			double x = eye.x + (random.nextDouble() * 2.0 - 1.0) * 10.0;
 			double y = eye.y + random.nextDouble() * 6.0 - 3.0;
@@ -204,9 +182,14 @@ public final class UnderworldWeatherFx {
 	// --- Breath ---
 
 	private static void breathe(ClientLevel level, Vec3 camera, RandomSource random) {
+		Minecraft minecraft = Minecraft.getInstance();
 		for (Player player : level.players()) {
+			// Your own breath would only fog the screen in first person.
+			if (player == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson()) {
+				continue;
+			}
 			if (player.isSpectator() || player.isUnderWater() || player.distanceToSqr(camera) > 24 * 24
-					|| (player.tickCount + player.getId() * 17) % 60 != 0
+					|| (player.tickCount + player.getId() * 17) % 50 != 0
 					|| !level.getBiome(BlockPos.containing(player.getEyePosition())).is(UnderworldWeatherModule.ICE_STORM_BIOMES)) {
 				continue;
 			}
@@ -240,13 +223,17 @@ public final class UnderworldWeatherFx {
 		if ((storm <= 0.0F && haze <= 0.0F) || camera.getFluidInCamera() != FogType.NONE) {
 			return fog;
 		}
+		long time = Minecraft.getInstance().level == null ? 0L : Minecraft.getInstance().level.getGameTime();
 		if (haze > 0.0F) {
-			closeIn(fog, haze, MURK_FOG_START, MURK_FOG_END);
+			// The murk breathes: banks of it roll in and thin out again over half a minute or so.
+			float roll = 0.5F + 0.5F * Mth.sin(time / 190.0F) * Mth.sin(time / 83.0F + 0.6F);
+			closeIn(fog, haze, MURK_FOG_START, MURK_FOG_END * (0.7F + 0.5F * roll));
 			tint(fog, murkColor, haze * 0.85F);
 		}
 		if (storm > 0.0F) {
-			closeIn(fog, storm, STORM_FOG_START, STORM_FOG_END);
-			tint(fog, STORM_COLOR, storm * 0.9F);
+			// Each gust whips the snow up and the view closes in.
+			closeIn(fog, storm, STORM_FOG_START, STORM_FOG_END * (1.75F - gust(time)));
+			tint(fog, STORM_COLOR, storm * 0.8F);
 		}
 		return fog;
 	}

@@ -224,8 +224,6 @@ public class EamClient implements ClientModInitializer {
 		registerAmbient(EamParticles.UNDERWORLD_EMBER, UnderworldAmbientParticle.Style.EMBER);
 		registerAmbient(EamParticles.UNDERWORLD_DUST, UnderworldAmbientParticle.Style.DUST);
 		registerWeather(EamParticles.ICE_STORM_FLAKE, WeatherParticle.Style.FLAKE);
-		registerWeather(EamParticles.ICE_STORM_GUST, WeatherParticle.Style.GUST);
-		registerWeather(EamParticles.MURK_HAZE, WeatherParticle.Style.HAZE);
 		registerWeather(EamParticles.MURK_DUST, WeatherParticle.Style.MOTE);
 		registerWeather(EamParticles.MURK_SPORE, WeatherParticle.Style.SPORE);
 		registerWeather(EamParticles.MURK_MIST, WeatherParticle.Style.MOTE);

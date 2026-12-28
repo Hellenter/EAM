@@ -12,35 +12,29 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
-import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Underworld weather and cold breath. The spawner gives each particle its starting motion; the particle keeps most of
- * it (wind-driven snow) or lets it die down (haze, motes, breath), and fades in and out instead of popping.
+ * it (wind-driven snow) or lets it die down (motes, breath), and fades in and out instead of popping.
  */
 public class WeatherParticle extends SingleQuadParticle {
 	/**
 	 * How each kind looks and moves. Gravity is in vanilla particle units; a negative one rises.
 	 *
 	 * @param animated frames play out over the particle's life; otherwise one is picked at random
-	 * @param tinted   takes the murk colour of the biome the camera is in
 	 * @param grow     how much bigger it gets by the end of its life, 0 for none
 	 * @param glow     block light it carries itself, 0..15, so it shows in dark caves
 	 */
 	public enum Style {
 		/** Snow driven sideways by an ice storm. */
-		FLAKE(26, 44, 0.035F, 0.075F, 0.006F, 0.995F, 0.08F, false, false, true, 0.0F, 7, 0.95F),
-		/** A torn sheet of blown snow racing past. */
-		GUST(16, 26, 0.6F, 1.1F, 0.0F, 1.0F, 0.0F, false, false, false, 0.4F, 5, 0.3F),
-		/** A slow cloud of the murk. */
-		HAZE(140, 220, 1.4F, 2.6F, 0.0F, 0.99F, 0.01F, false, true, false, 0.35F, 3, 0.2F),
+		FLAKE(26, 44, 0.05F, 0.1F, 0.006F, 0.995F, 0.08F, false, true, 0.0F, 14, 0.95F),
 		/** Grit, spores or damp drops hanging in the murk. */
-		MOTE(90, 150, 0.025F, 0.05F, 0.0005F, 0.98F, 0.02F, false, false, false, 0.0F, 6, 0.85F),
+		MOTE(90, 150, 0.03F, 0.06F, 0.0005F, 0.98F, 0.02F, false, false, 0.0F, 12, 0.85F),
 		/** A glowing spore: a mote that gives off more light. */
-		SPORE(90, 150, 0.03F, 0.055F, -0.0008F, 0.98F, 0.02F, false, false, false, 0.0F, 10, 0.9F),
+		SPORE(90, 150, 0.035F, 0.065F, -0.0008F, 0.98F, 0.02F, false, false, 0.0F, 15, 0.9F),
 		/** A puff of breath in the cold, opening up and rising. */
-		BREATH(18, 26, 0.07F, 0.1F, -0.002F, 0.9F, 0.0F, true, false, false, 1.6F, 8, 0.55F);
+		BREATH(26, 36, 0.06F, 0.09F, -0.002F, 0.92F, 0.0F, true, false, 1.0F, 15, 0.6F);
 
 		final int minLife;
 		final int maxLife;
@@ -50,14 +44,13 @@ public class WeatherParticle extends SingleQuadParticle {
 		final float friction;
 		final float spin;
 		final boolean animated;
-		final boolean tinted;
 		final boolean physics;
 		final float grow;
 		final int glow;
 		final float alpha;
 
 		Style(int minLife, int maxLife, float minSize, float maxSize, float gravity, float friction, float spin, boolean animated,
-				boolean tinted, boolean physics, float grow, int glow, float alpha) {
+				boolean physics, float grow, int glow, float alpha) {
 			this.minLife = minLife;
 			this.maxLife = maxLife;
 			this.minSize = minSize;
@@ -66,7 +59,6 @@ public class WeatherParticle extends SingleQuadParticle {
 			this.friction = friction;
 			this.spin = spin;
 			this.animated = animated;
-			this.tinted = tinted;
 			this.physics = physics;
 			this.grow = grow;
 			this.glow = glow;
@@ -93,12 +85,11 @@ public class WeatherParticle extends SingleQuadParticle {
 		this.baseSize = Mth.lerp(random.nextFloat(), style.minSize, style.maxSize);
 		this.quadSize = baseSize;
 		this.spinSpeed = (random.nextFloat() * 2.0F - 1.0F) * style.spin;
-		this.roll = random.nextFloat() * Mth.TWO_PI;
+		this.roll = style.spin > 0.0F ? random.nextFloat() * Mth.TWO_PI : 0.0F;
 		this.oRoll = roll;
-		if (style.tinted) {
-			Vector3fc color = UnderworldWeatherFx.murkColor();
-			float shade = 0.9F + random.nextFloat() * 0.2F;
-			setColor(Math.min(1.0F, color.x() * 2.2F * shade), Math.min(1.0F, color.y() * 2.2F * shade), Math.min(1.0F, color.z() * 2.2F * shade));
+		if (style == Style.BREATH) {
+			// Block light is warm; steam should look cold.
+			setColor(0.86F, 0.92F, 1.0F);
 		}
 		if (style.animated) {
 			setSpriteFromAge(sprites);
