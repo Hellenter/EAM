@@ -30,7 +30,8 @@ import net.minecraft.world.phys.Vec3;
  * Koschei's needle, used: it flies a little way out of the hand, stops and hangs spinning in the air in a pillar of light
  * that reaches up into the sky and down through the ground, wound round with a spiral running down it, then bursts.
  * After the burst a chain of blasts drives straight down the light's path, one under another, through everything to the
- * bedrock, through the underworld's deep bedrock too. Whoever used it has the time it spins to get away. Not saved:
+ * bedrock, through the underworld's deep bedrock too. In the overworld there is no chain: it bursts once, far stronger,
+ * and is gone. Whoever used it has the time it spins to get away. Not saved:
  * unloaded, it is gone.
  */
 public class KoscheiNeedle extends Entity implements ItemSupplier {
@@ -112,6 +113,12 @@ public class KoscheiNeedle extends Entity implements ItemSupplier {
 			level.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_AMBIENT, SoundSource.NEUTRAL, 2.0F, 1.0F + (tickCount - FLIGHT_TICKS) / 60.0F);
 		}
 		if (tickCount == burstAt) {
+			if (!KoscheiLogic.needleBoresShaft(level.dimension() == Level.OVERWORLD)) {
+				// The overworld: no shaft down, one great blast and it is gone.
+				level.explode(this, getX(), getY(), getZ(), settings.overworldPower(), Level.ExplosionInteraction.TNT);
+				discard();
+				return;
+			}
 			entityData.set(DATA_BURST, true);
 			burstY = BlockPos.containing(position()).getY();
 			nextLayer = burstY;

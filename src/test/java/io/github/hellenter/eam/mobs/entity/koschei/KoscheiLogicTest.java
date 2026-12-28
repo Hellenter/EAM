@@ -283,6 +283,12 @@ class KoscheiLogicTest {
 	}
 
 	@Test
+	void hisNeedleBoresNoShaftInTheOverworld() {
+		assertFalse(KoscheiLogic.needleBoresShaft(true));
+		assertTrue(KoscheiLogic.needleBoresShaft(false));
+	}
+
+	@Test
 	void theSnowStormCatchesOnlyThoseInFrontOfHim() {
 		assertTrue(KoscheiLogic.inCone(5.0, 0.0, 1.0, 0.0, 9.0, 35.0F));
 		assertTrue(KoscheiLogic.inCone(5.0, 3.0, 1.0, 0.0, 9.0, 35.0F));
