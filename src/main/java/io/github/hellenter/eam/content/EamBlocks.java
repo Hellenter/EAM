@@ -11,8 +11,10 @@ import io.github.hellenter.eam.content.feeder.FeederBlock;
 import io.github.hellenter.eam.content.fridge.FridgeBlock;
 import io.github.hellenter.eam.content.lockedchest.LockedChestBlock;
 import io.github.hellenter.eam.content.fridge.FridgeMenu;
+import io.github.hellenter.eam.content.furnace.NetherBrickBlastFurnaceBlock;
 import io.github.hellenter.eam.content.furnace.ObsidianBlastFurnaceBlock;
 import io.github.hellenter.eam.content.oven.ClayOvenBlock;
+import io.github.hellenter.eam.content.farming.WitheredCropBlock;
 import io.github.hellenter.eam.content.garlic.GarlicCropBlock;
 import io.github.hellenter.eam.content.ground.GroundItemBlock;
 import io.github.hellenter.eam.content.ground.GroundItemLogic;
@@ -48,6 +50,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -301,6 +304,9 @@ public final class EamBlocks {
 	/** A blast furnace that also smelts mithril; see {@link ObsidianBlastFurnaceBlock}. */
 	public static final Block OBSIDIAN_BLAST_FURNACE = register("obsidian_blast_furnace", ObsidianBlastFurnaceBlock::new,
 			BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLAST_FURNACE).mapColor(MapColor.COLOR_BLACK).strength(10.0F, 1200.0F));
+	/** The hottest blast furnace, which also smelts netherite; see {@link NetherBrickBlastFurnaceBlock}. */
+	public static final Block NETHER_BRICK_BLAST_FURNACE = register("nether_brick_blast_furnace", NetherBrickBlastFurnaceBlock::new,
+			BlockBehaviour.Properties.ofLegacyCopy(Blocks.BLAST_FURNACE).mapColor(MapColor.NETHER).strength(10.0F, 1200.0F));
 
 	/** Silver bars, door and trapdoor: like the iron ones, opened by redstone only. Copper has its own in vanilla. */
 	public static final Block SILVER_BARS = register("silver_bars", MetalBarsBlock::new, BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BARS));
@@ -381,6 +387,12 @@ public final class EamBlocks {
 	/** Wild garlic bush in forests: the only source of garlic bulbs before the first harvest. */
 	public static final Block WILD_GARLIC = register("wild_garlic", p -> new BushBlock(p, 10), plant().replaceable()
 			.offsetType(BlockBehaviour.OffsetType.XZ));
+	/** Crops withered for want of light or water: bone meal or manure brings them back. */
+	public static final Block WITHERED_WHEAT = withered("withered_wheat", (CropBlock) Blocks.WHEAT);
+	public static final Block WITHERED_CARROTS = withered("withered_carrots", (CropBlock) Blocks.CARROTS);
+	public static final Block WITHERED_POTATOES = withered("withered_potatoes", (CropBlock) Blocks.POTATOES);
+	public static final Block WITHERED_BEETROOTS = withered("withered_beetroots", (CropBlock) Blocks.BEETROOTS);
+	public static final Block WITHERED_GARLIC = withered("withered_garlic", (CropBlock) GARLIC_CROP);
 	/** A fence of stripped poplar: the thin posts of the underworld mines' timber supports. */
 	public static final Block STRIPPED_POPLAR_FENCE = register("stripped_poplar_fence", FenceBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.POPLAR_FENCE));
@@ -444,6 +456,12 @@ public final class EamBlocks {
 	}
 
 	/** Like vanilla grass and flowers: no collision, broken at once, burns. */
+	private static Block withered(String name, CropBlock living) {
+		return register(name, p -> new WitheredCropBlock(living, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.TERRACOTTA_BROWN).noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+				.pushReaction(PushReaction.POPPED));
+	}
+
 	private static BlockBehaviour.Properties plant() {
 		return BlockBehaviour.Properties.of()
 				.mapColor(MapColor.PLANT)

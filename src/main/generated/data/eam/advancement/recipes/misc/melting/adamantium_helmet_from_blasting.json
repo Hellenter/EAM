@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_adamantium_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "eam:adamantium_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "eam:melting/adamantium_helmet_from_blasting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_adamantium_helmet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "eam:melting/adamantium_helmet_from_blasting"
+    ]
+  }
+}

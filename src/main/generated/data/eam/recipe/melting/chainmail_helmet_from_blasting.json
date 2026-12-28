@@ -1,0 +1,12 @@
+{
+  "type": "eam:blast_melting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "iron_nugget_from_melting",
+  "ingredient": "minecraft:chainmail_helmet",
+  "result": {
+    "count": 10,
+    "id": "minecraft:iron_nugget"
+  },
+  "worn_count": 5
+}
