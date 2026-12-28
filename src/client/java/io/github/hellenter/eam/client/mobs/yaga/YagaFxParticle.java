@@ -63,7 +63,9 @@ public class YagaFxParticle extends SingleQuadParticle {
 		BEETLE_SPARK(10, 20, 0.04F, 0.07F, -0.015F, 0.92F, 0.0F, true, true, false, -0.5F, false),
 		CRUMB(14, 24, 0.04F, 0.07F, 0.9F, 0.96F, 0.3F, false, false, false, 0.0F, true),
 		// Steam rising slowly off boiling water in a cauldron, swelling as it thins out.
-		STEAM(30, 50, 0.1F, 0.16F, -0.006F, 0.93F, 0.04F, true, false, true, 0.8F, false);
+		STEAM(30, 50, 0.1F, 0.16F, -0.006F, 0.93F, 0.04F, true, false, true, 0.8F, false),
+		// Small green leaves drifting up off a withered crop brought back to life.
+		LEAF(20, 34, 0.06F, 0.09F, -0.012F, 0.92F, 0.15F, false, false, true, 0.0F, false);
 
 		final int minLife;
 		final int maxLife;

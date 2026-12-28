@@ -85,6 +85,10 @@ public final class EamParticles {
 	/** Ember beetles: sparks rising off the cracks in their shell and bursting out when one dies, and the black crumbs of the coal it eats. */
 	public static final SimpleParticleType EMBER_BEETLE_SPARK = register("ember_beetle_spark");
 	public static final SimpleParticleType EMBER_BEETLE_CRUMB = register("ember_beetle_crumb");
+	/** Bits of manure scattered when it is spread on a crop, and dust of a withered crop that dies. */
+	public static final SimpleParticleType MANURE_CRUMB = register("manure_crumb");
+	/** Small green leaves rising off a withered crop that bone meal or manure brings back. */
+	public static final SimpleParticleType REVIVE_LEAF = register("revive_leaf");
 
 	/**
 	 * Underworld biome ambience, spawned by the biomes themselves around the player: pale spores drifting up in the
