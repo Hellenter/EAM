@@ -186,7 +186,7 @@ public class EamModelProvider extends FabricModelProvider {
 		for (boolean withBerries : List.of(false, true)) {
 			generators.modelOutput.accept(withBerries ? ripe : plain, () -> {
 				JsonArray elements = new JsonArray();
-				leafBox(elements, -1, 3, 17, 17, "#leaves", true);
+				leafBox(elements, -1, 3, 17, 17, "#leaves", true, 0.2);
 				plane(elements, true, 45, "#stem", 0, 7, false, -3, 19);
 				plane(elements, false, 45, "#stem", 0, 7, false, -3, 19);
 				plane(elements, true, 45, "#leaves", 4, 18, true, -4, 20);
@@ -194,7 +194,7 @@ public class EamModelProvider extends FabricModelProvider {
 				plane(elements, true, 0, "#leaves", 4, 17, true, -3, 19);
 				plane(elements, false, 0, "#leaves", 4, 17, true, -3, 19);
 				if (withBerries) {
-					leafBox(elements, -1.1, 2.9, 17.1, 17.1, "#berries", false);
+					leafBox(elements, -1.1, 2.9, 17.1, 17.1, "#berries", false, 0.2);
 				}
 				return shrubModel(stem, leaves, berries, elements);
 			});
@@ -258,7 +258,7 @@ public class EamModelProvider extends FabricModelProvider {
 				plane(elements, true, 0, "#leaves", 0, 16, true, 0, 16);
 				plane(elements, false, 0, "#leaves", 0, 16, true, 0, 16);
 				if (withBerries) {
-					leafBox(elements, -0.1, -0.1, 16.1, 16.1, "#berries", false);
+					leafBox(elements, -0.1, -0.1, 16.1, 16.1, "#berries", false, 0.02);
 				}
 				return shrubModel(bark, leafTexture, berries, elements);
 			});
@@ -523,25 +523,44 @@ public class EamModelProvider extends FabricModelProvider {
 	 * are tiled so every texel stays one sixteenth of a block, like on a vanilla leaf block.
 	 */
 	private static void leafBox(JsonArray out, double from, double y0, double to, double y1, String texture, boolean tinted) {
+		leafBox(out, from, y0, to, y1, texture, tinted, 0.0);
+	}
+
+	/**
+	 * A leaf box; the pieces of a face that hang outside the block are pulled in, so that they never lie in the same
+	 * plane as a touching neighbour's own face (that flickers): by {@code inset} if they stick out along the face's first
+	 * axis, twice that along its second, three times at a corner. Every block touching a cell then has its own depth there.
+	 */
+	private static void leafBox(JsonArray out, double from, double y0, double to, double y1, String texture, boolean tinted, double inset) {
 		for (double[] u : tiles(from, to)) {
 			for (double[] v : tiles(y0, y1)) {
-				out.add(sheet(Direction.NORTH, vector(u[0], v[0], from), vector(u[1], v[1], from), u, v, texture, tinted, null));
-				out.add(sheet(Direction.SOUTH, vector(u[0], v[0], to), vector(u[1], v[1], to), u, v, texture, tinted, null));
-				out.add(sheet(Direction.WEST, vector(from, v[0], u[0]), vector(from, v[1], u[1]), u, v, texture, tinted, null));
-				out.add(sheet(Direction.EAST, vector(to, v[0], u[0]), vector(to, v[1], u[1]), u, v, texture, tinted, null));
+				double in = inset * ((outside(u) ? 1 : 0) + (outside(v) ? 2 : 0));
+				out.add(sheet(Direction.NORTH, vector(u[0], v[0], from + in), vector(u[1], v[1], from + in), u, v, texture, tinted, null));
+				out.add(sheet(Direction.SOUTH, vector(u[0], v[0], to - in), vector(u[1], v[1], to - in), u, v, texture, tinted, null));
+				out.add(sheet(Direction.WEST, vector(from + in, v[0], u[0]), vector(from + in, v[1], u[1]), u, v, texture, tinted, null));
+				out.add(sheet(Direction.EAST, vector(to - in, v[0], u[0]), vector(to - in, v[1], u[1]), u, v, texture, tinted, null));
 			}
 			for (double[] w : tiles(from, to)) {
-				out.add(sheet(Direction.UP, vector(u[0], y1, w[0]), vector(u[1], y1, w[1]), u, w, texture, tinted, null));
-				out.add(sheet(Direction.DOWN, vector(u[0], y0, w[0]), vector(u[1], y0, w[1]), u, w, texture, tinted, null));
+				double in = inset * ((outside(u) ? 1 : 0) + (outside(w) ? 2 : 0));
+				out.add(sheet(Direction.UP, vector(u[0], y1 - in, w[0]), vector(u[1], y1 - in, w[1]), u, w, texture, tinted, null));
+				out.add(sheet(Direction.DOWN, vector(u[0], y0 + in, w[0]), vector(u[1], y0 + in, w[1]), u, w, texture, tinted, null));
 			}
 		}
 	}
+
+	/** Whether a piece from {@link #tiles} lies outside the block (it is split at the block edges). */
+	private static boolean outside(double[] piece) {
+		return piece[0] < -1.0E-6 || piece[1] > 16 + 1.0E-6;
+	}
+
 
 	/**
 	 * A vertical plane through the block's centre, from {@code y0} to {@code y1} and {@code from} to {@code to} across,
 	 * turned by {@code angle} degrees: twig legs below the leaves, or leaves whose edges stick out as tufts. Tiled like
 	 * {@link #leafBox} so the texture is never stretched.
 	 */
+	private static final double TUFT_SHIFT = 0.5;
+
 	private static void plane(JsonArray out, boolean alongX, float angle, String texture, double y0, double y1, boolean tinted, double from, double to) {
 		JsonObject rotation = null;
 		if (angle != 0) {
@@ -552,9 +571,19 @@ public class EamModelProvider extends FabricModelProvider {
 		}
 		for (double[] u : tiles(from, to)) {
 			for (double[] v : tiles(y0, y1)) {
+				// Pieces sticking out of the block (tufts) are shifted off the centre line, sideways ends and top/bottom
+				// ends by different amounts and the two ends opposite ways: otherwise they lie in the same plane as a
+				// touching neighbour's own planes and flicker.
+				double at = 8;
+				if (outside(u)) {
+					at += u[0] < 0 ? -TUFT_SHIFT : TUFT_SHIFT;
+				}
+				if (outside(v)) {
+					at += v[0] < 0 ? -TUFT_SHIFT / 2 : TUFT_SHIFT / 2;
+				}
 				JsonObject element = alongX
-						? sheet(Direction.NORTH, vector(u[0], v[0], 8), vector(u[1], v[1], 8), u, v, texture, tinted, rotation)
-						: sheet(Direction.WEST, vector(8, v[0], u[0]), vector(8, v[1], u[1]), u, v, texture, tinted, rotation);
+						? sheet(Direction.NORTH, vector(u[0], v[0], at), vector(u[1], v[1], at), u, v, texture, tinted, rotation)
+						: sheet(Direction.WEST, vector(at, v[0], u[0]), vector(at, v[1], u[1]), u, v, texture, tinted, rotation);
 				JsonObject back = new JsonObject();
 				back.add("uv", vector4(u[2], 16 - v[3], u[3], 16 - v[2]));
 				back.addProperty("texture", texture);
