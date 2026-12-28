@@ -29,6 +29,12 @@ public class LostModel extends FallenLordModel {
 	/** The smallest step between armor boxes that keeps their faces apart, in pixels. */
 	private static final float JOINT_INSET = 0.05F;
 
+	/**
+	 * Where the forearm sleeve's texture sits: its sides on x 48..63, rows 26..31, which puts its end cap at the wrist on
+	 * the unused, see-through x 56..59, rows 22..25, so no mail closes over the hand. The vanilla lower arm keeps x 40..47.
+	 */
+	private static final int FOREARM_U = 48;
+
 	public LostModel(ModelPart root) {
 		super(root);
 	}
@@ -94,9 +100,9 @@ public class LostModel extends FallenLordModel {
 				PartPose.ZERO);
 		addLimbs(root,
 				arms ? CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 6.0F, 4.0F, sleeve) : CubeListBuilder.create(),
-				arms ? CubeListBuilder.create().texOffs(40, 22).addBox(-3.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, forearm) : CubeListBuilder.create(),
+				arms ? CubeListBuilder.create().texOffs(FOREARM_U, 22).addBox(-3.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, forearm) : CubeListBuilder.create(),
 				arms ? CubeListBuilder.create().mirror().texOffs(40, 16).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 6.0F, 4.0F, sleeve) : CubeListBuilder.create(),
-				arms ? CubeListBuilder.create().mirror().texOffs(40, 22).addBox(-1.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, forearm) : CubeListBuilder.create(),
+				arms ? CubeListBuilder.create().mirror().texOffs(FOREARM_U, 22).addBox(-1.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, forearm) : CubeListBuilder.create(),
 				legs ? CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, rightLeg) : CubeListBuilder.create(),
 				legs ? CubeListBuilder.create().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, rightShin) : CubeListBuilder.create(),
 				legs ? CubeListBuilder.create().mirror().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leftLeg) : CubeListBuilder.create(),

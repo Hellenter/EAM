@@ -142,6 +142,11 @@ public final class EamParticles {
 	/** A pale steel arc rolling out from a shield whose Repulse throws back those in front of it. */
 	public static final SimpleParticleType SHIELD_REPULSE = register("shield_repulse");
 
+	/** The duergar bomb: the soot cloud of its blast, and the wisps and sparks off its burning fuse. */
+	public static final SimpleParticleType BOMB_SMOKE = register("bomb_smoke");
+	public static final SimpleParticleType BOMB_FUSE_SMOKE = registerAmbient("bomb_fuse_smoke");
+	public static final SimpleParticleType BOMB_FUSE_SPARK = registerAmbient("bomb_fuse_spark");
+
 	private EamParticles() {
 	}
 
