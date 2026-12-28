@@ -27,10 +27,10 @@ public final class SwampyForestLogic {
 
 	/** Side of a cell, in blocks; each cell holds at most one swamp. */
 	static final int CELL = 2048;
-	/** Radius of a swamp in blocks, before the edge wobble: about 1000 blocks across. */
-	static final int RADIUS = 520;
+	/** Radius of a swamp in blocks, before the edge wobble: about 1200 blocks across. */
+	static final int RADIUS = 600;
 	/** How far a swamp's centre may sit from its cell's centre, so the swamps do not form a grid. */
-	static final int JITTER = 360;
+	static final int JITTER = 220;
 	/** The radius grows and shrinks by up to this share with the humidity under the edge, so the outline is ragged. */
 	static final float EDGE_WOBBLE = 0.15F;
 	/** Share of the radius over which the ground blends from vanilla to the swamp plain; the biome starts halfway. */
@@ -38,11 +38,15 @@ public final class SwampyForestLogic {
 	/** The outline is pushed in and out by a broad noise by up to this share of the radius, so swamps are not round. */
 	static final float SHAPE_WARP = 0.3F;
 	static final float SHAPE_SCALE = 380.0F;
-	/** Where vanilla's land is at most this high the swamp may lie fully; above the second height it fades out. */
-	static final float LOWLAND_FROM = 74.0F;
-	static final float LOWLAND_TO = 86.0F;
-	/** The swamp's centre must be neither snowy nor desert hot (vanilla's temperature bands 1 to 3)... */
-	static final float MIN_TEMPERATURE = -0.45F;
+	/**
+	 * Where vanilla's land is at most this high the swamp may lie fully; above the second height it fades out. The basin
+	 * around the swamp sinks land by up to 40 blocks ({@link SwampyForestTerrain#MAX_SINK}), so hills up to about the
+	 * first height end up level with the plain and the swamp keeps its full round shape over them.
+	 */
+	static final float LOWLAND_FROM = 98.0F;
+	static final float LOWLAND_TO = 112.0F;
+	/** The swamp's centre must be temperate or warm (vanilla's temperature bands 2 and 3), well away from snow... */
+	static final float MIN_TEMPERATURE = -0.15F;
 	static final float MAX_TEMPERATURE = 0.55F;
 	/** ...and well inland (vanilla's mid-inland band), so the sea does not eat most of the swamp. */
 	static final float MIN_CONTINENTALNESS = 0.03F;
@@ -94,8 +98,8 @@ public final class SwampyForestLogic {
 	/** Blocks of ordinary forest between the swamp's outline and the vanilla land around it, on level ground. */
 	static final int RIM_WIDTH = 160;
 	/** The rim forest climbs hills while vanilla's land there is at most this high, fading out by the second height. */
-	static final float RIM_LOWLAND_FROM = 100.0F;
-	static final float RIM_LOWLAND_TO = 124.0F;
+	static final float RIM_LOWLAND_FROM = 118.0F;
+	static final float RIM_LOWLAND_TO = 140.0F;
 
 	/** Which vanilla forest the rim has at a column: mostly plain forest, with birch and dark forest patches. */
 	public static RimForest rimForest(int x, int z) {
