@@ -1,0 +1,14 @@
+{
+  "ice_storm": {
+    "min_duration": 120,
+    "max_duration": 300,
+    "min_clear": 600,
+    "max_clear": 1500
+  },
+  "murk": {
+    "min_duration": 180,
+    "max_duration": 420,
+    "min_clear": 600,
+    "max_clear": 1500
+  }
+}

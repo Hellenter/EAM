@@ -126,6 +126,16 @@ public final class EamParticles {
 	/** Embers drifting up out of a smoldering shambler's cracks. */
 	public static final SimpleParticleType SHAMBLER_EMBER = registerAmbient("shambler_ember");
 
+	/**
+	 * Underworld weather, spawned by each client around its own camera: snow driven sideways by an ice storm, stone grit,
+	 * glowing spores or damp drops hanging in the murk, and the breath of a player in the cold.
+	 */
+	public static final SimpleParticleType ICE_STORM_FLAKE = registerAmbient("ice_storm_flake");
+	public static final SimpleParticleType MURK_DUST = registerAmbient("murk_dust");
+	public static final SimpleParticleType MURK_SPORE = registerAmbient("murk_spore");
+	public static final SimpleParticleType MURK_MIST = registerAmbient("murk_mist");
+	public static final SimpleParticleType COLD_BREATH = registerAmbient("cold_breath");
+
 	/** Steam rising off boiling water in a cauldron over a fire. */
 	public static final SimpleParticleType CAULDRON_STEAM = registerAmbient("cauldron_steam");
 

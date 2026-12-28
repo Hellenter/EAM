@@ -80,6 +80,9 @@ public final class EamSounds {
 	public static final SoundEvent UNDERWORLD_ICE_ADDITIONS = register("ambient.underworld.ice_caves.additions");
 	public static final SoundEvent UNDERWORLD_DEPTHS_LOOP = register("ambient.underworld.depths.loop");
 	public static final SoundEvent UNDERWORLD_DEPTHS_ADDITIONS = register("ambient.underworld.depths.additions");
+	/** Underworld weather loops, faded in and out by the client with the weather: the howl of an ice storm, the murk's drone. */
+	public static final SoundEvent UNDERWORLD_ICE_STORM_LOOP = register("ambient.underworld.ice_storm.loop");
+	public static final SoundEvent UNDERWORLD_MURK_LOOP = register("ambient.underworld.murk.loop");
 
 	private EamSounds() {
 	}

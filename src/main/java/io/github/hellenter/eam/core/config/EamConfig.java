@@ -77,10 +77,12 @@ public record EamConfig(
 		boolean villageBuildings,
 		boolean villageRaids,
 		boolean cropWithering,
-		boolean manure
+		boolean manure,
+		boolean underworldCold,
+		boolean underworldWeather
 ) {
 	public static final EamConfig DEFAULT = new EamConfig(true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-			true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
+			true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
 
 	/**
 	 * A codec group takes at most 16 fields, so flags after {@code iron_plates} go in this second map codec. It reads
@@ -148,7 +150,7 @@ public record EamConfig(
 
 	/** The fourth map codec, nested in {@link LastFlags} for flags after {@code villager_elder}: add new flags here. */
 	private record ExtraFlags(boolean mobNoise, boolean nemesis, boolean villagerAlarm, boolean deathPenalty, boolean villagerChests, boolean villageEconomy, boolean villageBuildings,
-			boolean villageRaids, boolean cropWithering, boolean manure) {
+			boolean villageRaids, boolean cropWithering, boolean manure, boolean underworldCold, boolean underworldWeather) {
 		private static final MapCodec<ExtraFlags> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.BOOL.optionalFieldOf("mob_noise", DEFAULT.mobNoise).forGetter(ExtraFlags::mobNoise),
 				Codec.BOOL.optionalFieldOf("nemesis", DEFAULT.nemesis).forGetter(ExtraFlags::nemesis),
@@ -159,12 +161,14 @@ public record EamConfig(
 				Codec.BOOL.optionalFieldOf("village_buildings", DEFAULT.villageBuildings).forGetter(ExtraFlags::villageBuildings),
 				Codec.BOOL.optionalFieldOf("village_raids", DEFAULT.villageRaids).forGetter(ExtraFlags::villageRaids),
 				Codec.BOOL.optionalFieldOf("crop_withering", DEFAULT.cropWithering).forGetter(ExtraFlags::cropWithering),
-				Codec.BOOL.optionalFieldOf("manure", DEFAULT.manure).forGetter(ExtraFlags::manure)
+				Codec.BOOL.optionalFieldOf("manure", DEFAULT.manure).forGetter(ExtraFlags::manure),
+				Codec.BOOL.optionalFieldOf("underworld_cold", DEFAULT.underworldCold).forGetter(ExtraFlags::underworldCold),
+				Codec.BOOL.optionalFieldOf("underworld_weather", DEFAULT.underworldWeather).forGetter(ExtraFlags::underworldWeather)
 		).apply(instance, ExtraFlags::new));
 
 		private static ExtraFlags of(EamConfig config) {
 			return new ExtraFlags(config.mobNoise, config.nemesis, config.villagerAlarm, config.deathPenalty, config.villagerChests, config.villageEconomy, config.villageBuildings, config.villageRaids,
-					config.cropWithering, config.manure);
+					config.cropWithering, config.manure, config.underworldCold, config.underworldWeather);
 		}
 	}
 
@@ -192,7 +196,7 @@ public record EamConfig(
 			later.anvilTiers, later.slowCrops, later.slowAnimals, later.mithril, later.anvilRepair,
 			later.safeSleep, later.bloodMoon, later.enchanting, later.arrowHeads, later.swampyForest,
 			last.talismanPortal, last.arrowRecovery, last.underworld, last.livestockFeeding, last.monsterEvolution, last.blueMoon,
-			last.foodSpoilage, last.rainDousesFires, last.villagerGear, last.villagerGuards, last.villagerRepair, last.villagerFood, last.villagerButcher, last.villagerCleric, last.villagerElder, last.extra.mobNoise, last.extra.nemesis, last.extra.villagerAlarm, last.extra.deathPenalty, last.extra.villagerChests, last.extra.villageEconomy, last.extra.villageBuildings, last.extra.villageRaids, last.extra.cropWithering, last.extra.manure)));
+			last.foodSpoilage, last.rainDousesFires, last.villagerGear, last.villagerGuards, last.villagerRepair, last.villagerFood, last.villagerButcher, last.villagerCleric, last.villagerElder, last.extra.mobNoise, last.extra.nemesis, last.extra.villagerAlarm, last.extra.deathPenalty, last.extra.villagerChests, last.extra.villageEconomy, last.extra.villageBuildings, last.extra.villageRaids, last.extra.cropWithering, last.extra.manure, last.extra.underworldCold, last.extra.underworldWeather)));
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
