@@ -26,6 +26,9 @@ public class LostModel extends FallenLordModel {
 	public static final ArmorModelSet<ModelLayerLocation> ARMOR = new ArmorModelSet<>(armorLayer("helmet"), armorLayer("chestplate"),
 			armorLayer("leggings"), armorLayer("boots"));
 
+	/** The smallest step between armor boxes that keeps their faces apart, in pixels. */
+	private static final float JOINT_INSET = 0.05F;
+
 	public LostModel(ModelPart root) {
 		super(root);
 	}
@@ -68,26 +71,42 @@ public class LostModel extends FallenLordModel {
 		boolean arms = body && !legs;
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
+		// No two boxes worn together may have faces turned the same way in one plane, or those faces flicker. Vanilla's
+		// boxes do (helmet and breastplate at the neck, sleeves and breastplate at the shoulders, the two legs between
+		// them) and so do the jointed limbs, where the upper box reaches over the lower one by its inflation. So the helmet
+		// and the sleeves are a hair larger, each forearm and shin box a hair inside the box above it, and the left leg a
+		// hair inside the right one.
+		CubeDeformation helmet = g.extend(JOINT_INSET);
+		CubeDeformation sleeve = g.extend(2.0F * JOINT_INSET);
+		CubeDeformation forearm = inset(sleeve, JOINT_INSET);
+		CubeDeformation rightLeg = g.extend(-0.1F);
+		CubeDeformation rightShin = inset(rightLeg, JOINT_INSET);
+		CubeDeformation leftLeg = rightLeg.extend(-JOINT_INSET / 2.0F);
+		CubeDeformation leftShin = inset(leftLeg, JOINT_INSET);
 		PartDefinition headPart = root.addOrReplaceChild("head",
-				head ? CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, g) : CubeListBuilder.create(),
+				head ? CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, helmet) : CubeListBuilder.create(),
 				PartPose.ZERO);
 		headPart.addOrReplaceChild("hat",
-				head ? CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, g.extend(0.5F)) : CubeListBuilder.create(),
+				head ? CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, helmet.extend(0.5F)) : CubeListBuilder.create(),
 				PartPose.ZERO);
 		root.addOrReplaceChild("body",
 				body ? CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, g) : CubeListBuilder.create(),
 				PartPose.ZERO);
-		CubeDeformation leg = g.extend(-0.1F);
 		addLimbs(root,
-				arms ? CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 6.0F, 4.0F, g) : CubeListBuilder.create(),
-				arms ? CubeListBuilder.create().texOffs(40, 22).addBox(-3.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, g) : CubeListBuilder.create(),
-				arms ? CubeListBuilder.create().mirror().texOffs(40, 16).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 6.0F, 4.0F, g) : CubeListBuilder.create(),
-				arms ? CubeListBuilder.create().mirror().texOffs(40, 22).addBox(-1.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, g) : CubeListBuilder.create(),
-				legs ? CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leg) : CubeListBuilder.create(),
-				legs ? CubeListBuilder.create().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leg) : CubeListBuilder.create(),
-				legs ? CubeListBuilder.create().mirror().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leg) : CubeListBuilder.create(),
-				legs ? CubeListBuilder.create().mirror().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leg) : CubeListBuilder.create());
+				arms ? CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 6.0F, 4.0F, sleeve) : CubeListBuilder.create(),
+				arms ? CubeListBuilder.create().texOffs(40, 22).addBox(-3.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, forearm) : CubeListBuilder.create(),
+				arms ? CubeListBuilder.create().mirror().texOffs(40, 16).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 6.0F, 4.0F, sleeve) : CubeListBuilder.create(),
+				arms ? CubeListBuilder.create().mirror().texOffs(40, 22).addBox(-1.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, forearm) : CubeListBuilder.create(),
+				legs ? CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, rightLeg) : CubeListBuilder.create(),
+				legs ? CubeListBuilder.create().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, rightShin) : CubeListBuilder.create(),
+				legs ? CubeListBuilder.create().mirror().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leftLeg) : CubeListBuilder.create(),
+				legs ? CubeListBuilder.create().mirror().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F, leftShin) : CubeListBuilder.create());
 		return LayerDefinition.create(mesh, 64, 32).apply(MeshTransformer.scaling(MODEL_SCALE));
+	}
+
+	/** The same box shrunk sideways and front to back, keeping its height. */
+	private static CubeDeformation inset(CubeDeformation g, float by) {
+		return g.extend(-by, 0.0F, -by);
 	}
 
 	@Override
