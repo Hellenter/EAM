@@ -19,14 +19,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The cursed horse skull off Baba Yaga's staff, set on the ground as a trophy: a long horse skull with short curved horns,
- * its jaw hanging loose. {@link #FACING} is where its muzzle points: at the player who set it down.
+ * The cursed horse skull off Baba Yaga's staff, set on the ground as a trophy: a long horse skull with two stubby horns.
+ * {@link #FACING} is where its muzzle points: at the player who set it down.
  */
 public class CursedHorseSkullBlock extends HorizontalDirectionalBlock {
-	private static final VoxelShape NORTH = Block.box(3, 0, 0, 13, 10, 15);
-	private static final VoxelShape EAST = Block.box(1, 0, 3, 16, 10, 13);
-	private static final VoxelShape SOUTH = Block.box(3, 0, 1, 13, 10, 16);
-	private static final VoxelShape WEST = Block.box(0, 0, 3, 15, 10, 13);
+	private static final VoxelShape NORTH = Block.box(5, 0, 1, 11, 9, 14);
+	private static final VoxelShape EAST = Block.box(2, 0, 5, 15, 9, 11);
+	private static final VoxelShape SOUTH = Block.box(5, 0, 2, 11, 9, 15);
+	private static final VoxelShape WEST = Block.box(1, 0, 5, 14, 9, 11);
 
 	public CursedHorseSkullBlock(BlockBehaviour.Properties properties) {
 		super(properties);

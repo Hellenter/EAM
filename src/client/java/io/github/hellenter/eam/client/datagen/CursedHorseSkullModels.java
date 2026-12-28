@@ -12,31 +12,23 @@ import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.resources.Identifier;
 
 /**
- * The cursed horse skull set on the ground: the cranium at the back, the brow with the eye sockets, the long muzzle, the
- * cheekbones, the lower jaw lying loose under it and two short curved horns. Each box takes its faces from the 128x128
- * texture the way an entity box lays them out, two texels to a pixel (painted by
- * {@code tools/ghost-horse/ghost_horse_textures.py}, which uses the same boxes). The model looks north and is turned for
- * the other facings; the item shows the same model.
+ * The cursed horse skull set on the ground, kept as plain as a vanilla mob head: a cranium cube at the back, a narrower
+ * muzzle in front of it and two stubby horns on top. Each box takes its faces from the 32x32 texture the way an entity box
+ * lays them out, one texel to a pixel like vanilla skulls (painted by {@code tools/ghost-horse/ghost_horse_textures.py},
+ * which uses the same boxes). The model looks north and is turned for the other facings; the item shows the same model.
  */
 final class CursedHorseSkullModels {
 	private static final Identifier MODEL = Eam.id("block/cursed_horse_skull");
 	private static final String TEXTURE = "eam:block/cursed_horse_skull";
-	/** Texels to a model pixel. */
-	private static final double TEXELS = 2.0;
 	/** The texture's width in texels: 16 model UV units across it. */
-	private static final double TEXTURE_SIZE = 128.0;
+	private static final double TEXTURE_SIZE = 32.0;
 
 	/** x y z of the corner (block pixels, y up, the muzzle toward -z), width, height, depth, then the texel offset. */
 	private static final double[][] BOXES = {
-			{4, 0, 9, 8, 6, 6, 0, 0},       // cranium
-			{5, 1, 5, 6, 5, 4, 56, 0},      // brow and eye sockets
-			{6, 1, 0, 4, 4, 5, 0, 24},      // muzzle
-			{6, 0, 1, 4, 1, 8, 36, 24},     // lower jaw
-			{4, 1, 6, 8, 2, 2, 28, 48},     // cheekbones
-			{4, 5, 11, 2, 3, 2, 0, 48},     // left horn
-			{10, 5, 11, 2, 3, 2, 0, 48},    // right horn
-			{3, 7, 12, 1, 3, 2, 16, 48},    // left horn tip, curling out
-			{12, 7, 12, 1, 3, 2, 16, 48},   // right horn tip
+			{5, 0, 8, 6, 6, 6, 0, 0},     // cranium
+			{6, 0, 1, 4, 4, 7, 0, 12},    // muzzle
+			{5, 6, 11, 1, 3, 1, 24, 0},   // left horn
+			{10, 6, 11, 1, 3, 1, 24, 0},  // right horn
 	};
 
 	private CursedHorseSkullModels() {
@@ -70,9 +62,9 @@ final class CursedHorseSkullModels {
 	 * back, each as seen from outside.
 	 */
 	private static JsonObject element(double[] box) {
-		double w = box[3] * TEXELS;
-		double h = box[4] * TEXELS;
-		double d = box[5] * TEXELS;
+		double w = box[3];
+		double h = box[4];
+		double d = box[5];
 		double u = box[6];
 		double v = box[7];
 		JsonObject faces = new JsonObject();
