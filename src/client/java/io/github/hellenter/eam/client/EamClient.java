@@ -211,6 +211,7 @@ public class EamClient implements ClientModInitializer {
 		registerYagaFx(EamParticles.MANURE_CRUMB, YagaFxParticle.Style.CRUMB);
 		registerYagaFx(EamParticles.REVIVE_LEAF, YagaFxParticle.Style.LEAF);
 		registerYagaFx(EamParticles.CAULDRON_STEAM, YagaFxParticle.Style.STEAM);
+		registerYagaFx(EamParticles.SHIELD_REPULSE, YagaFxParticle.Style.FORCE);
 		registerYagaFx(EamParticles.WARLOCK_SPARK, YagaFxParticle.Style.WARLOCK_SPARK);
 		registerYagaFx(EamParticles.WARLOCK_SMOKE, YagaFxParticle.Style.WARLOCK_SMOKE);
 		registerYagaFx(EamParticles.WARLOCK_BURST, YagaFxParticle.Style.WARLOCK_BURST);

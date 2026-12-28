@@ -150,7 +150,10 @@ public final class EamLanguageProviders {
 			builder.add(ForgingTags.HAMMER_TIERS.get(2), "Anvil Hammers: Tier 3");
 			builder.add("gui.eam.anvil.too_weak", "This anvil is too weak for it");
 			builder.add("enchantment.eam.arrow_recovery", "Arrow Recovery");
-			builder.add("enchantment.eam.light_as_a_feather", "Light as a Feather");
+			builder.add("enchantment.eam.light_as_a_feather", "Lightness");
+			builder.add("enchantment.eam.onslaught", "Onslaught");
+			builder.add("enchantment.eam.absorption", "Absorption");
+			builder.add("enchantment.eam.repulse", "Repulse");
 			builder.add("enchantment.eam.harvest", "Harvest");
 			builder.add("container.eam.villager.trade", "Trade");
 			builder.add("container.eam.villager.inventory", "Inventory");
@@ -869,6 +872,10 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.ADAMANTIUM_PLATE, "Adamantium Plate");
 			builder.add(EamItems.ADAMANTIUM_SWORD, "Adamantium Sword");
 			builder.add(EamItems.ADAMANTIUM_SPEAR, "Adamantium Spear");
+			builder.add(EamItems.ANCIENT_METAL_SHIELD, "Ancient Metal Shield");
+			builder.add(EamItems.MITHRIL_SHIELD, "Mithril Shield");
+			builder.add(EamItems.ADAMANTIUM_SHIELD, "Adamantium Shield");
+			builder.add(EamItems.NETHERITE_SHIELD, "Netherite Shield");
 			builder.add(EamItems.ADAMANTIUM_SHOVEL, "Adamantium Shovel");
 			builder.add(EamItems.ADAMANTIUM_PICKAXE, "Adamantium Pickaxe");
 			builder.add(EamItems.ADAMANTIUM_AXE, "Adamantium Axe");
@@ -1092,7 +1099,10 @@ public final class EamLanguageProviders {
 			builder.add(ForgingTags.HAMMER_TIERS.get(2), "Молотки для наковальни: тир 3");
 			builder.add("gui.eam.anvil.too_weak", "Эта наковальня слишком слабая");
 			builder.add("enchantment.eam.arrow_recovery", "Возврат стрел");
-			builder.add("enchantment.eam.light_as_a_feather", "Лёгкий как пух");
+			builder.add("enchantment.eam.light_as_a_feather", "Лёгкость");
+			builder.add("enchantment.eam.onslaught", "Натиск");
+			builder.add("enchantment.eam.absorption", "Поглощение");
+			builder.add("enchantment.eam.repulse", "Отбрасывание");
 			builder.add("enchantment.eam.harvest", "Урожай");
 			builder.add("container.eam.villager.trade", "Торговать");
 			builder.add("container.eam.villager.inventory", "Инвентарь");
@@ -1817,6 +1827,10 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.ADAMANTIUM_PLATE, "Адамантиевая пластина");
 			builder.add(EamItems.ADAMANTIUM_SWORD, "Адамантиевый меч");
 			builder.add(EamItems.ADAMANTIUM_SPEAR, "Адамантиевое копьё");
+			builder.add(EamItems.ANCIENT_METAL_SHIELD, "Щит из древнего металла");
+			builder.add(EamItems.MITHRIL_SHIELD, "Мифриловый щит");
+			builder.add(EamItems.ADAMANTIUM_SHIELD, "Адамантиевый щит");
+			builder.add(EamItems.NETHERITE_SHIELD, "Незеритовый щит");
 			builder.add(EamItems.ADAMANTIUM_SHOVEL, "Адамантиевая лопата");
 			builder.add(EamItems.ADAMANTIUM_PICKAXE, "Адамантиевая кирка");
 			builder.add(EamItems.ADAMANTIUM_AXE, "Адамантиевый топор");

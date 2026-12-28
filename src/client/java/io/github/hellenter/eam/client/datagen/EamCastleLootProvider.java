@@ -136,7 +136,9 @@ public class EamCastleLootProvider extends SimpleFabricLootTableSubProvider {
 						.apply(EnchantWithLevelsFunction.enchantWithLevels(enchantments, ContextIntProviders.between(10, 25))
 								.withOptions(enchantments.getOrThrow(EnchantmentTags.IN_ENCHANTING_TABLE))))
 				.add(EmptyLootItem.emptyItem().setWeight(2));
-		return LootTable.lootTable().withPool(valuables).withPool(gear).withPool(apple).withPool(book);
+		// One treasure chest in six also holds a legendary shield book.
+		return LootTable.lootTable().withPool(valuables).withPool(gear).withPool(apple).withPool(book)
+				.withPool(LegendaryShieldBooks.pool(enchantments, 25));
 	}
 
 	/** A worn piece of gear with a table enchantment. */

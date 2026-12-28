@@ -1,0 +1,41 @@
+{
+  "anvil_cost": 8,
+  "description": {
+    "color": "gold",
+    "translate": "enchantment.eam.repulse"
+  },
+  "effects": {
+    "eam:shield_repulse": {
+      "arc": 210.0,
+      "attacker_range": 5.0,
+      "damage": {
+        "type": "minecraft:linear",
+        "base": 4.0,
+        "per_level_above_first": 2.0
+      },
+      "distance": {
+        "type": "minecraft:linear",
+        "base": 3.0,
+        "per_level_above_first": 1.0
+      },
+      "mob_cooldown": 200,
+      "player_cooldown": 240,
+      "radius": 2.0
+    }
+  },
+  "exclusive_set": "#eam:exclusive_set/legendary_shield",
+  "max_cost": {
+    "base": 75,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 25,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "hand"
+  ],
+  "supported_items": "#eam:enchantable/shield",
+  "weight": 1
+}
