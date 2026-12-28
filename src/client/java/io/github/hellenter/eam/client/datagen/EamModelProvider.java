@@ -12,6 +12,7 @@ import io.github.hellenter.eam.content.swamp.CattailBlock;
 import io.github.hellenter.eam.content.swamp.BerryShrub;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.content.dryer.DriedFoods;
+import io.github.hellenter.eam.content.fridge.FridgeBlock;
 import io.github.hellenter.eam.content.bucket.BucketContent;
 import io.github.hellenter.eam.content.bucket.MetalBuckets;
 import io.github.hellenter.eam.content.ground.GroundItemBlock;
@@ -24,6 +25,7 @@ import io.github.hellenter.eam.content.underworld.GlowshroomVinesBlock;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -34,6 +36,7 @@ import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.block.dispatch.Variant;
@@ -103,8 +106,9 @@ public class EamModelProvider extends FabricModelProvider {
 		generators.registerSimpleFlatItemModel(EamBlocks.GLOWSHROOM_VINES, "_plant");
 		generators.createFurnace(EamBlocks.OBSIDIAN_BLAST_FURNACE, TexturedModel.ORIENTABLE_ONLY_TOP);
 		generators.createFurnace(EamBlocks.CLAY_OVEN, TexturedModel.ORIENTABLE_ONLY_TOP);
-		generators.createHorizontallyRotatedBlock(EamBlocks.SMALL_FRIDGE, TexturedModel.ORIENTABLE);
-		generators.createHorizontallyRotatedBlock(EamBlocks.LARGE_FRIDGE, TexturedModel.ORIENTABLE);
+		for (Block fridge : List.of(EamBlocks.SMALL_FRIDGE, EamBlocks.LARGE_FRIDGE)) {
+			fridge(generators, fridge);
+		}
 		for (Block bars : List.of(EamBlocks.SILVER_BARS, EamBlocks.MITHRIL_BARS)) {
 			generators.createBarsAndItem(bars);
 		}
@@ -116,6 +120,18 @@ public class EamModelProvider extends FabricModelProvider {
 		for (Block trapdoor : List.of(EamBlocks.SILVER_TRAPDOOR, EamBlocks.MITHRIL_TRAPDOOR)) {
 			generators.createTrapdoor(trapdoor);
 		}
+	}
+
+	/** Like a furnace: the same box turned to face the player, with the door ajar on the front while it is open. */
+	private static void fridge(BlockModelGenerators generators, Block fridge) {
+		MultiVariant closed = BlockModelGenerators.plainVariant(TexturedModel.ORIENTABLE.create(fridge, generators.modelOutput));
+		Material front = TextureMapping.getBlockTexture(fridge, "_front_open");
+		MultiVariant open = BlockModelGenerators.plainVariant(TexturedModel.ORIENTABLE.get(fridge)
+				.updateTextures(mapping -> mapping.put(TextureSlot.FRONT, front))
+				.createWithSuffix(fridge, "_open", generators.modelOutput));
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(fridge)
+				.with(BlockModelGenerators.createBooleanModelDispatch(FridgeBlock.OPEN, open, closed))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 
 	/** Untinted crosses like vanilla flowers; duckweed is a flat sheet on the water like a lily pad, without the tint. */
@@ -231,25 +247,60 @@ public class EamModelProvider extends FabricModelProvider {
 		String berries = TextureMapping.getBlockTexture(leaves, "_wolfberries").sprite().toString();
 		Identifier plain = ModelLocationUtils.getModelLocation(leaves);
 		Identifier ripe = ModelLocationUtils.getModelLocation(leaves, "_berries");
+		// The block itself: a box of leaves with leaf planes through it, the ripe one with wolfberries outside.
 		for (boolean withBerries : List.of(false, true)) {
 			generators.modelOutput.accept(withBerries ? ripe : plain, () -> {
 				JsonArray elements = new JsonArray();
 				leafBox(elements, 0, 0, 16, 16, "#leaves", true);
-				plane(elements, true, 45, "#leaves", -1, 17, true, -3, 19);
-				plane(elements, false, 45, "#leaves", -1, 17, true, -3, 19);
-				plane(elements, true, 0, "#leaves", 0, 16, true, -3, 19);
-				plane(elements, false, 0, "#leaves", 0, 16, true, -3, 19);
+				plane(elements, true, 45, "#leaves", 0, 16, true, -3, 19);
+				plane(elements, false, 45, "#leaves", 0, 16, true, -3, 19);
+				plane(elements, true, 0, "#leaves", 0, 16, true, 0, 16);
+				plane(elements, false, 0, "#leaves", 0, 16, true, 0, 16);
 				if (withBerries) {
 					leafBox(elements, -0.1, -0.1, 16.1, 16.1, "#berries", false);
 				}
 				return shrubModel(bark, leafTexture, berries, elements);
 			});
 		}
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(leaves).with(PropertyDispatch.initial(BerryShrub.BERRIES)
-				.select(BerryShrub.NONE, BlockModelGenerators.plainVariant(plain))
-				.select(BerryShrub.PICKED, BlockModelGenerators.plainVariant(plain))
-				.select(BerryShrub.RIPE, BlockModelGenerators.plainVariant(ripe))));
-		generators.registerSimpleTintedItemModel(leaves, plain, ItemModelUtils.constantTint(-12012264));
+		// Tufts sticking out on each side, drawn only where that side is not covered by other leaves (they would
+		// lie in the neighbour's own planes and flicker).
+		MultiPartGenerator blockState = MultiPartGenerator.multiPart(leaves)
+				.with(BlockModelGenerators.condition().term(BerryShrub.BERRIES, BerryShrub.NONE, BerryShrub.PICKED),
+						BlockModelGenerators.plainVariant(plain))
+				.with(BlockModelGenerators.condition().term(BerryShrub.BERRIES, BerryShrub.RIPE), BlockModelGenerators.plainVariant(ripe));
+		for (Direction side : Direction.values()) {
+			Identifier tuft = ModelLocationUtils.getModelLocation(leaves, "_tuft_" + side.getSerializedName());
+			generators.modelOutput.accept(tuft, () -> {
+				JsonArray elements = new JsonArray();
+				switch (side) {
+					case WEST -> plane(elements, true, 0, "#leaves", 0, 16, true, -3, 0);
+					case EAST -> plane(elements, true, 0, "#leaves", 0, 16, true, 16, 19);
+					case NORTH -> plane(elements, false, 0, "#leaves", 0, 16, true, -3, 0);
+					case SOUTH -> plane(elements, false, 0, "#leaves", 0, 16, true, 16, 19);
+					case UP, DOWN -> {
+						double y0 = side == Direction.UP ? 16 : -1;
+						plane(elements, true, 45, "#leaves", y0, y0 + 1, true, -3, 19);
+						plane(elements, false, 45, "#leaves", y0, y0 + 1, true, -3, 19);
+					}
+				}
+				return shrubModel(bark, leafTexture, berries, elements);
+			});
+			blockState.with(BlockModelGenerators.condition().term(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false),
+					BlockModelGenerators.plainVariant(tuft));
+		}
+		generators.blockStateOutput.accept(blockState);
+		// The item shows the whole shrub block with all its tufts.
+		Identifier inventory = ModelLocationUtils.getModelLocation(leaves, "_inventory");
+		generators.modelOutput.accept(inventory, () -> {
+			JsonArray elements = new JsonArray();
+			leafBox(elements, 0, 0, 16, 16, "#leaves", true);
+			plane(elements, true, 45, "#leaves", -1, 17, true, -3, 19);
+			plane(elements, false, 45, "#leaves", -1, 17, true, -3, 19);
+			plane(elements, true, 0, "#leaves", 0, 16, true, -3, 19);
+			plane(elements, false, 0, "#leaves", 0, 16, true, -3, 19);
+			return shrubModel(bark, leafTexture, berries, elements);
+		});
+		generators.registerSimpleTintedItemModel(leaves, inventory, ItemModelUtils.constantTint(-12012264));
 	}
 
 	/** Cattail clumps: one cross of stalks for each of the 1 to 4 stalks, spread over the block. */
@@ -739,7 +790,7 @@ public class EamModelProvider extends FabricModelProvider {
 		generators.generateFlatItem(EamItems.CAMP_FIRE, ModelTemplates.FLAT_ITEM);
 		for (Item item : List.of(EamItems.SILVER_BREWING_STAND, EamItems.LAPIS_GUNPOWDER_MIX, EamItems.SILVER_REDSTONE_DUST, EamItems.FLOWER_MIX,
 				EamItems.FERMENTED_ENDER_EYE, EamItems.GARLIC_ORCHID_MIX, EamItems.HERBAL_HONEY,
-				EamItems.GLOWING_POWDER, EamItems.EMBER_CHITIN)) {
+				EamItems.GLOWING_POWDER, EamItems.EMBER_CHITIN, EamItems.FIRE_HEART)) {
 			generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
 		for (Item item : List.of(EamItems.RAW_SILVER, EamItems.SILVER_INGOT, EamItems.SILVER_NUGGET,

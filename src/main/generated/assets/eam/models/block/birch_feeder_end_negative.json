@@ -1,0 +1,9 @@
+{
+  "parent": "eam:block/feeder_end_negative",
+  "textures": {
+    "body": "eam:block/birch_feeder_planks",
+    "feed": "eam:block/feeder_feed",
+    "legs": "eam:block/birch_feeder_post",
+    "particle": "eam:block/birch_feeder_planks"
+  }
+}

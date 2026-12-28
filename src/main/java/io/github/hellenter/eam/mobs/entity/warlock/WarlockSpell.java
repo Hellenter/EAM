@@ -10,7 +10,11 @@ public enum WarlockSpell {
 	/** Both arms raised: the Lost around him get Speed I or Strength I. */
 	BUFF(24, 6),
 	/** Arms spread wide, head thrown back: a flock of vampire bats comes. */
-	BATS(30, 8);
+	BATS(30, 8),
+	/** Cloak thrown over himself: he sinks into crimson smoke and steps out of it some way off. */
+	BLINK(8, 2),
+	/** Both hands lowered over a fallen Lost, palms down: if no blow breaks it, the dead man rises. */
+	RAISE(40, 8);
 
 	private final int release;
 	private final int after;

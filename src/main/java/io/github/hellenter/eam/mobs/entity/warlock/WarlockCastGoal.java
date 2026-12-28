@@ -72,7 +72,8 @@ final class WarlockCastGoal extends Goal {
 		boolean sees = warlock.getSensing().hasLineOfSight(target);
 		move(target, distance, sees, settings);
 		WarlockSpell spell = UndeadWarlockLogic.choose(distance, sees, warlock.readySpells(),
-				warlock.unbuffedLost(level, settings.buff().radius()).size(), warlock.batsNearby(level), warlock.getRandom().nextDouble(), settings);
+				warlock.unbuffedLost(level, settings.buff().radius()).size(), warlock.batsNearby(level), warlock.getRandom().nextDouble(),
+				warlock.canRaise(settings.raise()), settings);
 		if (spell != WarlockSpell.NONE) {
 			warlock.startSpell(spell);
 		}
@@ -133,6 +134,12 @@ final class WarlockCastGoal extends Goal {
 					warlock.summonBats(level, target, settings.bats());
 				}
 			}
+			case BLINK -> {
+				if (tick == spell.release()) {
+					warlock.blink(level, target, settings.blink());
+				}
+			}
+			case RAISE -> warlock.raiseTick(level, tick, settings.raise());
 			case NONE -> {
 			}
 		}
@@ -142,6 +149,8 @@ final class WarlockCastGoal extends Goal {
 				case WIND -> settings.wind().cooldown();
 				case BUFF -> settings.buff().cooldown();
 				case BATS -> settings.bats().cooldown();
+				case BLINK -> settings.blink().cooldown();
+				case RAISE -> 0;
 				case NONE -> 0;
 			};
 			warlock.endSpell(cooldown, settings.spellGap());

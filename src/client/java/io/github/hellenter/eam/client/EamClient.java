@@ -209,6 +209,14 @@ public class EamClient implements ClientModInitializer {
 		registerYagaFx(EamParticles.MANURE_CRUMB, YagaFxParticle.Style.CRUMB);
 		registerYagaFx(EamParticles.REVIVE_LEAF, YagaFxParticle.Style.LEAF);
 		registerYagaFx(EamParticles.CAULDRON_STEAM, YagaFxParticle.Style.STEAM);
+		registerYagaFx(EamParticles.WARLOCK_SPARK, YagaFxParticle.Style.WARLOCK_SPARK);
+		registerYagaFx(EamParticles.WARLOCK_SMOKE, YagaFxParticle.Style.WARLOCK_SMOKE);
+		registerYagaFx(EamParticles.WARLOCK_BURST, YagaFxParticle.Style.WARLOCK_BURST);
+		registerYagaFx(EamParticles.WARLOCK_RUNE, YagaFxParticle.Style.WARLOCK_RUNE);
+		registerYagaFx(EamParticles.WARLOCK_GUST, YagaFxParticle.Style.WARLOCK_GUST);
+		registerYagaFx(EamParticles.WARLOCK_SOUL, YagaFxParticle.Style.WARLOCK_SOUL);
+		registerYagaFx(EamParticles.WARLOCK_SHADOW, YagaFxParticle.Style.WARLOCK_SHADOW);
+		registerYagaFx(EamParticles.WARLOCK_ASH, YagaFxParticle.Style.WARLOCK_ASH);
 		ParticleProviderRegistry.getInstance().register(EamParticles.KOSCHEI_RAVEN, KoscheiRavenParticle.Provider::new);
 		registerAmbient(EamParticles.UNDERWORLD_SPORE, UnderworldAmbientParticle.Style.SPORE);
 		registerAmbient(EamParticles.UNDERWORLD_ASH, UnderworldAmbientParticle.Style.ASH);

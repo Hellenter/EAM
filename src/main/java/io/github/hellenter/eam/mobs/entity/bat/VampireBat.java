@@ -36,6 +36,9 @@ public class VampireBat extends Bat implements Enemy {
 	/** Ticks left of pulling away after a bite. */
 	private int retreatTicks;
 	private @Nullable Vec3 retreatTarget;
+	/** Ticks left of fleeing after the one who called it fell; it is gone when they run out. Not saved. */
+	private int scatterTicks;
+	private @Nullable Vec3 scatterTarget;
 
 	public VampireBat(EntityType<? extends VampireBat> type, Level level) {
 		super(type, level);
@@ -59,6 +62,13 @@ public class VampireBat extends Bat implements Enemy {
 		}
 		if (isResting()) {
 			setResting(false);
+		}
+		if (scatterTarget != null) {
+			fly(scatterTarget, 0.7, 0.25);
+			if (--scatterTicks <= 0) {
+				discard();
+			}
+			return;
 		}
 
 		LivingEntity prey = updatePrey(level);
@@ -123,6 +133,15 @@ public class VampireBat extends Bat implements Enemy {
 					getZ() + random.nextInt(7) - random.nextInt(7));
 		}
 		return wanderTarget;
+	}
+
+	/** The one who called it is gone: it drops its prey and flies off up and away from {@code from}, never to come back. */
+	public void scatter(Vec3 from) {
+		Vec3 away = position().subtract(from).multiply(1.0, 0.0, 1.0);
+		away = away.lengthSqr() < 1.0E-4 ? new Vec3(random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5) : away;
+		scatterTarget = position().add(away.normalize().scale(16.0)).add(0.0, 6.0 + random.nextDouble() * 4.0, 0.0);
+		scatterTicks = 40 + random.nextInt(20);
+		setTarget(null);
 	}
 
 	private void fly(Vec3 aim, double speed, double ease) {

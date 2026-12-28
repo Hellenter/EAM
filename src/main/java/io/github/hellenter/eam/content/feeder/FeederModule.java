@@ -42,6 +42,8 @@ public final class FeederModule {
 	public static final TagKey<EntityType<?>> LIVESTOCK = TagKey.create(Registries.ENTITY_TYPE, Eam.id("livestock"));
 	/** What goes in a feeder: one item is one meal. */
 	public static final TagKey<Item> FEED = TagKey.create(Registries.ITEM, Eam.id("livestock_feed"));
+	/** The wooden feeders of every wood: any of them rebuilds into a metal one. */
+	public static final TagKey<Item> WOODEN_FEEDERS = TagKey.create(Registries.ITEM, Eam.id("wooden_feeders"));
 
 	/** How an animal has been fed; only on animals that ate from a feeder. */
 	public static final AttachmentType<LivestockState> LIVESTOCK_STATE = AttachmentRegistry.create(Eam.id("livestock"),

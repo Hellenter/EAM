@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,open=false": {
       "model": "eam:block/large_fridge",
       "y": 90
     },
-    "facing=north": {
+    "facing=east,open=true": {
+      "model": "eam:block/large_fridge_open",
+      "y": 90
+    },
+    "facing=north,open=false": {
       "model": "eam:block/large_fridge"
     },
-    "facing=south": {
+    "facing=north,open=true": {
+      "model": "eam:block/large_fridge_open"
+    },
+    "facing=south,open=false": {
       "model": "eam:block/large_fridge",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,open=true": {
+      "model": "eam:block/large_fridge_open",
+      "y": 180
+    },
+    "facing=west,open=false": {
       "model": "eam:block/large_fridge",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "eam:block/large_fridge_open",
       "y": 270
     }
   }
