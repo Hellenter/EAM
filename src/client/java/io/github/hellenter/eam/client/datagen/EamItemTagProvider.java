@@ -193,6 +193,8 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ShieldModule.METAL_SHIELDS).add(EamItems.ANCIENT_METAL_SHIELD.builtInRegistryHolder().key(),
 				EamItems.MITHRIL_SHIELD.builtInRegistryHolder().key(), EamItems.ADAMANTIUM_SHIELD.builtInRegistryHolder().key(),
 				EamItems.NETHERITE_SHIELD.builtInRegistryHolder().key());
+		builder(ShieldModule.HEAVY_SHIELDS).add(EamItems.ADAMANTIUM_SHIELD.builtInRegistryHolder().key(),
+				EamItems.NETHERITE_SHIELD.builtInRegistryHolder().key());
 		builder(ShieldModule.ENCHANTABLE).add(Items.SHIELD.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 
 		// Logs break only with these; a battle axe goes here too.

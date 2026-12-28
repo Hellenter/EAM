@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.mobs.entity.yaga;
 
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamParticles;
 import io.github.hellenter.eam.mobs.entity.fallenlord.FallenLordLogic;
@@ -122,7 +123,9 @@ public class HagBolt extends Projectile {
 		BabaYagaSettings settings = BabaYagaModule.settings();
 		if (kind() == Kind.ACID) {
 			DamageSource source = damageSources().source(BabaYagaModule.CURSE_DAMAGE, this, getOwner());
-			target.hurtServer(level, source, settings.acid().damage());
+			Vec3 flight = getDeltaMovement();
+			// Magic through any shield; a heavy one takes a quarter off.
+			target.hurtServer(level, source, HeavyShields.magicFlight(target, flight.x, flight.z, settings.acid().damage()));
 			puddle(level, target.position());
 			return;
 		}

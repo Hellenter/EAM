@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.crossbowman;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.mobs.entity.fallenlord.FallenLordLogic;
 
@@ -70,6 +72,9 @@ public class RedBolt extends AbstractArrow {
 		boolean shielded = entity instanceof LivingEntity living && living.isBlocking()
 				&& FallenLordLogic.shieldCovers(living.getYHeadRot(), -motion.x, -motion.z);
 		float dealt = EliteCrossbowmanLogic.redBoltDamage(damage, shielded, shieldMultiplier);
+		if (shielded) {
+			dealt = HeavyShieldLogic.pierced(dealt, HeavyShields.raised((LivingEntity) entity));
+		}
 		if (shielded) {
 			playSound(SoundEvents.SHIELD_BLOCK.value(), 1.0F, 0.6F);
 		}

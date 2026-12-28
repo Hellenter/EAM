@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.king;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.Eam;
 import io.github.hellenter.eam.content.EamSounds;
 import io.github.hellenter.eam.mobs.entity.boss.BossBuilding;
@@ -656,6 +658,9 @@ public class PillagerKing extends Monster implements AxeThrower, BuildingAware {
 		}
 		boolean shielded = OnslaughtMoves.shielded(target, this);
 		float damage = PillagerKingLogic.onslaughtDamage(onslaught.damage(), shielded, onslaught.shieldReduction());
+		if (shielded) {
+			damage = HeavyShields.pierced(target, this, damage);
+		}
 		target.damageCooldownTime = 0;
 		strike(level, target, damageSources().source(PillagerKingModule.ONSLAUGHT_DAMAGE, this), damage, 0.8F);
 		if (shielded) {
@@ -765,12 +770,13 @@ public class PillagerKing extends Monster implements AxeThrower, BuildingAware {
 			double follow = 0.35 * (slowed ? 1.0 - charge.slowAfterHit() : 1.0);
 			setDeltaMovement(to.x * follow, getDeltaMovement().y, to.z * follow);
 		}
-		for (int cut : KingAction.CHARGE_CUTS) {
-			if (t == cut) {
+		for (int i = 0; i < KingAction.CHARGE_CUTS.length; i++) {
+			if (t == KingAction.CHARGE_CUTS[i]) {
 				playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.0F, 0.8F + t * 0.02F);
 				target.damageCooldownTime = 0;
-				// The first cut knocks a raised shield out.
-				hitIfInReach(level, target, settings.reach(), charge.damage(), cut == KingAction.CHARGE_CUTS[0] ? charge.shieldSeconds() : 0.0F);
+				// The first cut knocks a raised shield out; a heavy one only the last.
+				int knocking = HeavyShieldLogic.knockingBlow(1, KingAction.CHARGE_CUTS.length, HeavyShields.raised(target));
+				hitIfInReach(level, target, settings.reach(), charge.damage(), i + 1 == knocking ? charge.shieldSeconds() : 0.0F);
 			}
 		}
 		if (t == KingAction.CHARGE_KICK) {
@@ -787,14 +793,14 @@ public class PillagerKing extends Monster implements AxeThrower, BuildingAware {
 			Vec3 to = horizontal(target.position().subtract(position()));
 			setDeltaMovement(to.x * tornado.drift(), getDeltaMovement().y, to.z * tornado.drift());
 		}
-		for (int hit : KingAction.TORNADO_HITS) {
-			if (t == hit) {
+		for (int i = 0; i < KingAction.TORNADO_HITS.length; i++) {
+			if (t == KingAction.TORNADO_HITS[i]) {
 				playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.9F + t * 0.01F);
 				level.sendParticles(ParticleTypes.SWEEP_ATTACK, getX(), getY(0.5), getZ(), 3, tornado.radius() * 0.4, 0.2,
 						tornado.radius() * 0.4, 0.0);
-				// The second cut knocks a raised shield out.
-				hitAround(level, tornado.radius(), tornado.damage(), damageSources().mobAttack(this), 0.2F,
-						hit == KingAction.TORNADO_HITS[1] ? tornado.shieldSeconds() : 0.0F);
+				// The second cut knocks a raised shield out, a heavy one the fourth.
+				hitAround(level, tornado.radius(), tornado.damage(), damageSources().mobAttack(this), 0.2F, tornado.shieldSeconds(),
+						i + 1, KingAction.TORNADO_HITS.length, 2);
 			}
 		}
 	}
@@ -987,16 +993,22 @@ public class PillagerKing extends Monster implements AxeThrower, BuildingAware {
 		level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SHIELD_BREAK, getSoundSource(), 1.0F, 0.8F);
 	}
 
-	/** Cuts everything alive around him: players, golems, monsters, animals, villagers. A shield that blocks it is knocked out for {@code shieldSeconds}. */
-	private void hitAround(ServerLevel level, double radius, float damage, DamageSource source, float knockback, float shieldSeconds) {
+	/**
+	 * Cuts everything alive around him: players, golems, monsters, animals, villagers. It is blow {@code blow} of
+	 * {@code blows}; a shield that blocks the {@code knocking}th (a heavy shield a later one) is knocked out for
+	 * {@code shieldSeconds}.
+	 */
+	private void hitAround(ServerLevel level, double radius, float damage, DamageSource source, float knockback, float shieldSeconds,
+			int blow, int blows, int knocking) {
 		for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(radius, 1.0, radius),
 				e -> e != this && e.isAlive() && !(e instanceof ArmorStand) && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(e))) {
 			if (horizontalDistanceTo(victim) <= radius + victim.getBbWidth() * 0.5 && Math.abs(victim.getY() - getY()) < 2.5
 					&& hasLineOfSight(victim)) {
 				victim.damageCooldownTime = 0;
 				ItemStack shield = blockingShield(victim);
+				boolean knocks = blow == HeavyShieldLogic.knockingBlow(knocking, blows, HeavyShields.raised(victim));
 				strike(level, victim, source, damage, knockback);
-				knockShieldOut(level, victim, shield, shieldSeconds);
+				knockShieldOut(level, victim, shield, knocks ? shieldSeconds : 0.0F);
 			}
 		}
 	}

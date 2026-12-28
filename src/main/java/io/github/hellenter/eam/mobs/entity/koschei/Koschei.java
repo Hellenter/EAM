@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.koschei;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamParticles;
@@ -1230,9 +1232,10 @@ public class Koschei extends Monster implements BuildingAware {
 			return;
 		}
 		boolean shield = blockingShield(target) != null;
+		float damage = KoscheiLogic.shielded(blow.damage(), shield, blow.shieldReduction());
 		target.damageCooldownTime = 0;
 		strike(level, target, damageSources().source(KoscheiModule.CLEAVE_DAMAGE, this),
-				KoscheiLogic.shielded(blow.damage(), shield, blow.shieldReduction()), 0.6F);
+				shield ? HeavyShields.pierced(target, this, damage) : damage, 0.6F);
 		if (shield) {
 			level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SHIELD_BLOCK, getSoundSource(), 1.0F, 0.6F);
 		}
@@ -1293,12 +1296,13 @@ public class Koschei extends Monster implements BuildingAware {
 			}
 			playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.2F, 0.7F);
 			ItemStack shield = target.getItemBlockingWith();
+			// The boot goes past where the shield was: a shield never takes the kick, a heavy one halves it.
+			float damage = HeavyShields.pierced(target, this, kick.damage());
 			if (shield != null) {
 				knockShieldOut(level, target, shield, kick.shieldSeconds());
 			}
 			target.damageCooldownTime = 0;
-			// The boot goes past where the shield was: a shield never takes the kick.
-			strike(level, target, damageSources().source(KoscheiModule.CLEAVE_DAMAGE, this), kick.damage(), kick.knockback());
+			strike(level, target, damageSources().source(KoscheiModule.CLEAVE_DAMAGE, this), damage, kick.knockback());
 		}
 	}
 
@@ -1633,7 +1637,10 @@ public class Koschei extends Monster implements BuildingAware {
 			blockedCuts = KoscheiLogic.blockedInRow(blockedCuts, lastBlockedCut, now, combo.shieldMemory());
 			lastBlockedCut = now;
 			wearShield(now, combo);
-			if (blockedCuts >= KoscheiLogic.shieldHitsNeeded(combo.shieldHits(), shieldWear, combo.wearStep())) {
+			// A heavy shield holds out two more cuts, but never past the third of a combo.
+			int needed = HeavyShieldLogic.knockingBlow(KoscheiLogic.shieldHitsNeeded(combo.shieldHits(), shieldWear, combo.wearStep()),
+					KoscheiAction.COMBO_HITS.length, HeavyShields.raised(target));
+			if (blockedCuts >= needed) {
 				blockedCuts = 0;
 				knockShieldOut(level, target, shield, combo.shieldSeconds());
 				return;
@@ -1729,7 +1736,7 @@ public class Koschei extends Monster implements BuildingAware {
 		}
 		ItemStack shield = blockingShield(target);
 		target.damageCooldownTime = 0;
-		float damage = shield != null ? leap.damage() * leap.shieldShare() : leap.damage();
+		float damage = shield != null ? HeavyShields.pierced(target, this, leap.damage() * leap.shieldShare()) : leap.damage();
 		strike(level, target, damageSources().source(KoscheiModule.CLEAVE_DAMAGE, this), damage, 0.5F);
 		if (shield != null) {
 			wearShield(level.getGameTime(), phaseThree().combo());
