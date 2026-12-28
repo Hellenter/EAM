@@ -1,6 +1,8 @@
 package io.github.hellenter.eam.world.farming;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -62,5 +64,19 @@ class FarmingLogicTest {
 	@Test
 	void noHarvestBonusAddsNothing() {
 		assertEquals(0, FarmingLogic.harvestExtra(0, bound -> { throw new AssertionError("not rolled"); }));
+	}
+
+	@Test
+	void cropInTheDarkOrOnDryFarmlandIsStressed() {
+		assertTrue(FarmingLogic.isStressed(8, 7, 9));
+		assertTrue(FarmingLogic.isStressed(15, 0, 9));
+		assertFalse(FarmingLogic.isStressed(9, 1, 9));
+		assertFalse(FarmingLogic.isStressed(15, 7, 9));
+	}
+
+	@Test
+	void manureChanceSpreadsTheIntervalOverChecks() {
+		assertEquals(100.0 / 12000, FarmingLogic.chancePerCheck(100, 12000), 1e-12);
+		assertEquals(1.0, FarmingLogic.chancePerCheck(100, 20), 1e-12);
 	}
 }

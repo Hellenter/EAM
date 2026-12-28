@@ -1,5 +1,10 @@
 {
   "values": [
-    "eam:garlic_crop"
+    "eam:garlic_crop",
+    "eam:withered_wheat",
+    "eam:withered_carrots",
+    "eam:withered_potatoes",
+    "eam:withered_beetroots",
+    "eam:withered_garlic"
   ]
 }

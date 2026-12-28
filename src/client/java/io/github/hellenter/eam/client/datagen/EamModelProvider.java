@@ -1,5 +1,8 @@
 package io.github.hellenter.eam.client.datagen;
 
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import io.github.hellenter.eam.content.farming.WitheredCropBlock;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -151,6 +154,12 @@ public class EamModelProvider extends FabricModelProvider {
 		generators.createCrossBlockWithDefaultItem(EamBlocks.WILD_GARLIC, BlockModelGenerators.PlantType.NOT_TINTED);
 		// Four looks over eight ages, like carrots.
 		generators.createCropBlock(EamBlocks.GARLIC_CROP, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+		// Withered crops: four looks each, following the living crop's looks (beetroots use ages 0-3 only).
+		witheredCrop(generators, EamBlocks.WITHERED_WHEAT, 0, 0, 1, 1, 2, 2, 3, 3);
+		witheredCrop(generators, EamBlocks.WITHERED_CARROTS, 0, 0, 1, 1, 2, 2, 2, 3);
+		witheredCrop(generators, EamBlocks.WITHERED_POTATOES, 0, 0, 1, 1, 2, 2, 2, 3);
+		witheredCrop(generators, EamBlocks.WITHERED_BEETROOTS, 0, 1, 2, 3, 3, 3, 3, 3);
+		witheredCrop(generators, EamBlocks.WITHERED_GARLIC, 0, 0, 1, 1, 2, 2, 2, 3);
 		cattail(generators);
 		generators.createCrossBlockWithDefaultItem(EamBlocks.NET, BlockModelGenerators.PlantType.NOT_TINTED);
 		// An evolved spider's web looks like cobweb and has no item.
@@ -691,6 +700,7 @@ public class EamModelProvider extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerators generators) {
 		generators.generateFlatItem(EamItems.LEATHER_THREAD, ModelTemplates.FLAT_ITEM);
+		generators.generateFlatItem(EamItems.MANURE, ModelTemplates.FLAT_ITEM);
 		generators.generateFlatItem(EamItems.PILLAGER_KING_HELM, ModelTemplates.FLAT_ITEM);
 		generators.generateFlatItem(EamItems.WATER_BOWL, ModelTemplates.FLAT_ITEM);
 		generators.generateFlatItem(EamItems.BOILED_WATER_BOWL, ModelTemplates.FLAT_ITEM);
@@ -901,5 +911,13 @@ public class EamModelProvider extends FabricModelProvider {
 				.with(BlockModelGenerators.condition().term(BlockStateProperties.UP, false), skinless.with(BlockModelGenerators.X_ROT_270))
 				.with(BlockModelGenerators.condition().term(BlockStateProperties.DOWN, false), skinless.with(BlockModelGenerators.X_ROT_90)));
 		generators.registerSimpleItemModel(block, TexturedModel.CUBE.createWithSuffix(block, "_inventory", generators.modelOutput));
+	}
+
+	/** Like a crop's block states, but a withered crop has no item of its own. */
+	private static void witheredCrop(BlockModelGenerators generators, Block block, int... stages) {
+		Int2ObjectMap<Identifier> models = new Int2ObjectOpenHashMap<>();
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(WitheredCropBlock.AGE)
+				.generate(age -> BlockModelGenerators.plainVariant(models.computeIfAbsent(stages[age],
+						stage -> generators.createSuffixedVariant(block, "_stage" + stage, ModelTemplates.CROP, TextureMapping::crop))))));
 	}
 }

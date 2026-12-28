@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.client.datagen;
 
+import io.github.hellenter.eam.content.farming.WitheredCropBlock;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.content.anvil.MetalAnvilBlock;
@@ -102,6 +103,11 @@ public class EamBlockLootProvider extends FabricBlockLootSubProvider {
 						.when(matches(block, StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE)))
 						.add(LootItem.lootTableItem(EamItems.GARLIC)
 								.apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))))));
+		// A withered crop gives back one seed of its crop.
+		for (Block block : List.of(EamBlocks.WITHERED_WHEAT, EamBlocks.WITHERED_CARROTS, EamBlocks.WITHERED_POTATOES, EamBlocks.WITHERED_BEETROOTS,
+				EamBlocks.WITHERED_GARLIC)) {
+			add(block, withered -> createSingleItemTable(((WitheredCropBlock) withered).living().asItem()));
+		}
 		add(EamBlocks.WILD_GARLIC, block -> createShearsDispatchTable(block, applyExplosionDecay(block,
 				LootItem.lootTableItem(EamItems.GARLIC).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))));
 		// Underworld mushroom blocks, like vanilla stems, give themselves only to silk touch.

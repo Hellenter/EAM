@@ -13,6 +13,7 @@ import io.github.hellenter.eam.content.lockedchest.LockedChestBlock;
 import io.github.hellenter.eam.content.fridge.FridgeMenu;
 import io.github.hellenter.eam.content.furnace.ObsidianBlastFurnaceBlock;
 import io.github.hellenter.eam.content.oven.ClayOvenBlock;
+import io.github.hellenter.eam.content.farming.WitheredCropBlock;
 import io.github.hellenter.eam.content.garlic.GarlicCropBlock;
 import io.github.hellenter.eam.content.ground.GroundItemBlock;
 import io.github.hellenter.eam.content.ground.GroundItemLogic;
@@ -48,6 +49,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -381,6 +383,12 @@ public final class EamBlocks {
 	/** Wild garlic bush in forests: the only source of garlic bulbs before the first harvest. */
 	public static final Block WILD_GARLIC = register("wild_garlic", p -> new BushBlock(p, 10), plant().replaceable()
 			.offsetType(BlockBehaviour.OffsetType.XZ));
+	/** Crops withered for want of light or water: bone meal or manure brings them back. */
+	public static final Block WITHERED_WHEAT = withered("withered_wheat", (CropBlock) Blocks.WHEAT);
+	public static final Block WITHERED_CARROTS = withered("withered_carrots", (CropBlock) Blocks.CARROTS);
+	public static final Block WITHERED_POTATOES = withered("withered_potatoes", (CropBlock) Blocks.POTATOES);
+	public static final Block WITHERED_BEETROOTS = withered("withered_beetroots", (CropBlock) Blocks.BEETROOTS);
+	public static final Block WITHERED_GARLIC = withered("withered_garlic", (CropBlock) GARLIC_CROP);
 	/** A fence of stripped poplar: the thin posts of the underworld mines' timber supports. */
 	public static final Block STRIPPED_POPLAR_FENCE = register("stripped_poplar_fence", FenceBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.POPLAR_FENCE));
@@ -444,6 +452,12 @@ public final class EamBlocks {
 	}
 
 	/** Like vanilla grass and flowers: no collision, broken at once, burns. */
+	private static Block withered(String name, CropBlock living) {
+		return register(name, p -> new WitheredCropBlock(living, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.TERRACOTTA_BROWN).noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+				.pushReaction(PushReaction.POPPED));
+	}
+
 	private static BlockBehaviour.Properties plant() {
 		return BlockBehaviour.Properties.of()
 				.mapColor(MapColor.PLANT)

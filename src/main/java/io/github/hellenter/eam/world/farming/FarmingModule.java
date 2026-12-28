@@ -126,6 +126,11 @@ public final class FarmingModule {
 		return level.getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
 	}
 
+	/** The current balance numbers from {@code data/eam/farming/growth.json}. */
+	public static FarmingSettings settings() {
+		return settings;
+	}
+
 	static void setSettings(FarmingSettings value) {
 		settings = value;
 	}

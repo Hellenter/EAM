@@ -33,4 +33,17 @@ public final class FarmingLogic {
 	public static int harvestExtra(int maxBonus, IntUnaryOperator random) {
 		return maxBonus <= 0 ? 0 : random.applyAsInt(maxBonus + 1);
 	}
+
+	/**
+	 * Whether a crop is short of light or water: less light than {@code minLight}, or farmland under it gone dry
+	 * ({@code moisture} 0; soil that is not farmland passes a moisture above 0).
+	 */
+	public static boolean isStressed(int brightness, int moisture, int minLight) {
+		return brightness < minLight || moisture <= 0;
+	}
+
+	/** Chance per check, made every {@code period} ticks, of something that happens on average every {@code interval} ticks. */
+	public static double chancePerCheck(int period, int interval) {
+		return Math.min(1.0, (double) period / Math.max(1, interval));
+	}
 }
