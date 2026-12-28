@@ -1,5 +1,9 @@
 {
   "crop_slowdown": 5.0,
   "bone_meal_boost": 1.5,
-  "animal_slowdown": 4
+  "animal_slowdown": 4,
+  "wither_min_light": 9,
+  "wither_chance": 0.04,
+  "withered_death_chance": 0.02,
+  "manure_interval": 12000
 }

@@ -103,6 +103,10 @@ public final class EamParticles {
 	/** Ember beetles: sparks rising off the cracks in their shell and bursting out when one dies, and the black crumbs of the coal it eats. */
 	public static final SimpleParticleType EMBER_BEETLE_SPARK = register("ember_beetle_spark");
 	public static final SimpleParticleType EMBER_BEETLE_CRUMB = register("ember_beetle_crumb");
+	/** Bits of manure scattered when it is spread on a crop, and dust of a withered crop that dies. */
+	public static final SimpleParticleType MANURE_CRUMB = register("manure_crumb");
+	/** Small green leaves rising off a withered crop that bone meal or manure brings back. */
+	public static final SimpleParticleType REVIVE_LEAF = register("revive_leaf");
 
 	/**
 	 * Underworld biome ambience, spawned by the biomes themselves around the player: pale spores drifting up in the
@@ -121,6 +125,16 @@ public final class EamParticles {
 	public static final SimpleParticleType SHAMBLER_SPARK = register("shambler_spark");
 	/** Embers drifting up out of a smoldering shambler's cracks. */
 	public static final SimpleParticleType SHAMBLER_EMBER = registerAmbient("shambler_ember");
+
+	/**
+	 * Underworld weather, spawned by each client around its own camera: snow driven sideways by an ice storm, stone grit,
+	 * glowing spores or damp drops hanging in the murk, and the breath of a player in the cold.
+	 */
+	public static final SimpleParticleType ICE_STORM_FLAKE = registerAmbient("ice_storm_flake");
+	public static final SimpleParticleType MURK_DUST = registerAmbient("murk_dust");
+	public static final SimpleParticleType MURK_SPORE = registerAmbient("murk_spore");
+	public static final SimpleParticleType MURK_MIST = registerAmbient("murk_mist");
+	public static final SimpleParticleType COLD_BREATH = registerAmbient("cold_breath");
 
 	/** Steam rising off boiling water in a cauldron over a fire. */
 	public static final SimpleParticleType CAULDRON_STEAM = registerAmbient("cauldron_steam");

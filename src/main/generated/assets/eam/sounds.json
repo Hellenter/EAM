@@ -182,6 +182,16 @@
     ],
     "subtitle": "subtitles.eam.ambient.underworld.ice_caves.loop"
   },
+  "ambient.underworld.ice_storm.loop": {
+    "sounds": [
+      {
+        "name": "eam:ambient/underworld/ice_storm",
+        "stream": true,
+        "volume": 0.90000004
+      }
+    ],
+    "subtitle": "subtitles.eam.ambient.underworld.ice_storm.loop"
+  },
   "ambient.underworld.lake_caves.additions": {
     "sounds": [
       {
@@ -302,6 +312,16 @@
       }
     ],
     "subtitle": "subtitles.eam.ambient.underworld.lava_caves.loop"
+  },
+  "ambient.underworld.murk.loop": {
+    "sounds": [
+      {
+        "name": "eam:ambient/underworld/murk",
+        "stream": true,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.eam.ambient.underworld.murk.loop"
   },
   "ambient.underworld.mushroom_forest.additions": {
     "sounds": [

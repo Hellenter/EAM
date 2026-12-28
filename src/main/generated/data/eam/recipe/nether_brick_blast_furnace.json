@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "eam:obsidian_blast_furnace",
+    "N": "minecraft:nether_bricks",
+    "P": "eam:mithril_plate"
+  },
+  "pattern": [
+    "PPP",
+    "NFN",
+    "NNN"
+  ],
+  "result": {
+    "id": "eam:nether_brick_blast_furnace"
+  }
+}

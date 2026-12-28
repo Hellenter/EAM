@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "eam:block/nether_brick_blast_furnace_front",
+    "side": "eam:block/nether_brick_blast_furnace_side",
+    "top": "eam:block/nether_brick_blast_furnace_top"
+  }
+}

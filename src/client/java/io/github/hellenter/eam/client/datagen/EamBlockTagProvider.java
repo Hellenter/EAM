@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.client.datagen;
 
+import io.github.hellenter.eam.survival.cold.ColdModule;
 import io.github.hellenter.eam.mobs.entity.leshy.LeshyModule;
 import io.github.hellenter.eam.content.EamBlocks;
 import io.github.hellenter.eam.content.fridge.FridgeModule;
@@ -114,6 +115,11 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// What boils water in a cauldron standing right on top of it.
 		builder(CauldronBoiling.HEAT_SOURCES).forceAddTag(BlockTags.FIRE).forceAddTag(BlockTags.CAMPFIRES).add(Blocks.LAVA.builtInRegistryHolder().key(),
 				Blocks.MAGMA_BLOCK.builtInRegistryHolder().key(), EamBlocks.CAMP_FIRE.builtInRegistryHolder().key());
+		// What warms a freezing player in the underworld cold: fire, lava and lit campfires and furnaces.
+		builder(ColdModule.HEAT_SOURCES).forceAddTag(BlockTags.FIRE).forceAddTag(BlockTags.CAMPFIRES).add(Blocks.LAVA.builtInRegistryHolder().key(),
+				Blocks.MAGMA_BLOCK.builtInRegistryHolder().key(), Blocks.FURNACE.builtInRegistryHolder().key(),
+				Blocks.BLAST_FURNACE.builtInRegistryHolder().key(), Blocks.SMOKER.builtInRegistryHolder().key(),
+				EamBlocks.CAMP_FIRE.builtInRegistryHolder().key(), EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
 		// Doors, trapdoors and gates bang when a player opens or closes them: mobs nearby hear it.
 		builder(NoiseModule.NOISY_WHEN_USED).forceAddTag(BlockTags.DOORS).forceAddTag(BlockTags.TRAPDOORS).forceAddTag(BlockTags.FENCE_GATES);
 
@@ -136,10 +142,11 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// Mithril: an iron pickaxe or better. Obsidian moves from diamond to iron, so the obsidian blast furnace can be built.
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(EamBlocks.MITHRIL_ORE.builtInRegistryHolder().key(),
 				EamBlocks.DEEPSLATE_MITHRIL_ORE.builtInRegistryHolder().key(), EamBlocks.MITHRIL_BLOCK.builtInRegistryHolder().key(),
-				EamBlocks.MITHRIL_ANVIL.builtInRegistryHolder().key(), EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
+				EamBlocks.MITHRIL_ANVIL.builtInRegistryHolder().key(), EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key(),
+				EamBlocks.NETHER_BRICK_BLAST_FURNACE.builtInRegistryHolder().key());
 		builder(BlockTags.NEEDS_IRON_TOOL).add(EamBlocks.MITHRIL_ORE.builtInRegistryHolder().key(),
 				EamBlocks.DEEPSLATE_MITHRIL_ORE.builtInRegistryHolder().key(), EamBlocks.MITHRIL_BLOCK.builtInRegistryHolder().key(),
-				EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
+				EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key(), EamBlocks.NETHER_BRICK_BLAST_FURNACE.builtInRegistryHolder().key());
 		builder(BlockTags.NEEDS_IRON_TOOL).add(BlockItemIds.OBSIDIAN);
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(EamBlocks.ANCIENT_METAL_BLOCK.builtInRegistryHolder().key());
 		builder(BlockTags.NEEDS_IRON_TOOL).add(EamBlocks.ANCIENT_METAL_BLOCK.builtInRegistryHolder().key());
@@ -207,6 +214,10 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// Garlic is a crop like carrots: bees tend it and it keeps its farmland moist.
 		builder(BlockTags.CROPS).add(EamBlocks.GARLIC_CROP.builtInRegistryHolder().key());
 		builder(BlockTags.MAINTAINS_FARMLAND).add(EamBlocks.GARLIC_CROP.builtInRegistryHolder().key());
+		// Withered crops keep their farmland too, so it is still there when they are revived.
+		builder(BlockTags.MAINTAINS_FARMLAND).add(EamBlocks.WITHERED_WHEAT.builtInRegistryHolder().key(),
+				EamBlocks.WITHERED_CARROTS.builtInRegistryHolder().key(), EamBlocks.WITHERED_POTATOES.builtInRegistryHolder().key(),
+				EamBlocks.WITHERED_BEETROOTS.builtInRegistryHolder().key(), EamBlocks.WITHERED_GARLIC.builtInRegistryHolder().key());
 		// Plants whose harvest grows under a blue moon; a placed pumpkin is left out so it cannot be broken over and over.
 		BlockItemTagAppender<Block> harvest = builder(BlueMoonModule.HARVEST_BLOCKS);
 		harvest.forceAddTag(BlockTags.CROPS);
@@ -252,7 +263,7 @@ public class EamBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		looted.add(BlockItemIds.COMPOSTER, BlockItemIds.BARREL, BlockItemIds.CARTOGRAPHY_TABLE, BlockItemIds.BREWING_STAND,
 				BlockItemIds.FLETCHING_TABLE, BlockItemIds.LECTERN, BlockItemIds.LOOM, BlockItemIds.SMITHING_TABLE, BlockItemIds.STONECUTTER,
 				BlockItemIds.GRINDSTONE);
-		looted.add(EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key());
+		looted.add(EamBlocks.OBSIDIAN_BLAST_FURNACE.builtInRegistryHolder().key(), EamBlocks.NETHER_BRICK_BLAST_FURNACE.builtInRegistryHolder().key());
 		// Mobs break these, but a wooden room is still safe to sleep in. Doors always count as walls.
 		// The Fallen Lord's dashes go through earth, wood, cobblestone and tuff.
 		BlockItemTagAppender<Block> smashes = builder(FallenLordModule.DASH_SMASHES);

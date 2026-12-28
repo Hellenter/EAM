@@ -81,11 +81,14 @@ import io.github.hellenter.eam.survival.sleep.SafeRoomModule;
 import io.github.hellenter.eam.survival.spoilage.SpoilageModule;
 import io.github.hellenter.eam.survival.thirst.ThirstModule;
 import io.github.hellenter.eam.world.bloodmoon.BloodMoonModule;
+import io.github.hellenter.eam.world.weather.UnderworldWeatherModule;
+import io.github.hellenter.eam.survival.cold.ColdModule;
 import io.github.hellenter.eam.world.bluemoon.BlueMoonModule;
 import io.github.hellenter.eam.world.crafting.CraftingModule;
 import io.github.hellenter.eam.world.darkness.DarknessModule;
 import io.github.hellenter.eam.world.enchanting.EnchantingModule;
 import io.github.hellenter.eam.world.farming.FarmingModule;
+import io.github.hellenter.eam.world.farming.WitheringModule;
 import io.github.hellenter.eam.world.farming.HarvestModule;
 import io.github.hellenter.eam.content.tools.KnifeModule;
 import io.github.hellenter.eam.world.forging.AnvilRepair;
@@ -95,6 +98,8 @@ import io.github.hellenter.eam.world.mining.HandBreakingModule;
 import io.github.hellenter.eam.world.mithril.MithrilModule;
 import io.github.hellenter.eam.world.ores.OreModule;
 import io.github.hellenter.eam.world.smelting.BlastFurnaceModule;
+import io.github.hellenter.eam.world.smelting.FurnaceHeatModule;
+import io.github.hellenter.eam.world.smelting.MeltingRecipes;
 import io.github.hellenter.eam.world.structures.StructureRemovalModule;
 import io.github.hellenter.eam.world.structures.VillageModule;
 import io.github.hellenter.eam.world.structures.crypt.CryptModule;
@@ -204,6 +209,7 @@ public class Eam implements ModInitializer {
 		ArrowHeadModule.register();
 		ArrowRecoveryModule.register();
 		BlastFurnaceModule.register();
+		MeltingRecipes.register();
 		BrewingModule.register();
 		FarmingModule.register();
 		HarvestModule.register();
@@ -229,6 +235,8 @@ public class Eam implements ModInitializer {
 		TalismanModule.register();
 		HeartInJarModule.register();
 		UnderworldModule.register();
+		UnderworldWeatherModule.register();
+		ColdModule.register();
 		LinkModule.register();
 		DarknessModule.register();
 
@@ -282,9 +290,12 @@ public class Eam implements ModInitializer {
 		if (config.silver()) BrewingModule.init();
 		if (config.slowCrops()) FarmingModule.initCrops();
 		if (config.slowAnimals()) FarmingModule.initAnimals();
+		if (config.cropWithering()) WitheringModule.initWithering();
+		if (config.manure()) WitheringModule.initManure();
 		if (config.livestockFeeding()) FeederModule.init();
 		if (config.foodSpoilage()) SpoilageModule.init();
 		if (config.mithril()) MithrilModule.init();
+		if (config.mithril()) FurnaceHeatModule.init();
 		if (config.enchanting()) EnchantingModule.init();
 		if (config.enchanting()) HarvestModule.init();
 		if (config.villagerGear()) VillagerGearModule.init();
@@ -307,6 +318,8 @@ public class Eam implements ModInitializer {
 		if (config.swampyForest()) SwampyForestModule.init();
 		if (config.underworld()) UnderworldModule.init();
 		if (config.underworld()) GlowshroomModule.init();
+		if (config.underworld() && config.underworldWeather()) UnderworldWeatherModule.init();
+		if (config.underworld() && config.underworldCold()) ColdModule.init();
 		if (config.rainDousesFires()) DarknessModule.init();
 
 		// Network play: client mod check and /hub. Settings in config/eam-server.json.

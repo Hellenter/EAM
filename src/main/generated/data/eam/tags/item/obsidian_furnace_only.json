@@ -7,6 +7,18 @@
     "eam:adamantium_ore",
     "eam:deepslate_adamantium_ore",
     "eam:raw_adamantium",
-    "eam:adamantium_ingot"
+    "eam:adamantium_ingot",
+    "eam:mithril_helmet",
+    "eam:mithril_chestplate",
+    "eam:mithril_leggings",
+    "eam:mithril_boots",
+    "eam:mithril_chainmail_helmet",
+    "eam:mithril_chainmail_chestplate",
+    "eam:mithril_chainmail_leggings",
+    "eam:mithril_chainmail_boots",
+    "eam:adamantium_helmet",
+    "eam:adamantium_chestplate",
+    "eam:adamantium_leggings",
+    "eam:adamantium_boots"
   ]
 }

@@ -90,7 +90,7 @@
 		"world.forging.AnvilMenuMixin",
 		"world.items.ItemInstanceMixin",
 		"world.mining.BlockStateBaseMixin",
-		"world.mithril.AbstractFurnaceBlockEntityMixin",
+		"world.smelting.AbstractFurnaceBlockEntityMixin",
 		"world.shield.BlocksAttacksMixin",
 		"world.shield.PlayerShieldMixin",
 		"world.mithril.BlockStateBaseObsidianMixin",
