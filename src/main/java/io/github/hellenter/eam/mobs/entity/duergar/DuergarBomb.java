@@ -2,6 +2,7 @@ package io.github.hellenter.eam.mobs.entity.duergar;
 
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamItems;
+import io.github.hellenter.eam.content.EamParticles;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,6 +33,9 @@ import net.minecraft.world.phys.Vec3;
  * bomb does not hurt renegades.
  */
 public class DuergarBomb extends ThrowableItemProjectile {
+	/** Where the fuse burns, above the bomb's feet. */
+	private static final double FUSE_HEIGHT = 0.47;
+
 	private int fuse = DuergarRenegadeAttacks.Bomb.DEFAULT.fuseTicks();
 	private float damage = DuergarRenegadeAttacks.Bomb.DEFAULT.damage();
 	private double radius = DuergarRenegadeAttacks.Bomb.DEFAULT.radius();
@@ -61,11 +65,13 @@ public class DuergarBomb extends ThrowableItemProjectile {
 	public void tick() {
 		super.tick();
 		if (level().isClientSide()) {
-			// The burning fuse on top.
-			Vec3 top = position().add(0.0, getBbHeight() + 0.1, 0.0);
-			level().addParticle(ParticleTypes.SMOKE, top.x, top.y, top.z, 0.0, 0.03, 0.0);
+			// The burning fuse on top of the sprite, which stands half a block tall on the bomb's feet.
+			Vec3 top = position().add(0.0, FUSE_HEIGHT, 0.0);
+			level().addParticle(EamParticles.BOMB_FUSE_SMOKE, top.x, top.y, top.z, 0.0, 0.03, 0.0);
 			if (tickCount % 2 == 0) {
-				level().addParticle(ParticleTypes.SMALL_FLAME, top.x, top.y, top.z, 0.0, 0.01, 0.0);
+				double dx = (random.nextDouble() - 0.5) * 0.06;
+				double dz = (random.nextDouble() - 0.5) * 0.06;
+				level().addParticle(EamParticles.BOMB_FUSE_SPARK, top.x, top.y, top.z, dx, 0.04, dz);
 			}
 			return;
 		}
@@ -145,7 +151,16 @@ public class DuergarBomb extends ThrowableItemProjectile {
 			}
 		}
 		level.sendParticles(ParticleTypes.EXPLOSION, centre.x, centre.y, centre.z, 2, 0.4, 0.3, 0.4, 0.0);
-		level.sendParticles(ParticleTypes.LARGE_SMOKE, centre.x, centre.y, centre.z, 16, 0.6, 0.4, 0.6, 0.02);
+		// A thick soot cloud billowing out of the blast, and a ring of it rolling out low along the floor.
+		level.sendParticles(EamParticles.BOMB_SMOKE, centre.x, centre.y, centre.z, 70, 0.5, 0.4, 0.5, 0.09);
+		level.sendParticles(EamParticles.BOMB_SMOKE, centre.x, centre.y + 0.6, centre.z, 30, 0.3, 0.3, 0.3, 0.05);
+		int ring = 24;
+		for (int i = 0; i < ring; i++) {
+			double angle = Math.PI * 2.0 * i / ring + random.nextDouble() * 0.2;
+			double speed = 0.22 + random.nextDouble() * 0.12;
+			level.sendParticles(EamParticles.BOMB_SMOKE, getX(), getY() + 0.1, getZ(), 0,
+					Math.cos(angle) * speed, 0.01, Math.sin(angle) * speed, 1.0);
+		}
 		level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2.0F, 1.1F);
 		level.gameEvent(this, GameEvent.EXPLODE, centre);
 		discard();

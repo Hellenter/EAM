@@ -75,7 +75,9 @@ public class YagaFxParticle extends SingleQuadParticle {
 		WARLOCK_SHADOW(20, 34, 0.2F, 0.34F, -0.01F, 0.9F, 0.06F, true, false, false, 0.8F, false),
 		WARLOCK_ASH(30, 55, 0.05F, 0.09F, 0.06F, 0.96F, 0.2F, false, false, true, 0.0F, true),
 		// Small green leaves drifting up off a withered crop brought back to life.
-		LEAF(20, 34, 0.06F, 0.09F, -0.012F, 0.92F, 0.15F, false, false, true, 0.0F, false);
+		LEAF(20, 34, 0.06F, 0.09F, -0.012F, 0.92F, 0.15F, false, false, true, 0.0F, false),
+		// The duergar bomb's blast: a thick soot cloud of many small puffs that billow out, slow, rise and swell.
+		BOMB_SMOKE(40, 80, 0.1F, 0.18F, -0.004F, 0.88F, 0.06F, true, false, false, 1.4F, false);
 
 		final int minLife;
 		final int maxLife;
