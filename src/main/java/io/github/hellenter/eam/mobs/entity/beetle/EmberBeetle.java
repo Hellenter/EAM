@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -27,6 +28,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -39,6 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -51,6 +54,10 @@ import org.jspecify.annotations.Nullable;
 public class EmberBeetle extends Monster {
 	/** The fuel slot of every furnace, smoker, blast furnace and EAM oven. */
 	static final int FURNACE_FUEL_SLOT = 1;
+
+	/** How fast its drops fly out sideways and up when it dies, enough to land a block or two from its fire. */
+	private static final double DROP_POP_SPEED = 0.2;
+	private static final double DROP_POP_LIFT = 0.25;
 
 	/** Coal it has eaten and carries in its belly. */
 	private int eaten;
@@ -174,6 +181,20 @@ public class EmberBeetle extends Monster {
 				&& BaseFireBlock.canBePlacedAt(level, pos, Direction.UP)) {
 			level.setBlockAndUpdate(pos, BaseFireBlock.getState(level, pos));
 		}
+	}
+
+	/**
+	 * Its drops pop out to the side as it dies, clear of the fire it leaves where it fell, so the coal does not burn up.
+	 * The fire heart and the chitin do not burn anyway.
+	 */
+	@Override
+	public @Nullable ItemEntity spawnAtLocation(ServerLevel level, ItemStack stack, Vec3 offset) {
+		ItemEntity item = super.spawnAtLocation(level, stack, offset);
+		if (item != null && isDeadOrDying()) {
+			float angle = random.nextFloat() * Mth.TWO_PI;
+			item.setDeltaMovement(Mth.cos(angle) * DROP_POP_SPEED, DROP_POP_LIFT, Mth.sin(angle) * DROP_POP_SPEED);
+		}
+		return item;
 	}
 
 	/** The coal it ate comes out with it. */
