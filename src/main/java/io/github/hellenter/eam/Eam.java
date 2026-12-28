@@ -86,6 +86,7 @@ import io.github.hellenter.eam.world.crafting.CraftingModule;
 import io.github.hellenter.eam.world.darkness.DarknessModule;
 import io.github.hellenter.eam.world.enchanting.EnchantingModule;
 import io.github.hellenter.eam.world.farming.FarmingModule;
+import io.github.hellenter.eam.world.farming.WitheringModule;
 import io.github.hellenter.eam.world.farming.HarvestModule;
 import io.github.hellenter.eam.content.tools.KnifeModule;
 import io.github.hellenter.eam.world.forging.AnvilRepair;
@@ -285,6 +286,8 @@ public class Eam implements ModInitializer {
 		if (config.silver()) BrewingModule.init();
 		if (config.slowCrops()) FarmingModule.initCrops();
 		if (config.slowAnimals()) FarmingModule.initAnimals();
+		if (config.cropWithering()) WitheringModule.initWithering();
+		if (config.manure()) WitheringModule.initManure();
 		if (config.livestockFeeding()) FeederModule.init();
 		if (config.foodSpoilage()) SpoilageModule.init();
 		if (config.mithril()) MithrilModule.init();

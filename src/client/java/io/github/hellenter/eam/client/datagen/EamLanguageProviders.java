@@ -686,6 +686,12 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.GARLIC, "Garlic");
 			builder.add(EamBlocks.GARLIC_CROP, "Garlic");
 			builder.add(EamBlocks.WILD_GARLIC, "Wild Garlic");
+			builder.add(EamItems.MANURE, "Manure");
+			builder.add(EamBlocks.WITHERED_WHEAT, "Withered Wheat");
+			builder.add(EamBlocks.WITHERED_CARROTS, "Withered Carrots");
+			builder.add(EamBlocks.WITHERED_POTATOES, "Withered Potatoes");
+			builder.add(EamBlocks.WITHERED_BEETROOTS, "Withered Beetroots");
+			builder.add(EamBlocks.WITHERED_GARLIC, "Withered Garlic");
 			builder.add(EamItems.GARLIC_ORCHID_MIX, "Garlic and Orchid Mix");
 			builder.add("effect.eam.garlic", "Garlic Breath");
 			builder.add("effect.eam.black_blood", "Black Blood");
@@ -1626,6 +1632,12 @@ public final class EamLanguageProviders {
 			builder.add(EamItems.GARLIC, "Чеснок");
 			builder.add(EamBlocks.GARLIC_CROP, "Чеснок");
 			builder.add(EamBlocks.WILD_GARLIC, "Дикий чеснок");
+			builder.add(EamItems.MANURE, "Навоз");
+			builder.add(EamBlocks.WITHERED_WHEAT, "Увядающая пшеница");
+			builder.add(EamBlocks.WITHERED_CARROTS, "Увядающая морковь");
+			builder.add(EamBlocks.WITHERED_POTATOES, "Увядающий картофель");
+			builder.add(EamBlocks.WITHERED_BEETROOTS, "Увядающая свёкла");
+			builder.add(EamBlocks.WITHERED_GARLIC, "Увядающий чеснок");
 			builder.add(EamItems.GARLIC_ORCHID_MIX, "Смесь чеснока и орхидеи");
 			builder.add("effect.eam.garlic", "Чесночный дух");
 			builder.add("effect.eam.black_blood", "Чёрная кровь");

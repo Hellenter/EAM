@@ -16,6 +16,7 @@ import io.github.hellenter.eam.mobs.vanilla.noise.NoiseModule;
 import io.github.hellenter.eam.mobs.vanilla.running.RunningModule;
 import io.github.hellenter.eam.survival.death.DeathModule;
 import io.github.hellenter.eam.world.bloodmoon.BloodMoonModule;
+import io.github.hellenter.eam.world.farming.WitheringModule;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
@@ -62,6 +63,9 @@ public class EamEntityTypeTagProvider extends FabricTagsProvider<EntityType<?>> 
 		builder(FeederModule.LIVESTOCK).add(EntityTypeIds.COW, EntityTypeIds.MOOSHROOM, EntityTypeIds.SHEEP, EntityTypeIds.PIG,
 				EntityTypeIds.CHICKEN, EntityTypeIds.GOAT)
 				.add(EamEntities.BOAR.builtInRegistryHolder().key(), EamEntities.CAVE_RAM.builtInRegistryHolder().key());
+		// Grown-up farm animals drop manure now and then.
+		builder(WitheringModule.MANURE_ANIMALS).add(EntityTypeIds.COW, EntityTypeIds.MOOSHROOM, EntityTypeIds.SHEEP, EntityTypeIds.PIG,
+				EntityTypeIds.GOAT, EntityTypeIds.HORSE, EntityTypeIds.DONKEY, EntityTypeIds.MULE, EntityTypeIds.LLAMA);
 		// Predators raid livestock every night: wolves wherever they reach it, zombies only in an open, dark pen.
 		builder(PredatorModule.HUNTERS).add(EntityTypeIds.WOLF);
 		builder(PredatorModule.RAIDERS).add(EntityTypeIds.ZOMBIE, EntityTypeIds.HUSK, EntityTypeIds.ZOMBIE_VILLAGER);

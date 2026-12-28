@@ -1,6 +1,7 @@
 package io.github.hellenter.eam.content;
 
 import io.github.hellenter.eam.Eam;
+import io.github.hellenter.eam.content.farming.ManureItem;
 import io.github.hellenter.eam.content.ancient.AncientMetalGear;
 import io.github.hellenter.eam.content.arrows.ArrowHeadModule;
 import io.github.hellenter.eam.content.arrows.ArrowHeads;
@@ -618,6 +619,9 @@ public final class EamItems {
 	 */
 	public static final Item GARLIC = register("garlic", p -> new BlockItem(EamBlocks.GARLIC_CROP, p), garlic()
 			.useItemDescriptionPrefix()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	/** Manure dropped by grown-up livestock: fertilises a crop like bone meal and brings a withered one back. */
+	public static final Item MANURE = register("manure", ManureItem::new, new Item.Properties()
 			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item WILD_GARLIC = plantItem("wild_garlic", EamBlocks.WILD_GARLIC, ContextIntProviders.COMPOSTABLE_MEDIUM);
 	public static final Item STRIPPED_POPLAR_FENCE = blockItem("stripped_poplar_fence", EamBlocks.STRIPPED_POPLAR_FENCE);
