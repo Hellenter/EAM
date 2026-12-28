@@ -14,6 +14,7 @@ class MeltingLogicTest {
 		assertEquals(20, MeltingLogic.yield(24, 16, 120, 240));
 		assertEquals(16, MeltingLogic.yield(24, 16, 239, 240));
 		assertEquals(5, MeltingLogic.yield(5, 9, 0, 0));
+		assertEquals(1, MeltingLogic.yield(4, 0, 240, 240));
 	}
 
 	@Test

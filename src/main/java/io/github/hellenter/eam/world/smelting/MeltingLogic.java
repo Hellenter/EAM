@@ -10,9 +10,13 @@ public final class MeltingLogic {
 	private MeltingLogic() {
 	}
 
-	/** Nuggets from a piece with {@code damage} of {@code maxDamage} used; undamageable items give the full count. */
+	/**
+	 * Nuggets from a piece with {@code damage} of {@code maxDamage} used; undamageable items give the full count. Never
+	 * less than one, or the furnace would hold the piece forever.
+	 */
 	public static int yield(int full, int worn, int damage, int maxDamage) {
-		int low = Math.min(full, Math.max(0, worn));
+		full = Math.max(1, full);
+		int low = Math.min(full, Math.max(1, worn));
 		if (maxDamage <= 0 || damage <= 0) {
 			return full;
 		}
