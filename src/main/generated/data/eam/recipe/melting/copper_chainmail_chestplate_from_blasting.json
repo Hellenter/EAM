@@ -1,0 +1,12 @@
+{
+  "type": "eam:blast_melting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "copper_nugget_from_melting",
+  "ingredient": "eam:copper_chainmail_chestplate",
+  "result": {
+    "count": 16,
+    "id": "minecraft:copper_nugget"
+  },
+  "worn_count": 8
+}

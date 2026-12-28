@@ -96,6 +96,8 @@ import io.github.hellenter.eam.world.mining.HandBreakingModule;
 import io.github.hellenter.eam.world.mithril.MithrilModule;
 import io.github.hellenter.eam.world.ores.OreModule;
 import io.github.hellenter.eam.world.smelting.BlastFurnaceModule;
+import io.github.hellenter.eam.world.smelting.FurnaceHeatModule;
+import io.github.hellenter.eam.world.smelting.MeltingRecipes;
 import io.github.hellenter.eam.world.structures.StructureRemovalModule;
 import io.github.hellenter.eam.world.structures.VillageModule;
 import io.github.hellenter.eam.world.structures.crypt.CryptModule;
@@ -205,6 +207,7 @@ public class Eam implements ModInitializer {
 		ArrowHeadModule.register();
 		ArrowRecoveryModule.register();
 		BlastFurnaceModule.register();
+		MeltingRecipes.register();
 		BrewingModule.register();
 		FarmingModule.register();
 		HarvestModule.register();
@@ -288,6 +291,7 @@ public class Eam implements ModInitializer {
 		if (config.livestockFeeding()) FeederModule.init();
 		if (config.foodSpoilage()) SpoilageModule.init();
 		if (config.mithril()) MithrilModule.init();
+		if (config.mithril()) FurnaceHeatModule.init();
 		if (config.enchanting()) EnchantingModule.init();
 		if (config.enchanting()) HarvestModule.init();
 		if (config.villagerGear()) VillagerGearModule.init();

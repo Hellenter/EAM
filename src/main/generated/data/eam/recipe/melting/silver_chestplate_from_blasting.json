@@ -1,0 +1,12 @@
+{
+  "type": "eam:blast_melting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "silver_nugget_from_melting",
+  "ingredient": "eam:silver_chestplate",
+  "result": {
+    "count": 24,
+    "id": "eam:silver_nugget"
+  },
+  "worn_count": 16
+}
