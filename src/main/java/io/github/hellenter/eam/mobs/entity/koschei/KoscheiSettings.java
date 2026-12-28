@@ -77,9 +77,11 @@ public record KoscheiSettings(Stats stats, PhaseOne phaseOne, Teleport teleport,
 	 * @param chainStep      blocks between two blasts of the chain
 	 * @param chainInterval  ticks between two blasts of the chain
 	 * @param throwSpeed     how fast it flies out of the hand, blocks per tick
+	 * @param overworldPower in the overworld it bores no shaft: it bursts once, this strong, and is gone
 	 */
-	public record Needle(int fuse, float explosionPower, int shaftRadius, float chainPower, int chainStep, int chainInterval, double throwSpeed) {
-		public static final Needle DEFAULT = new Needle(60, 7.0F, 1, 3.5F, 4, 3, 0.4);
+	public record Needle(int fuse, float explosionPower, int shaftRadius, float chainPower, int chainStep, int chainInterval, double throwSpeed,
+			float overworldPower) {
+		public static final Needle DEFAULT = new Needle(60, 7.0F, 1, 3.5F, 4, 3, 0.4, 12.0F);
 
 		public static final Codec<Needle> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Codec.intRange(1, 1200).fieldOf("fuse").orElse(DEFAULT.fuse).forGetter(Needle::fuse),
@@ -88,7 +90,8 @@ public record KoscheiSettings(Stats stats, PhaseOne phaseOne, Teleport teleport,
 				Codec.floatRange(0.0F, 20.0F).fieldOf("chain_power").orElse(DEFAULT.chainPower).forGetter(Needle::chainPower),
 				Codec.intRange(1, 32).fieldOf("chain_step").orElse(DEFAULT.chainStep).forGetter(Needle::chainStep),
 				Codec.intRange(1, 200).fieldOf("chain_interval").orElse(DEFAULT.chainInterval).forGetter(Needle::chainInterval),
-				Codec.doubleRange(0.0, 2.0).fieldOf("throw_speed").orElse(DEFAULT.throwSpeed).forGetter(Needle::throwSpeed)
+				Codec.doubleRange(0.0, 2.0).fieldOf("throw_speed").orElse(DEFAULT.throwSpeed).forGetter(Needle::throwSpeed),
+				Codec.floatRange(0.0F, 20.0F).fieldOf("overworld_power").orElse(DEFAULT.overworldPower).forGetter(Needle::overworldPower)
 		).apply(instance, Needle::new));
 	}
 
