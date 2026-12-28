@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.mobs.entity.warlock;
 
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamParticles;
 import io.github.hellenter.eam.mobs.entity.bat.VampireBat;
@@ -127,7 +128,10 @@ public class MagicMissile extends Projectile {
 		super.onHitEntity(hitResult);
 		Entity owner = getOwner();
 		DamageSource source = damageSources().indirectMagic(this, owner);
-		hitResult.getEntity().hurtOrSimulate(source, damage);
+		Vec3 flight = getDeltaMovement();
+		// Magic through any shield; a heavy one takes a quarter off.
+		float dealt = hitResult.getEntity() instanceof LivingEntity living ? HeavyShields.magicFlight(living, flight.x, flight.z, damage) : damage;
+		hitResult.getEntity().hurtOrSimulate(source, dealt);
 	}
 
 	@Override

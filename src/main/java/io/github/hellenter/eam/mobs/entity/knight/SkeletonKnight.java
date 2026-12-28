@@ -1,5 +1,7 @@
 package io.github.hellenter.eam.mobs.entity.knight;
 
+import io.github.hellenter.eam.world.shield.HeavyShieldLogic;
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.content.EamItems;
 import io.github.hellenter.eam.mobs.entity.fallenlord.FallenLordLogic;
 import io.github.hellenter.eam.mobs.entity.knight.SkeletonKnightLogic.Attack;
@@ -389,7 +391,7 @@ public class SkeletonKnight extends AbstractSkeleton {
 		ItemStack shield = target.getItemBlockingWith();
 		BlocksAttacks blocks = shield != null ? shield.get(DataComponents.BLOCKS_ATTACKS) : null;
 		if (blocks != null && FallenLordLogic.shieldCovers(target.getYHeadRot(), getX() - target.getX(), getZ() - target.getZ())) {
-			multiplier *= settings.heavyBlockedShare();
+			multiplier = HeavyShieldLogic.pierced(multiplier * settings.heavyBlockedShare(), HeavyShields.raised(target));
 			blocks.disable(level, target, settings.heavyShieldSeconds(), shield);
 			level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SHIELD_BREAK, getSoundSource(), 1.0F, 0.7F);
 		}

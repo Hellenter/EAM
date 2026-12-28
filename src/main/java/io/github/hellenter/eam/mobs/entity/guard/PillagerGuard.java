@@ -1,5 +1,6 @@
 package io.github.hellenter.eam.mobs.entity.guard;
 
+import io.github.hellenter.eam.world.shield.HeavyShields;
 import io.github.hellenter.eam.Eam;
 import io.github.hellenter.eam.content.EamEntities;
 import io.github.hellenter.eam.content.EamSounds;
@@ -251,6 +252,9 @@ public class PillagerGuard extends Vindicator implements AxeThrower {
 		}
 		boolean shielded = OnslaughtMoves.shielded(target, this);
 		float damage = PillagerKingLogic.onslaughtDamage(onslaught.damage(), shielded, onslaught.shieldReduction());
+		if (shielded) {
+			damage = HeavyShields.pierced(target, this, damage);
+		}
 		DamageSource source = damageSources().source(PillagerGuardModule.ONSLAUGHT_DAMAGE, this);
 		target.damageCooldownTime = 0;
 		if (target.hurtServer(level, source, damage)) {

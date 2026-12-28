@@ -43,6 +43,9 @@ public final class ShieldModule {
 	/** Shields made of metals stronger than iron. */
 	public static final TagKey<Item> METAL_SHIELDS = TagKey.create(Registries.ITEM, Eam.id("metal_shields"));
 
+	/** Adamantium and netherite shields, which stand up to the strongest attacks better: see {@link HeavyShieldLogic}. */
+	public static final TagKey<Item> HEAVY_SHIELDS = TagKey.create(Registries.ITEM, Eam.id("heavy_shields"));
+
 	/** Light as a Feather and Onslaught: a shield gets one of them. */
 	public static final TagKey<Enchantment> MOBILITY_EXCLUSIVE = TagKey.create(Registries.ENCHANTMENT, Eam.id("exclusive_set/shield_mobility"));
 	/** The legendary shield enchantments: a shield gets one of them. */
