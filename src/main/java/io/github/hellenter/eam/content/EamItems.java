@@ -18,6 +18,7 @@ import io.github.hellenter.eam.content.horn.GhostHornItem;
 import io.github.hellenter.eam.content.adamantium.AdamantiumGear;
 import io.github.hellenter.eam.content.mithril.MithrilGear;
 import io.github.hellenter.eam.content.rusty.RustyGear;
+import io.github.hellenter.eam.content.shield.MetalShields;
 import io.github.hellenter.eam.content.sieve.SieveLogic;
 import io.github.hellenter.eam.content.silver.SilverGear;
 import io.github.hellenter.eam.content.silver.SilverModule;
@@ -59,6 +60,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -70,6 +72,7 @@ import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.Rarity;
 import io.github.hellenter.eam.content.underworld.SporeSacItem;
@@ -879,6 +882,17 @@ public final class EamItems {
 	private static Item blockItem(Block block) {
 		return blockItem(BuiltInRegistries.BLOCK.getKey(block).getPath(), block);
 	}
+
+	/** Shields of the metals stronger than iron: planks and a plate, like the vanilla shield with its iron ingot. */
+	public static final Item ANCIENT_METAL_SHIELD = register("ancient_metal_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.ANCIENT_METAL_DURABILITY, AncientMetalGear.TOOL_MATERIALS));
+	public static final Item MITHRIL_SHIELD = register("mithril_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.MITHRIL_DURABILITY, MithrilGear.TOOL_MATERIALS));
+	public static final Item ADAMANTIUM_SHIELD = register("adamantium_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.ADAMANTIUM_DURABILITY, AdamantiumGear.TOOL_MATERIALS));
+	/** The adamantium shield upgraded at a smithing table. */
+	public static final Item NETHERITE_SHIELD = register("netherite_shield", ShieldItem::new,
+			MetalShields.properties(MetalShields.NETHERITE_DURABILITY, ItemTags.NETHERITE_TOOL_MATERIALS).fireResistant());
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Eam.id(name));

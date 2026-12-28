@@ -114,7 +114,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(VillagerGearModule.WEAPONS).forceAddTag(ItemTags.SWORDS).forceAddTag(ItemTags.AXES).forceAddTag(ItemTags.SPEARS)
 				.add(Items.MACE.builtInRegistryHolder().key(), Items.TRIDENT.builtInRegistryHolder().key(),
 						Items.BOW.builtInRegistryHolder().key(), Items.CROSSBOW.builtInRegistryHolder().key());
-		builder(VillagerGearModule.OFF_HAND).add(Items.SHIELD.builtInRegistryHolder().key());
+		builder(VillagerGearModule.OFF_HAND).add(Items.SHIELD.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 		var gifts = builder(VillagerGearModule.GIFTS)
 				.add(Items.POTION.builtInRegistryHolder().key(), Items.SPLASH_POTION.builtInRegistryHolder().key(),
 						Items.LINGERING_POTION.builtInRegistryHolder().key(), Items.SHEARS.builtInRegistryHolder().key(),
@@ -186,7 +186,10 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(KnifeModule.KNIVES).addTag(CraftingTags.KNIFE_TIERS.get(0)).addTag(CraftingTags.KNIFE_TIERS.get(1))
 				.addTag(CraftingTags.KNIFE_TIERS.get(2)).addTag(CraftingTags.KNIFE_TIERS.get(3)).addTag(CraftingTags.KNIFE_TIERS.get(4));
 		builder(ItemTags.MELEE_WEAPON_ENCHANTABLE).addOptionalTag(ItemTags.AXES).addTag(KnifeModule.KNIVES);
-		builder(ShieldModule.ENCHANTABLE).add(Items.SHIELD.builtInRegistryHolder().key());
+		builder(ShieldModule.METAL_SHIELDS).add(EamItems.ANCIENT_METAL_SHIELD.builtInRegistryHolder().key(),
+				EamItems.MITHRIL_SHIELD.builtInRegistryHolder().key(), EamItems.ADAMANTIUM_SHIELD.builtInRegistryHolder().key(),
+				EamItems.NETHERITE_SHIELD.builtInRegistryHolder().key());
+		builder(ShieldModule.ENCHANTABLE).add(Items.SHIELD.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 
 		// Logs break only with these; a battle axe goes here too.
 		builder(HandBreakingModule.CHOPS_LOGS).forceAddTag(ItemTags.AXES);
@@ -199,7 +202,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 				EamItems.MITHRIL_ARROW));
 		// The longbow takes a bow's enchantments.
 		builder(ItemTags.BOW_ENCHANTABLE).add(EamItems.LONGBOW.builtInRegistryHolder().key());
-		builder(ItemTags.DURABILITY_ENCHANTABLE).add(EamItems.LONGBOW.builtInRegistryHolder().key());
+		builder(ItemTags.DURABILITY_ENCHANTABLE).add(EamItems.LONGBOW.builtInRegistryHolder().key()).addTag(ShieldModule.METAL_SHIELDS);
 
 		builder(SilverGear.TOOL_MATERIALS).add(EamItems.SILVER_INGOT.builtInRegistryHolder().key());
 		builder(SilverGear.REPAIRS_ARMOR).add(EamItems.SILVER_INGOT.builtInRegistryHolder().key());
@@ -388,6 +391,7 @@ public class EamItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 						EamItems.ADAMANTIUM_SAW, Items.SHEARS, Items.FLINT_AND_STEEL, Items.FISHING_ROD, Items.CARROT_ON_A_STICK,
 						Items.WARPED_FUNGUS_ON_A_STICK, Items.BOW, Items.CROSSBOW, Items.SHIELD, Items.MACE, Items.BRUSH, Items.SPYGLASS,
 						Items.COMPASS, Items.RECOVERY_COMPASS, Items.CLOCK))
+				.addTag(ShieldModule.METAL_SHIELDS)
 				// Fires.
 				.addAll(keys(EamBlocks.CAMP_FIRE.asItem(), Items.CAMPFIRE, Items.SOUL_CAMPFIRE, EamItems.CLAY_OVEN))
 				// Workstations and containers.

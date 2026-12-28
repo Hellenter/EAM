@@ -1,0 +1,31 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.eam.onslaught"
+  },
+  "effects": {
+    "eam:shield_use_speed": {
+      "type": "minecraft:add",
+      "value": {
+        "type": "minecraft:linear",
+        "base": 0.2,
+        "per_level_above_first": 0.2
+      }
+    }
+  },
+  "exclusive_set": "#eam:exclusive_set/shield_mobility",
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "hand"
+  ],
+  "supported_items": "#eam:enchantable/shield",
+  "weight": 2
+}

@@ -121,7 +121,9 @@ public class EamCryptLootProvider extends SimpleFabricLootTableSubProvider {
 				.add(brokenWeapon(EamItems.MITHRIL_SWORD, 1, 0.1F, 0.35F, 15, 30, false))
 				.add(brokenWeapon(EamItems.ANCIENT_METAL_SWORD, 1, 0.1F, 0.35F, 15, 30, false))
 				.add(EmptyLootItem.emptyItem().setWeight(6));
-		return LootTable.lootTable().withPool(supplies).withPool(jewels).withPool(books).withPool(weapons);
+		// About one chest in twenty also holds a legendary shield book.
+		return LootTable.lootTable().withPool(supplies).withPool(jewels).withPool(books).withPool(weapons)
+				.withPool(LegendaryShieldBooks.pool(enchantments, 95));
 	}
 
 	/** A book enchanted like on a table with {@code minLevels}-{@code maxLevels} experience levels. */

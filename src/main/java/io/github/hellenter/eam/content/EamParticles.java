@@ -125,6 +125,9 @@ public final class EamParticles {
 	/** Steam rising off boiling water in a cauldron over a fire. */
 	public static final SimpleParticleType CAULDRON_STEAM = registerAmbient("cauldron_steam");
 
+	/** A pale steel arc rolling out from a shield whose Repulse throws back those in front of it. */
+	public static final SimpleParticleType SHIELD_REPULSE = register("shield_repulse");
+
 	private EamParticles() {
 	}
 

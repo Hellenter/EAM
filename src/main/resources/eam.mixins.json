@@ -92,6 +92,7 @@
 		"world.mining.BlockStateBaseMixin",
 		"world.mithril.AbstractFurnaceBlockEntityMixin",
 		"world.shield.BlocksAttacksMixin",
+		"world.shield.PlayerShieldMixin",
 		"world.mithril.BlockStateBaseObsidianMixin",
 		"world.structures.ChunkGeneratorMixin",
 		"world.structures.JigsawPlacementMixin",

@@ -18,6 +18,7 @@
 		"world.darkness.LightmapRenderStateExtractorMixin",
 		"mobs.yaga.YagaStormLevelMixin",
 		"world.forging.AnvilScreenMixin",
+		"world.shield.LocalPlayerShieldMixin",
 		"mobs.villager.MerchantScreenMixin"
 	],
 	"injectors": {

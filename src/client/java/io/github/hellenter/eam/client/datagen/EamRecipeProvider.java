@@ -363,6 +363,10 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 				ancientMetalRecipes();
 				ancientMetalPlateRecipes(withConditions(output, ForgingModule.ENABLED));
 				ancientMetalIngotArmorRecipes(withConditions(output, ResourceConditions.not(ForgingModule.ENABLED)));
+				metalShieldRecipes(withConditions(output, ForgingModule.ENABLED), "", EamItems.ANCIENT_METAL_PLATE,
+						EamItems.MITHRIL_PLATE, EamItems.ADAMANTIUM_PLATE);
+				metalShieldRecipes(withConditions(output, ResourceConditions.not(ForgingModule.ENABLED)), "_from_ingot",
+						EamItems.ANCIENT_METAL_INGOT, EamItems.MITHRIL_INGOT, EamItems.ADAMANTIUM_INGOT);
 
 				earlyToolRecipes(withConditions(output, ResourceConditions.not(EarlyToolsModule.REMOVED)));
 				diamondGearRecipes(withConditions(output, ResourceConditions.not(DiamondGearModule.REMOVED)));
@@ -802,6 +806,11 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 				netheriteUpgrade(RecipeCategory.COMBAT, EamItems.ADAMANTIUM_CHESTPLATE, Items.NETHERITE_CHESTPLATE);
 				netheriteUpgrade(RecipeCategory.COMBAT, EamItems.ADAMANTIUM_LEGGINGS, Items.NETHERITE_LEGGINGS);
 				netheriteUpgrade(RecipeCategory.COMBAT, EamItems.ADAMANTIUM_BOOTS, Items.NETHERITE_BOOTS);
+				SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+								Ingredient.of(EamItems.ADAMANTIUM_SHIELD), tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.COMBAT,
+								EamItems.NETHERITE_SHIELD)
+						.unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+						.save(output, "eam:netherite_shield_smithing");
 
 				shaped(RecipeCategory.MISC, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 2)
 						.define('#', Items.DIAMOND)
@@ -812,6 +821,31 @@ public class EamRecipeProvider extends FabricRecipeProvider {
 						.pattern("###")
 						.unlockedBy(getHasName(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), has(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
 						.save(withConditions(output, ResourceConditions.alwaysFalse()));
+			}
+
+			/**
+			 * Metal shields: the vanilla shield's shape with a plate of the metal where its iron ingot goes (an ingot while
+			 * plates are off). The netherite shield is the adamantium one upgraded at a smithing table.
+			 */
+			private void metalShieldRecipes(RecipeOutput output, String suffix, Item ancientMetal, Item mithril, Item adamantium) {
+				metalShield(output, suffix, ancientMetal, EamItems.ANCIENT_METAL_SHIELD);
+				metalShield(output, suffix, mithril, EamItems.MITHRIL_SHIELD);
+				metalShield(output, suffix, adamantium, EamItems.ADAMANTIUM_SHIELD);
+			}
+
+			private void metalShield(RecipeOutput output, String suffix, Item metal, Item shield) {
+				var recipe = shaped(RecipeCategory.COMBAT, shield)
+						.define('W', ItemTags.WOODEN_TOOL_MATERIALS)
+						.define('o', metal)
+						.pattern("WoW")
+						.pattern("WWW")
+						.pattern(" W ")
+						.unlockedBy(getHasName(metal), has(metal));
+				if (suffix.isEmpty()) {
+					recipe.save(output);
+				} else {
+					recipe.save(output, "eam:" + getItemName(shield) + suffix);
+				}
 			}
 
 			private void netheriteUpgrade(RecipeCategory category, Item adamantium, Item netherite) {

@@ -8,11 +8,12 @@
       "type": "minecraft:multiply",
       "factor": {
         "type": "minecraft:linear",
-        "base": 0.9,
-        "per_level_above_first": -0.1
+        "base": 0.875,
+        "per_level_above_first": -0.125
       }
     }
   },
+  "exclusive_set": "#eam:exclusive_set/shield_mobility",
   "max_cost": {
     "base": 55,
     "per_level_above_first": 8
